@@ -9,10 +9,10 @@ const LanguageSwitcher: React.FC = () => {
 
   return (
     <div
-      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 top-auto z-50"
+      className="atelier-language"
       data-proof="language-switcher"
     >
-      <div className="mono-copy flex overflow-hidden border border-border bg-surface-100/95 text-xs">
+      <div className="atelier-language-options">
         {(['en', 'fr'] as const).map((code) => (
           <button
             key={code}
@@ -21,11 +21,7 @@ const LanguageSwitcher: React.FC = () => {
               recordJourneyEvent('language_switch', code);
               setLanguage(code);
             }}
-            className={`px-3 py-2 transition ${
-              language === code
-                ? 'bg-secondary-300 text-surface-100'
-                : 'text-text-secondary hover:bg-surface-300 hover:text-on-surface'
-            }`}
+            className="atelier-language-option"
             aria-pressed={language === code}
             aria-label={code === 'en' ? 'Switch to English' : 'Passer au français'}
           >

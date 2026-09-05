@@ -1,5 +1,9 @@
 # The page is a composition of sections; all user-facing copy lives in translations
 
+The exact six-section composition below is superseded by ADR-0004. The typed
+bilingual translation invariant and prohibition on inline bilingual prose remain
+active.
+
 The portfolio page is a composition of six section components under
 `components/sections/`, each reading directly from the typed `Translations`
 object, and every user-facing string lives in the bilingual data files under

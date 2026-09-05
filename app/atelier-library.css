@@ -1,0 +1,85 @@
+.atelier-library { max-width: 1080px; margin-inline: auto; }
+.atelier-library-intro { max-width: 680px; margin-bottom: 28px; color: #343626; }
+.atelier-library-intro p { font-size: 16px; line-height: 1.7; }
+.atelier-library-intro h2 { font-family: var(--font-display); font-size: clamp(32px, 4vw, 48px); line-height: 1.2; margin-top: 12px; }
+.atelier-book { color: #343626; background: #faf5e9; border: 1px solid #d8d5c4; border-radius: 12px; overflow: clip; }
+.atelier-book-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 28px; border-bottom: 1px solid #dedbcd; }
+.atelier-book-tabs a { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 8px; font-size: 14px; }
+.atelier-book-tabs a:hover { background-color: #ecebdc; }
+.atelier-book-spread { padding: 36px; }
+.atelier-book-spread + .atelier-book-spread { border-top: 1px solid #dedbcd; }
+.atelier-profile { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 36px; align-items: start; }
+.atelier-profile .atelier-book-margin { grid-column: 2; grid-row: 1; }
+.atelier-profile .atelier-book-writing { grid-column: 1; grid-row: 1; }
+.atelier-book-margin, .atelier-book-writing { min-width: 0; }
+.atelier-book-spread:not(.atelier-profile) .atelier-book-writing { margin-top: 24px; }
+.atelier-book h3 { font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); line-height: 1.25; letter-spacing: -.02em; margin: 0 0 20px; }
+.atelier-book h4 { font-size: 18px; line-height: 1.45; font-weight: 600; margin: 0; }
+.atelier-book p { font-size: 16px; line-height: 1.75; margin-top: 16px; }
+.atelier-book .atelier-book-caption, .atelier-book-caption { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; color: #63664f; margin: 0 0 16px; }
+.atelier-book-photo { width: 100%; margin: 0 0 20px; }
+.atelier-book-photo img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 12px; }
+.atelier-book-photo figcaption { font-size: 13px; line-height: 1.6; margin-top: 8px; color: #63664f; }
+.atelier-book .atelier-book-owner { font-size: 14px; line-height: 1.7; }
+.atelier-book-proof { margin-top: 24px; }
+.atelier-book-proof div { border-top: 1px solid #dedbcd; padding: 12px 0; }
+.atelier-book-proof dt { font-size: 12px; font-family: var(--font-mono); color: #63664f; }
+.atelier-book-proof dd { font-size: 14px; line-height: 1.6; margin-top: 4px; }
+.atelier-book .atelier-book-lead { font-weight: 600; }
+.atelier-book .atelier-book-hand { color: #536040; margin: 20px 0; }
+.atelier-book-prose { margin-top: 24px; }
+.atelier-book-method { margin-top: 28px; padding-top: 24px; border-top: 1px solid #dedbcd; }
+.atelier-book-method ol { list-style: decimal; padding-left: 22px; margin-top: 16px; }
+.atelier-book-method li { padding-left: 4px; margin-top: 8px; font-size: 14px; line-height: 1.6; }
+.atelier-career-entry { border-top: 1px solid #dedbcd; }
+.atelier-career-entry:last-child { border-bottom: 1px solid #dedbcd; }
+.atelier-career-entry summary { position: relative; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 24px; padding: 20px 36px 20px 0; cursor: pointer; border-radius: 8px; list-style: none; }
+.atelier-career-entry summary::-webkit-details-marker { display: none; }
+.atelier-career-entry summary::after { content: '+'; position: absolute; top: 20px; right: 8px; font-size: 22px; line-height: 24px; color: #536040; }
+.atelier-career-entry[open] > summary::after { content: '\2212'; }
+.atelier-career-entry summary:hover { color: #536040; }
+.atelier-book-date { font-family: var(--font-mono); font-size: 12px; line-height: 1.8; color: #63664f; grid-column: 1; grid-row: 1 / span 2; }
+.atelier-career-title { font-size: 17px; font-weight: 600; line-height: 1.5; grid-column: 2; }
+.atelier-book-company { color: #63664f; font-size: 14px; line-height: 1.6; grid-column: 2; }
+.atelier-career-description { padding: 0 36px 24px 0; max-width: 820px; }
+.atelier-career-description > p:first-child { margin-top: 0; }
+.atelier-book-terms { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; }
+.atelier-book-terms li { font-family: var(--font-mono); font-size: 12px; line-height: 1.7; color: #536040; }
+.atelier-book-education a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; text-decoration: underline; text-underline-offset: 4px; }
+.atelier-book-education a svg { flex-shrink: 0; }
+.atelier-book-summary { list-style: disc; padding-left: 20px; max-width: 760px; }
+.atelier-book-summary li { padding-left: 4px; font-size: 15px; line-height: 1.75; margin-top: 10px; }
+.atelier-tools-inventory div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 16px 0; border-top: 1px solid #dedbcd; }
+.atelier-tools-inventory dt { font-family: var(--font-mono); font-size: 13px; line-height: 1.8; color: #536040; }
+.atelier-tools-inventory dd { font-size: 15px; line-height: 1.8; }
+.atelier-correspondence { padding: 0 0 20px; max-width: 1080px; margin-inline: auto; }
+.atelier-letter { padding: clamp(24px, 4vw, 40px); background: #e8edde; color: #343626; border: 1px solid #d3dac6; border-radius: 12px; }
+.atelier-letter h2 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 44px); line-height: 1.25; max-width: 620px; margin: 20px 0; }
+.atelier-letter > p { font-size: 16px; line-height: 1.75; max-width: 680px; }
+.atelier-letter .atelier-letter-postmark { font-family: var(--font-mono); font-size: 12px; margin: 0 0 24px; color: #63664f; }
+.atelier-letter .atelier-letter-note { font-size: 17px; margin-bottom: 16px; }
+.atelier-letter-send { display: inline-flex; align-items: center; gap: 16px; min-height: 48px; margin-top: 24px; padding: 12px 20px; background-color: #364c38; color: #fcf0d5; border-radius: 8px; }
+.atelier-letter-send:hover { background-color: #243a29; }
+.atelier-letter .atelier-letter-signature { font-family: var(--font-display); font-size: 24px; margin-top: 28px; }
+.atelier-letter-footer { border-top: 1px solid #c7ceba; padding-top: 20px; margin-top: 28px; }
+.atelier-letter-footer .atelier-book-caption { margin-bottom: 8px; }
+.atelier-letter-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.atelier-letter-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; }
+.atelier-book :focus-visible, .atelier-letter :focus-visible { outline: 3px solid #405a3e; outline-offset: 4px; }
+@media (max-width: 800px) {
+  .atelier-book-tabs { padding: 12px; gap: 4px; }
+  .atelier-book-tabs a { padding: 8px 12px; }
+  .atelier-book-spread { padding: 28px 24px; }
+  .atelier-profile { display: flex; flex-direction: column; gap: 28px; }
+  .atelier-profile .atelier-book-writing { order: -1; }
+  .atelier-profile .atelier-book-margin { width: 100%; }
+  .atelier-book-photo { max-width: 180px; }
+  .atelier-career-entry summary { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .atelier-book-date, .atelier-career-title, .atelier-book-company { grid-column: 1; grid-row: auto; }
+  .atelier-career-description { padding: 0 0 24px; }
+  .atelier-tools-inventory div { grid-template-columns: 100px minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 400px) {
+  .atelier-book-spread { padding: 24px 20px; }
+  .atelier-tools-inventory div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}

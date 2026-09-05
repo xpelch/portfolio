@@ -1,0 +1,41 @@
+.atelier-command {
+  position: fixed;
+  inset: 0;
+  width: min(36rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #303b31;
+  background: #faf8f1;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px #0b0e0c40, 8px 22px 60px #0b0e0c88;
+  scrollbar-color: #7a8c6c #faf8f1;
+}
+.atelier-command::backdrop { background: #121b16cc; backdrop-filter: blur(4px); }
+.atelier-command[open] { animation: atelier-command-open 220ms cubic-bezier(.16, 1, .3, 1); }
+.atelier-command-heading { display: flex; align-items: start; justify-content: space-between; gap: 1rem; padding: 1.5rem; background: #e9eddf; }
+.atelier-command-heading h2 { font-family: var(--font-display), Georgia, serif; font-size: 1.6rem; line-height: 1.25; }
+.atelier-command-heading p { margin-top: .6rem; font-size: .9rem; line-height: 1.6; }
+.atelier-command-close { flex-shrink: 0; min-height: 44px; min-width: 44px; padding: .5rem; font-size: .75rem; }
+.atelier-command-pages { padding: .5rem 1.5rem 1.5rem; }
+.atelier-command-pages button { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; min-height: 60px; padding: 1rem .6rem; text-align: left; border-bottom: 1px solid #d5dcca; }
+.atelier-command-pages button > span:first-child { font-weight: 600; }
+.atelier-command-meta { color: #58644f; font-family: var(--font-mono), monospace; font-size: .75rem; overflow-wrap: anywhere; }
+.atelier-command button:hover { background: #e1e7d7; }
+.atelier-command button:focus-visible { outline: 2px solid #455b3f; outline-offset: 2px; }
+@keyframes atelier-command-open { from { opacity: .6; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 400px) {
+  .atelier-command-heading { padding: 1.2rem; }
+  .atelier-command-pages { padding-inline: 1rem; }
+  .atelier-command-pages button { align-items: start; flex-direction: column; gap: .4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier-command[open] { animation: none; }
+  .atelier-command::backdrop { backdrop-filter: none; }
+}
+
+.atelier-command button { border-radius: 8px; }

@@ -1,0 +1,63 @@
+.atelier {
+  --atelier-paper: #faf8f1;
+  --atelier-ink: #303b31;
+  --atelier-width: 1120px;
+  background: #f5f3eb;
+  color: var(--atelier-ink);
+}
+.atelier :focus-visible { outline: 2px solid #56734e; outline-offset: 4px; }
+.atelier ::selection { color: #fff; background: #56734e; }
+.atelier a, .atelier button { -webkit-tap-highlight-color: #56734e22; }
+.atelier-skip { position: fixed; top: -100px; left: 16px; z-index: 70; padding: 16px; background: #faf8f1; color: #303b31; border-radius: 8px; }
+.atelier-skip:focus { top: 16px; }
+.atelier-header { position: sticky; top: 0; z-index: 45; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px max(24px, calc((100vw - var(--atelier-width)) / 2)); background: #f5f3eb; border-bottom: 1px solid #d9dfd2; }
+.atelier-index, .atelier-preferences { display: flex; align-items: center; gap: 8px; }
+.atelier-index a, .atelier-index button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 8px; font-size: 14px; transition: background .2s; }
+.atelier-index a:hover, .atelier-index button:hover { background: #e5eadd; }
+.atelier-index .atelier-index-home { font-family: var(--font-mono); margin-right: 12px; font-weight: 600; }
+.atelier-language-options { display: flex; padding: 3px; border: 1px solid #cbd4c3; border-radius: 8px; }
+.atelier-language-option { min-width: 44px; min-height: 44px; border-radius: 8px; font-size: 12px; color: #4c5d47; }
+.atelier-language-option[aria-pressed="true"] { background: #40583b; color: #fffdf7; }
+.atelier-language-option:hover:not([aria-pressed="true"]) { background: #e5eadd; }
+.atelier-arrival { position: relative; width: min(var(--atelier-width), calc(100% - 48px)); margin: auto; padding: 68px 0 56px; }
+.atelier-welcome { display: grid; grid-template-columns: 1.3fr 1fr; align-items: end; gap: 56px; }
+.atelier-welcome-greeting { font-size: 16px; color: #617257; margin: 0 0 20px; }
+.atelier-welcome h1 { font-family: var(--font-display); font-size: clamp(44px, 4.8vw, 64px); line-height: 1.1; letter-spacing: -.035em; margin: 0; }
+.atelier-role { margin-top: 20px; font-size: 19px; font-weight: 600; }
+.atelier-headline { margin-top: 12px; font-size: 20px; line-height: 1.6; max-width: 44ch; }
+.atelier-welcome-note { margin-top: 0; font-size: 16px; line-height: 1.75; max-width: 62ch; color: #58644f; }
+.atelier-enter { display: inline-flex; gap: 20px; align-items: center; min-height: 48px; margin-top: 28px; padding: 10px 20px; border-radius: 8px; background: #40583b; color: #fffdf7; font-weight: 600; }
+.atelier-enter:hover { background: #30492d; }
+.atelier-enter svg { transition: transform .2s; }
+.atelier-enter:hover svg { transform: translateX(3px); }
+.atelier-note-location { display: block; margin-top: 16px; font-size: 13px; color: #617257; }
+.atelier-scroll { display: none; }
+.atelier-visit { display: block; margin-top: 32px; font-family: var(--font-mono); font-size: 11px; color: #617257; }
+.atelier-scene { background: #f5f3eb; }
+.atelier-desk-scene { border-block: 1px solid #d9dfd2; background: #eeeee3; }
+.atelier-desk-scene:has([data-lamp-on="false"]) { background: #e5e8df; }
+.atelier-scene-content { width: min(var(--atelier-width), calc(100% - 48px)); margin: auto; }
+.atelier-scene-content section { scroll-margin-top: 95px; }
+.atelier-desk-content { padding: 48px 0 32px; }
+.atelier-library-content { padding: 56px 0 0; }
+.atelier-contact-content { padding: 40px 0 56px; }
+.atelier-notice { padding: 16px max(24px, calc((100vw - var(--atelier-width)) / 2)); background: #e5eadd; }
+@media (max-width: 800px) {
+  .atelier-header { flex-wrap: wrap; gap: 4px; padding: 8px 16px; }
+  .atelier-index { justify-content: space-between; width: 100%; gap: 0; }
+  .atelier-index a, .atelier-index button { padding: 0 8px; font-size: 13px; }
+  .atelier-index .atelier-index-home { margin-right: 0; }
+  .atelier-preferences { width: 100%; justify-content: space-between; }
+  .atelier-arrival { padding: 40px 0; }
+  .atelier-arrival, .atelier-scene-content { width: calc(100% - 32px); }
+  .atelier-welcome { display: block; }
+  .atelier-welcome-message { margin-top: 24px; }
+  .atelier-welcome h1 { font-size: clamp(38px, 8vw, 60px); }
+  .atelier-headline { font-size: 18px; }
+  .atelier-note-location { display: block; margin: 18px 0 0; }
+  .atelier-desk-content, .atelier-library-content { padding-top: 32px; }
+  .atelier-scene-content section { scroll-margin-top: 145px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier *, .atelier *::before, .atelier *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
