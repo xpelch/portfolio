@@ -4,8 +4,8 @@ let readFile;
 let path;
 
 async function readJson(filePath) {
-  const raw = await readFile(path.join(root, filePath), 'utf8');
-  return JSON.parse(raw);
+  const raw = await readFile(path.join(root, filePath));
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(raw));
 }
 
 function assertUrlOrAnchor(value, label) {
@@ -16,7 +16,7 @@ function assertUrlOrAnchor(value, label) {
   );
 }
 
-const mojibakeMarkers = ['\u00c3', '\u00c2', '\u00e2\u20ac'];
+const mojibakeMarkers = ['\u00c3', '\u00c2', '\u00e2\u20ac', '\ufffd'];
 
 function assertNoMojibake(value, label) {
   if (typeof value === 'string') {
