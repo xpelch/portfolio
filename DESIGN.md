@@ -97,7 +97,7 @@ Contact is an aligned solid sage surface with a clear email action and the exist
 
 Use native scrolling and real public anchors: top, projects, experience, about, stack and contact. Direct navigation focuses its destination. Dossiers and commands use native dialogs, bounded keyboard focus and explicit close controls. Closing a dossier restores its trigger and previous scroll; switching language preserves the selected project and reading position. Reading a dossier does not emit an outbound project event; public evidence links retain that responsibility.
 
-Optional lamp, pause and command controls sit in an ordinary aligned row. Lamp state changes the chapter's solid tint; cup feedback is finite. Sound is off on arrival, created only after deliberate opt-in and can be muted. Its authored WebAudio remains independent of animation preferences. Rejected audio resumes must leave the site usable.
+Optional lamp, pause and command controls sit in an ordinary aligned row. Lamp state changes the chapter's solid tint; cup feedback is static while its pause state is active. Sound is off on arrival, created only after deliberate opt-in and can be muted. Its authored WebAudio remains independent of animation preferences. Rejected audio resumes must leave the site usable.
 
 Project hover lifts only 3px and adjusts border/shadow. There is no layout rotation or camera/parallax effect. The reading dialog retains its bounded entry transition. Reduced motion removes animations, transitions and smooth scrolling. Native career disclosures remain functional without bespoke animation.
 

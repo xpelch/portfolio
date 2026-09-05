@@ -1,5 +1,7 @@
 # Atelier — audit des issues et écarts de livraison
 
+> Livraison mise à jour : les issues #1–#7 sont clôturées avec le périmètre révisé et les preuves ; la PR #8 reste ouverte. Les constats initiaux ci-dessous sont historiques. Voir la section finale.
+
 Audit du 5 septembre 2026, après le rejet de la démo (« trop messy »), avant la validation d'une nouvelle correction. Lecture directe des corps, labels et états GitHub par `gh issue view` pour les issues 1 à 7. Aucun commentaire, changement de label ni fermeture effectué.
 
 ## Verdict
@@ -199,3 +201,13 @@ La preuve locale finale du **19:55:15.962 UTC** a réussi sur les six formats FR
 **Limites de preuve, sans faux pass :** Back/Forward sont testés sur les destinations de l'historique, pas sur toutes les coordonnées de scroll possibles ; le redimensionnement est une émulation de viewport, pas une rotation physique d'appareil ; 200% correspond au doublement des tailles de texte calculées, pas à tous les réglages système ; le reduced-motion est changé dynamiquement et testé pendant le parcours, sans scénario dédié de premier chargement ; l'audio utilise une visibilité simulée, sans validation d'écoute sur enceintes. Ces limites ne prouvent aucun défaut supplémentaire, mais ne doivent pas être présentées comme des scénarios manuels exécutés.
 
 L'unique différence connue restante avec une formulation littérale non révisée est #6 AC6 pour la fin brève de vapeur hors écran. Si l'orchestrateur veut clore cette case sans réserve, ajouter une pause hors visibilité ou une décision explicite sur l'animation finie. La suppression des décors, les détails natifs et le contrôle EN/FR intégré sont des révisions utilisateur documentées, pas des exigences manquantes.
+
+
+## Livraison vérifiée après les corrections
+
+- La revue indépendante des dernières captures desktop/mobile a confirmé la résolution des défauts matériels signalés : fonds, géométrie irrégulière, contrôles flottants et espace gaspillé. Toutes les expériences démarrent repliées. Cette revue ne remplace pas l'avis utilisateur.
+- La vapeur n'est plus animée : le retour de pause est statique. L'écart connu #6 AC6 cité dans l'audit initial ne subsiste donc pas ; aucune animation décorative ne continue hors écran.
+- Le code est publié sur `codex/atelier-narrative` dans [PR #8](https://github.com/xpelch/portfolio/pull/8). Les issues [#1–#7](https://github.com/xpelch/portfolio/issues?q=is%3Aissue+is%3Aclosed) ont été relues après leur mise à jour et leur fermeture : toutes sont CLOSED. Chacune distingue l'implémentation vérifiée de la fusion et du déploiement en production.
+- Les anciennes descriptions restent archivées dans les corps des issues. Les critères applicables et preuves figurent avant cet historique ; aucune pièce peinte ou caméra retirée du périmètre n'est prétendue réalisée.
+- La PR reste ouverte et non fusionnée. La démo locale est servie sur `http://localhost:3001`. Les changements `.autogrowth` étrangers à cette livraison ont été conservés hors des commits.
+- Un contrôle final a aussi corrigé l'encodage UTF-8 d'un libellé ajouté ; le test de contenu rejette désormais les octets invalides et les caractères de remplacement au lieu de les accepter silencieusement.

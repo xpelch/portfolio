@@ -718,6 +718,42 @@ async function assertOrderedAtelierResilience(cdp, target) {
   }
 }
 
+async function assertFreshAtelierDeepLinks(cdp, targets) {
+  for (const target of targets.filter(target => ['desktop-en', 'mobile-fr'].includes(target.name))) {
+    await cdp.send('Emulation.setDeviceMetricsOverride', target.viewport);
+    const preference = await installLanguagePreference(cdp, target.language);
+    try {
+      // Leave the document so the hash is handled during asynchronous first render.
+      await cdp.send('Page.navigate', { url: 'about:blank' });
+      await cdp.send('Page.navigate', { url: `${baseUrl.replace(/#.*$/, '')}#experience` });
+      for (const arrival of ['fresh deep link', 'reloaded deep link']) {
+        if (arrival === 'reloaded deep link') await cdp.send('Page.reload', { ignoreCache: true });
+        await waitForText(cdp, target.waitText);
+        let state;
+        for (let attempt = 0; attempt < 20; attempt += 1) {
+          const result = await cdp.send('Runtime.evaluate', {
+            expression: `(() => {
+              const section = document.getElementById('experience');
+              const heading = section?.querySelector('h2, h3');
+              const rect = heading?.getBoundingClientRect();
+              const headerBottom = document.querySelector('.atelier-header')?.getBoundingClientRect().bottom ?? 0;
+              return { hash: location.hash, focused: document.activeElement === section,
+                visibleHeading: Boolean(rect && rect.top >= headerBottom - 1 && rect.bottom <= innerHeight), scrolled: scrollY > 0 };
+            })()`, returnByValue: true,
+          });
+          state = result.result.value;
+          if (state.focused && state.visibleHeading && state.scrolled) break;
+          await wait(100);
+        }
+        assert.deepEqual(state, { hash: '#experience', focused: true, visibleHeading: true, scrolled: true }, `${target.name} ${arrival} restores a visible, focused career destination after translations load`);
+      }
+    } finally {
+      await cdp.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: preference.identifier });
+      await cdp.send('Page.navigate', { url: 'about:blank' });
+    }
+  }
+}
+
 async function assertWorkshopInteractions(cdp) {
   const materials = await cdp.send('Runtime.evaluate', {
     expression: `(() => ({
@@ -1222,6 +1258,7 @@ async function captureScreenshotsAttempt(attempt) {
         language: target.language,
       });
     }
+    if (!providedUrl) await assertFreshAtelierDeepLinks(cdp, targets);
     languageRecovery = await assertLanguageRecoveryState(cdp);
 
     cdp.close();
@@ -1732,6 +1769,7 @@ try {
       orderedAtelierNavigation: providedUrl ? 'not-required-remote-baseline' : 'pass-back-forward-pointer-touch',
       careerDisclosureReading: providedUrl ? 'not-required-remote-baseline' : 'pass-keyboard-expand-read-collapse',
       resilientReading: providedUrl ? 'not-required-remote-baseline' : 'pass-resize-text-200-portrait-failure',
+      freshDeepLinks: providedUrl ? 'not-required-remote-baseline' : 'pass-initial-hash-reload-focus-visible-heading',
       telemetry: 'pass-privacy-safe-memory-bus',
       journeyEvents: 'pass',
       journeyEventSink: providedUrl ? 'pass-production-acknowledged' : 'not-required-local-runtime',

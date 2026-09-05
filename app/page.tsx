@@ -28,8 +28,18 @@ export default function Home() {
   const sound = useAtelierSound();
   const [commandOpen, setCommandOpen] = useState(false);
   const commandTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const initialAnchorHandled = useRef(false);
   const visitCount = useVisitCounter();
 
+  useEffect(() => {
+    if (loading || !translations || initialAnchorHandled.current) return;
+    initialAnchorHandled.current = true;
+    const destination = document.getElementById(window.location.hash.slice(1));
+    if (!destination) return;
+    destination.tabIndex = -1;
+    destination.focus({ preventScroll: true });
+    destination.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }, [loading, translations]);
 
 
   const openCommandDeck = useCallback(() => {
