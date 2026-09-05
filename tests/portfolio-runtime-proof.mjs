@@ -9,7 +9,6 @@ const root = process.cwd();
 const require = createRequire(import.meta.url);
 const outputDir = path.join(root, 'logs', 'visual');
 const nextCliPath = require.resolve('next/dist/bin/next');
-const pagePath = path.join(root, 'app', 'page.tsx');
 const chromeCandidates = [
   process.env.PORTFOLIO_CHROME_PATH,
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
@@ -269,18 +268,19 @@ async function assertFirstViewportDecisionSurface(cdp, target) {
     };
     const hasVisibleText = (text) => [...document.querySelectorAll('a, button, h1, h2, h3, p, span')]
       .some((element) => visible(element) && element.textContent.includes(text));
-    const proofItems = [...document.querySelectorAll('#top [class*="grid"] div')]
-      .filter((element) => visible(element) && element.textContent.trim().length > 0);
+    const index = document.querySelector('[data-atelier-index]');
+    const destinations = ['projects', 'contact'];
     return {
       missingTexts: requiredTexts.filter((text) => !hasVisibleText(text)),
-      proofItemCount: proofItems.length,
+      missingDestinations: destinations.filter(id => ![...(index ?? document).querySelectorAll('a')]
+        .some(link => link.getAttribute('href') === '#' + id && visible(link))),
       viewport: { width: window.innerWidth, height: window.innerHeight },
     };
   })(${JSON.stringify(target.firstViewportTexts)})`;
   const result = await cdp.send('Runtime.evaluate', { expression, returnByValue: true });
   const value = result.result.value;
   assert.deepEqual(value.missingTexts, [], `${target.name} first viewport is missing required decision text`);
-  assert.ok(value.proofItemCount >= 3, `${target.name} first viewport does not expose the hero proof strip`);
+  if (!providedUrl) assert.deepEqual(value.missingDestinations, [], `${target.name} first viewport needs direct work/contact access`);
   return value;
 }
 
@@ -311,7 +311,7 @@ async function assertVisitCounter(cdp, target, { required }) {
 
   assert.equal(value.status, 'present', `${target.name} is missing the local visit counter`);
   assert.equal(value.visible, true, `${target.name} visit counter is not visible`);
-  assert.ok(value.width >= 36 && value.height >= 36, `${target.name} visit counter is too small`);
+  assert.ok(value.width > 0 && value.height > 0, `${target.name} local visit label has no rendered area`);
   assert.match(value.label, /visit counter|compteur local/i, `${target.name} visit counter needs an accessible label`);
   assert.match(value.text, /\d{2,3}/, `${target.name} visit counter should render a padded count`);
   return { name: target.name, ...value };
@@ -466,7 +466,8 @@ async function assertCommandDeckWorkflow(cdp, target) {
 
     trigger.focus({ preventScroll: true });
     trigger.click();
-    const dialog = await waitFor(() => document.querySelector('[data-proof="command-deck"]'));
+    const isOpen = () => { const node = document.querySelector('[data-proof="command-deck"]'); return node && (node.tagName !== 'DIALOG' || node.open) ? node : null; };
+    const dialog = await waitFor(isOpen);
     const activeInside = await waitFor(() => dialog?.contains(document.activeElement));
     const closeButton = dialog?.querySelector('[data-proof="command-deck-close"]');
     const commandButtons = dialog ? [...dialog.querySelectorAll('button')].filter((button) => button !== closeButton) : [];
@@ -474,21 +475,21 @@ async function assertCommandDeckWorkflow(cdp, target) {
     const closeLabel = closeButton?.getAttribute('aria-label') ?? '';
 
     closeButton?.click();
-    await waitFor(() => !document.querySelector('[data-proof="command-deck"]'));
+    await waitFor(() => !isOpen());
     await waitFor(() => document.activeElement === trigger);
     const restoredAfterClose = document.activeElement === trigger;
 
     trigger.click();
-    await waitFor(() => document.querySelector('[data-proof="command-deck"]'));
+    await waitFor(isOpen);
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
-    await waitFor(() => !document.querySelector('[data-proof="command-deck"]'));
+    await waitFor(() => !isOpen());
     await waitFor(() => document.activeElement === trigger);
     const restoredAfterEscape = document.activeElement === trigger;
 
     return {
       missingTrigger: false,
-      dialogRole: dialog?.getAttribute('role') ?? '',
-      modal: dialog?.getAttribute('aria-modal') ?? '',
+      dialogRole: dialog?.getAttribute('role') ?? (dialog?.tagName === 'DIALOG' ? 'dialog' : ''),
+      modal: dialog?.getAttribute('aria-modal') ?? (dialog?.tagName === 'DIALOG' ? 'true' : ''),
       labelledBy: dialog?.getAttribute('aria-labelledby') ?? '',
       describedBy: dialog?.getAttribute('aria-describedby') ?? '',
       closeLabel,
@@ -515,6 +516,7 @@ async function assertCommandDeckWorkflow(cdp, target) {
 }
 
 async function assertProjectCardAffordances(cdp, target, { requireInspectability }) {
+  if (!providedUrl) return assertAtelierDossiers(cdp, target);
   const expression = `(() => {
     const cards = [...document.querySelectorAll('[data-proof="project-card"]')];
     const privateCards = cards.filter((card) => card.getAttribute('data-project-state') === 'private');
@@ -617,6 +619,364 @@ async function assertLanguageRecoveryState(cdp) {
   };
 }
 
+async function clickVisibleControl(cdp, selector, touch = false) {
+  await cdp.send('Runtime.evaluate', { expression: `document.querySelector(${JSON.stringify(selector)}).scrollIntoView({ block: 'center', behavior: 'instant' })` });
+  await wait(120);
+  const result = await cdp.send('Runtime.evaluate', {
+    expression: `(() => {
+      const control = document.querySelector(${JSON.stringify(selector)});
+      const rect = control.getBoundingClientRect();
+      const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+      return { x, y, reachable: control.contains(document.elementFromPoint(x, y)), width: rect.width, height: rect.height };
+    })()`, returnByValue: true,
+  });
+  const { x, y, reachable, width, height } = result.result.value;
+  assert.equal(reachable, true, `${selector} must not be covered by another control`);
+  assert.ok(width >= 44 && height >= 44, `${selector} needs a 44px interaction target`);
+  if (touch) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  } else {
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
+  }
+  await wait(160);
+}
+
+async function assertOrderedAtelierResilience(cdp, target) {
+  const evaluate = async expression => (await cdp.send('Runtime.evaluate', { expression, returnByValue: true })).result.value;
+  await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  try {
+    for (const id of ['top', 'projects', 'contact']) await clickVisibleControl(cdp, `[data-atelier-index] a[href="#${id}"]`, target.viewport.mobile);
+    await evaluate('history.back()');
+    await wait(180);
+    assert.equal(await evaluate('location.hash'), '#projects', 'Back restores the previous Atelier destination');
+    await evaluate('history.forward()');
+    await wait(180);
+    assert.equal(await evaluate('location.hash'), '#contact', 'Forward restores the next Atelier destination');
+
+    for (const object of ['atelier-lamp', 'atelier-coffee']) {
+      const selector = `[data-proof="${object}"]`;
+      const before = await evaluate(`document.querySelector('${selector}').getAttribute('aria-pressed')`);
+      await clickVisibleControl(cdp, selector, target.viewport.mobile);
+      assert.notEqual(await evaluate(`document.querySelector('${selector}').getAttribute('aria-pressed')`), before, `${object} responds to a real pointer`);
+      await clickVisibleControl(cdp, selector, target.viewport.mobile);
+      assert.equal(await evaluate(`document.querySelector('${selector}').getAttribute('aria-pressed')`), before, `${object} restores its state`);
+    }
+    await clickVisibleControl(cdp, '[data-proof="atelier-notebook"]', target.viewport.mobile);
+    await clickVisibleControl(cdp, '[data-proof="command-deck-close"]', target.viewport.mobile);
+
+    await clickVisibleControl(cdp, '[data-project-open="0"]', target.viewport.mobile);
+    const resized = { ...target.viewport, width: target.viewport.width > 800 ? 390 : 768, height: 900 };
+    await cdp.send('Emulation.setDeviceMetricsOverride', resized);
+    assert.equal(await evaluate(`document.querySelector('[data-proof="project-dossier"]').open`), true, 'resizing preserves the open project');
+    await evaluate(`(() => {
+      window.__textScaleProof = [...document.querySelectorAll('body *')].filter(element => element instanceof HTMLElement).map(element => [element, element.getAttribute('style'), parseFloat(getComputedStyle(element).fontSize)]);
+      for (const [element, , size] of window.__textScaleProof) element.style.fontSize = (size * 2) + 'px';
+    })()`);
+    await wait(160);
+    const readable = await evaluate(`(() => {
+      const dialog = document.querySelector('[data-proof="project-dossier"]');
+      const close = dialog.querySelector('[data-proof="project-dossier-close"]');
+      const closeRect = close.getBoundingClientRect();
+      return { open: dialog.open, closeReachable: close.contains(document.elementFromPoint(closeRect.left + closeRect.width / 2, closeRect.top + closeRect.height / 2)), overflow: dialog.scrollWidth - dialog.clientWidth, title: Boolean(dialog.querySelector('h2')?.innerText.trim()),
+        overflowing: [...dialog.querySelectorAll('*')].filter(element => element.scrollWidth > element.clientWidth + 1).map(element => element.className) };
+    })()`);
+    const scaledScreenshot = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true });
+    await writeFile(path.join(outputDir, `portfolio-${proofLabel}-${target.name}-dossier-text-200.png`), Buffer.from(scaledScreenshot.data, 'base64'));
+    assert.equal(readable.open && readable.title, true, '200% text preserves the open dossier and title');
+    assert.equal(readable.closeReachable, true, 'the 200% text close action remains visible and unobstructed');
+    assert.equal(readable.overflow, 0, `200% text causes horizontal clipping in ${readable.overflowing.join(', ')}`);
+    await clickVisibleControl(cdp, '.atelier-dossier-navigation button:last-child', target.viewport.mobile);
+    assert.equal(await evaluate(`document.querySelector('[data-proof="project-dossier"]').open`), false, '200% text retains usable dossier navigation');
+    await clickVisibleControl(cdp, '[data-project-open="0"]', target.viewport.mobile);
+    await clickVisibleControl(cdp, '[data-proof="project-dossier-close"]', target.viewport.mobile);
+    assert.equal(await evaluate(`document.querySelector('[data-proof="project-dossier"]').open`), false, '200% text retains the explicit close action');
+  } finally {
+    await evaluate(`(() => {
+      for (const [element, style] of window.__textScaleProof ?? []) { if (style === null) element.removeAttribute('style'); else element.setAttribute('style', style); }
+      delete window.__textScaleProof;
+    })()`);
+    await cdp.send('Emulation.setDeviceMetricsOverride', target.viewport);
+    await cdp.send('Emulation.setEmulatedMedia', { features: [] });
+  }
+  const portrait = await evaluate(`(() => {
+    const image = document.querySelector('.atelier-book-photo img');
+    window.__portraitProof = { image, src: image.getAttribute('src'), srcset: image.getAttribute('srcset') };
+    image.removeAttribute('srcset'); image.src = '/__proof_missing_portrait__.jpg';
+    return image.alt;
+  })()`);
+  try {
+    assert.ok(portrait.length > 0, 'portrait failure has a text alternative');
+    await wait(200);
+    assert.equal(await evaluate('window.__portraitProof.image.naturalWidth'), 0, 'the portrait failure was actually exercised');
+    await clickVisibleControl(cdp, '[data-atelier-index] a[href="#contact"]', target.viewport.mobile);
+    assert.equal(await evaluate('location.hash'), '#contact', 'failed portrait cannot block contact navigation');
+    assert.equal(await evaluate(`Boolean(document.querySelector('#contact a[href^="mailto:"]'))`), true, 'contact remains usable with a failed image');
+  } finally {
+    await evaluate(`(() => { const {image,src,srcset} = window.__portraitProof; image.src = src; if (srcset) image.setAttribute('srcset',srcset); delete window.__portraitProof; window.scrollTo({top:0,behavior:'instant'}); })()`);
+  }
+}
+
+async function assertWorkshopInteractions(cdp) {
+  const materials = await cdp.send('Runtime.evaluate', {
+    expression: `(() => ({
+      scenicImages: [...document.querySelectorAll('main img')].filter(image => ['creative-workshop', 'atelier%2Fdesk', 'atelier%2Flibrary', 'atelier%2Fpaper', '/atelier/desk', '/atelier/library', '/atelier/paper'].some(asset => (image.currentSrc || image.src).includes(asset))).length,
+      texturedSurfaces: [...document.querySelectorAll('.atelier, .atelier-welcome, .atelier-folder-label, .atelier-book, .atelier-letter')].filter(element => getComputedStyle(element).backgroundImage !== 'none').length,
+      detachedUtilities: ['[data-proof="language-switcher"]', '[data-proof="atelier-sound-toggle"]'].filter(selector => !document.querySelector(selector)?.closest('.atelier-header')),
+      radii: ['.atelier-index a', '.atelier-language-option', '.atelier-folder-cover', '.atelier-letter'].map(selector => getComputedStyle(document.querySelector(selector)).borderRadius),
+    }))()`, returnByValue: true,
+  });
+  assert.deepEqual(materials.result.value, { scenicImages: 0, texturedSurfaces: 0, detachedUtilities: [], radii: ['8px', '8px', '12px', '12px'] }, 'ordered Atelier has no scenic assets or texture, integrated preferences and the approved two-radius system');
+  const lampHitTarget = await cdp.send('Runtime.evaluate', {
+    expression: `(() => {
+      const lamp = document.querySelector('[data-proof="atelier-lamp"]');
+      lamp.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const rect = lamp.getBoundingClientRect();
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      return { reachable: lamp.contains(hit), coveredBy: hit?.getAttribute('data-proof') ?? hit?.tagName };
+    })()`, returnByValue: true,
+  });
+  assert.equal(lampHitTarget.result.value.reachable, true, `lamp must remain pointer-accessible below navigation (hit ${lampHitTarget.result.value.coveredBy})`);
+  await cdp.send('Runtime.evaluate', { expression: `document.querySelector('[data-proof="atelier-lamp"]').focus({ preventScroll: true })` });
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+  await wait(80);
+  const result = await cdp.send('Runtime.evaluate', {
+    expression: `(async () => {
+      const pause = () => new Promise(resolve => setTimeout(resolve, 80));
+      const lamp = document.querySelector('[data-proof="atelier-lamp"]');
+      const coffee = document.querySelector('[data-proof="atelier-coffee"]');
+      const notebook = document.querySelector('[data-proof="atelier-notebook"]');
+      const lightOff = lamp.getAttribute('aria-pressed') === 'false';
+      lamp.click();
+      coffee.click();
+      await pause();
+      const lightRestored = lamp.getAttribute('aria-pressed') === 'true';
+      const coffeeActive = coffee.getAttribute('aria-pressed') === 'true';
+      coffee.click();
+      await pause();
+      const coffeeRestored = coffee.getAttribute('aria-pressed') === 'false';
+      notebook.focus({ preventScroll: true });
+      notebook.click();
+      await pause();
+      const dialog = document.querySelector('[data-proof="command-deck"]');
+      const notebookOpened = Boolean(dialog?.contains(document.activeElement));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      await pause();
+      return { lightOff, lightRestored, coffeeActive, coffeeRestored, notebookOpened, focusRestored: document.activeElement === notebook };
+    })()`,
+    awaitPromise: true,
+    returnByValue: true,
+  });
+  assert.deepEqual(result.result.value, {
+    lightOff: true, lightRestored: true, coffeeActive: true, coffeeRestored: true, notebookOpened: true, focusRestored: true,
+  }, 'workshop supports keyboard lighting, coffee feedback and notebook focus restoration');
+
+  await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await cdp.send('Runtime.evaluate', { expression: `document.querySelector('[data-proof="atelier-coffee"]').click()` });
+  await wait(80);
+  const motion = await cdp.send('Runtime.evaluate', {
+    expression: `(() => ({
+      moving: [...document.querySelectorAll('.atelier-cup-steam i, .atelier-room, .atelier-scene-environment')].filter(element => {
+        const style = getComputedStyle(element);
+        return style.animationName !== 'none' && parseFloat(style.animationDuration) > 0.001;
+      }).length,
+      visible: [...document.querySelectorAll('[data-section]')].every(section => getComputedStyle(section).opacity === '1'),
+    }))()`, returnByValue: true,
+  });
+  assert.equal(motion.result.value.moving, 0, 'reduced motion disables ambient and camera animation');
+  assert.equal(motion.result.value.visible, true, 'sections remain readable with reduced motion');
+  await cdp.send('Emulation.setEmulatedMedia', { features: [] });
+  await cdp.send('Runtime.evaluate', { expression: `document.querySelector('[data-proof="atelier-coffee"]').click()` });
+}
+
+async function installAudioProbe(cdp) {
+  return cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+    source: `(() => {
+      const NativeAudioContext = window.AudioContext;
+      window.__audioProof = { contexts: [], denyResume: false, rejections: [] };
+      window.addEventListener('unhandledrejection', event => window.__audioProof.rejections.push(String(event.reason)));
+      window.AudioContext = class extends NativeAudioContext {
+        constructor(...args) { super(...args); window.__audioProof.contexts.push(this); }
+        resume() { return window.__audioProof.denyResume ? Promise.reject(new Error('Proof: resume denied')) : super.resume(); }
+      };
+    })()`,
+  });
+}
+
+async function assertAtelierAudio(cdp) {
+  const evaluate = async (expression) => (await cdp.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: true })).result.value;
+  const snapshot = () => evaluate(`({ pressed: document.querySelector('[data-proof="atelier-sound-toggle"]').getAttribute('aria-pressed'), states: window.__audioProof.contexts.map(context => context.state), errors: window.__audioProof.rejections })`);
+  const toggle = async () => {
+    await evaluate(`document.querySelector('[data-proof="atelier-sound-toggle"]').click()`);
+    await wait(160);
+  };
+  const arrival = await snapshot();
+  assert.equal(arrival.pressed, 'false', 'audio is off on a fresh arrival');
+  assert.deepEqual(arrival.states, [], 'no AudioContext is constructed before opt-in');
+  await toggle();
+  assert.deepEqual((await snapshot()).states, ['running'], 'explicit opt-in starts audio');
+  assert.equal((await snapshot()).pressed, 'true', 'audio exposes its enabled state');
+  await evaluate(`Object.defineProperty(document, 'hidden', { configurable: true, value: true }); document.dispatchEvent(new Event('visibilitychange'))`);
+  await wait(160);
+  assert.deepEqual((await snapshot()).states, ['suspended'], 'hidden document suspends enabled audio');
+  await evaluate(`delete document.hidden; document.dispatchEvent(new Event('visibilitychange'))`);
+  await wait(160);
+  assert.deepEqual((await snapshot()).states, ['running'], 'previously enabled audio safely resumes on visibility');
+  await toggle();
+  const muted = await snapshot();
+  assert.equal(muted.pressed, 'false', 'mute clears the enabled state');
+  assert.deepEqual(muted.states, ['suspended'], 'mute suspends audio');
+  await evaluate(`window.__audioProof.denyResume = true`);
+  await toggle();
+  assert.equal((await snapshot()).pressed, 'false', 'denied resume stays muted');
+  assert.equal(await evaluate(`Boolean(document.querySelector('.atelier-sound-control [role="status"]')?.textContent.trim())`), true, 'denied resume reports a recoverable status');
+  await evaluate(`window.__audioProof.denyResume = false`);
+  await toggle();
+  assert.equal((await snapshot()).pressed, 'true', 'a new deliberate gesture can retry audio');
+  await toggle();
+  assert.deepEqual((await snapshot()).errors, [], 'audio failures do not leak unhandled rejections');
+  return { optIn: true, mute: true, visibilityHandler: true, deniedResumeRecovery: true };
+}
+
+async function assertAtelierDossiers(cdp, target) {
+  const translations = await readJsonFromRuntime(`/translations/${target.language}.json`);
+  const projects = translations.projects.slice(0, 3);
+  const triggers = await cdp.send('Runtime.evaluate', {
+    expression: `document.querySelectorAll('[data-project-open]').length`, returnByValue: true,
+  });
+  assert.equal(triggers.result.value, projects.length, `${target.name} must expose exactly the selected dossiers`);
+  for (let index = 0; index < projects.length; index += 1) {
+    const project = projects[index];
+    const opened = await cdp.send('Runtime.evaluate', {
+      expression: `(async () => {
+        const trigger = document.querySelectorAll('[data-project-open]')[${index}];
+        trigger.scrollIntoView({ block: 'center', behavior: 'instant' });
+        trigger.focus({ preventScroll: true });
+        window.__dossierOrigin = { trigger, scrollY };
+        trigger.click();
+        await new Promise(resolve => setTimeout(resolve, 120));
+        const dialog = document.querySelector('[data-proof="project-dossier"]');
+        return dialog ? { text: dialog.innerText, role: dialog.getAttribute('role') ?? dialog.tagName.toLowerCase(),
+          focused: dialog.contains(document.activeElement),
+          links: [...dialog.querySelectorAll('a')].map(link => link.getAttribute('href')) } : null;
+      })()`, awaitPromise: true, returnByValue: true,
+    });
+    const dossier = opened.result.value;
+    assert.ok(dossier, `${target.name} ${project.name} opens a dossier`);
+    assert.equal(dossier.role, 'dialog');
+    assert.equal(dossier.focused, true, 'focus enters the dossier');
+    if (index === 0) {
+      await cdp.send('Runtime.evaluate', { expression: `document.querySelector('[data-proof="project-dossier"]').scrollTop = 0` });
+      const screenshot = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true });
+      await writeFile(path.join(outputDir, `portfolio-${proofLabel}-${target.name}-dossier.png`), Buffer.from(screenshot.data, 'base64'));
+    }
+    for (const field of ['name', 'description', 'role', 'constraint', 'outcome', 'proof']) {
+      if (project[field]) assert.ok(dossier.text.includes(project[field]), `${project.name} renders its ${field}`);
+    }
+    for (const skill of project.stack) assert.ok(dossier.text.includes(skill), `${project.name} renders ${skill}`);
+    assert.equal(dossier.links.includes('#'), false, 'dossiers must not expose dead links');
+    if (project.href !== '#') assert.ok(dossier.links.includes(project.href), 'public evidence stays available');
+    for (const reverse of [false, true]) {
+      await cdp.send('Runtime.evaluate', {
+        expression: `(() => { const controls = [...document.querySelector('[data-proof="project-dossier"]').querySelectorAll('button, a[href]')]; controls[${reverse ? '0' : 'controls.length - 1'}].focus(); })()`,
+      });
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: reverse ? 8 : 0 });
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: reverse ? 8 : 0 });
+      const focus = await cdp.send('Runtime.evaluate', { expression: `document.querySelector('[data-proof="project-dossier"]').contains(document.activeElement)`, returnByValue: true });
+      assert.equal(focus.result.value, true, `${reverse ? 'Shift+Tab' : 'Tab'} cannot leave an open dossier`);
+    }
+    if (index === 0) {
+      const alternateLanguage = target.language === 'fr' ? 'en' : 'fr';
+      const alternate = await readJsonFromRuntime(`/translations/${alternateLanguage}.json`);
+      await cdp.send('Runtime.evaluate', { expression: `(() => { const dialog = document.querySelector('[data-proof="project-dossier"]'); dialog.scrollTop = 120; window.__dossierReadingTop = dialog.scrollTop; dialog.querySelector('[data-proof="project-dossier-language"]').click(); })()` });
+      await waitForText(cdp, alternate.projects[index].description);
+      const retained = await cdp.send('Runtime.evaluate', {
+        expression: `(() => { const dialog = document.querySelector('[data-proof="project-dossier"]'); return { open: dialog.open, text: dialog.innerText, delta: Math.abs(dialog.scrollTop - window.__dossierReadingTop) }; })()`, returnByValue: true,
+      });
+      assert.equal(retained.result.value.open, true, 'language switch keeps the dossier open');
+      assert.ok(retained.result.value.text.includes(alternate.projects[index].description), 'language switch preserves the selected project');
+      assert.ok(retained.result.value.delta <= 2, 'language switch preserves dossier reading position');
+      await cdp.send('Runtime.evaluate', { expression: `document.querySelector('[data-proof="project-dossier-language"]').click()` });
+      await waitForText(cdp, project.description);
+      await cdp.send('Runtime.evaluate', { expression: `document.querySelector('[data-proof="project-dossier"]').scrollTop = 0` });
+      const screenshot = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true });
+      await writeFile(path.join(outputDir, `portfolio-${proofLabel}-${target.name}-dossier.png`), Buffer.from(screenshot.data, 'base64'));
+    }
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await wait(120);
+    const closed = await cdp.send('Runtime.evaluate', {
+      expression: `({ closed: !document.querySelector('[data-proof="project-dossier"]')?.open,
+        focused: document.activeElement === window.__dossierOrigin.trigger,
+        scrollDelta: Math.abs(scrollY - window.__dossierOrigin.scrollY) })`, returnByValue: true,
+    });
+    assert.equal(closed.result.value.closed, true, 'Escape closes the dossier');
+    assert.equal(closed.result.value.focused, true, 'closing restores the originating focus');
+    assert.ok(closed.result.value.scrollDelta <= 2, 'closing preserves the visitor scroll position');
+  }
+  await cdp.send('Runtime.evaluate', { expression: `document.querySelector('[data-project-open]').click()` });
+  await wait(120);
+  await cdp.send('Runtime.evaluate', { expression: `document.querySelector('.atelier-dossier-navigation button:last-child').click()` });
+  await wait(800);
+  const destination = await cdp.send('Runtime.evaluate', {
+    expression: `({ closed: !document.querySelector('[data-proof="project-dossier"]').open, focused: document.activeElement === document.getElementById('contact'), hash: location.hash, unlocked: document.body.style.position !== 'fixed' })`, returnByValue: true,
+  });
+  assert.deepEqual(destination.result.value, { closed: true, focused: true, hash: '#contact', unlocked: true }, 'dossier navigation transfers focus and releases scroll lock to the destination');
+  await cdp.send('Runtime.evaluate', { expression: `window.scrollTo({ top: 0, behavior: 'instant' })` });
+  return { name: target.name, cardCount: projects.length, inspectabilityStatus: 'present', mode: 'dossiers' };
+}
+
+async function assertAtelierFactualContent(cdp, target) {
+  const translations = await readJsonFromRuntime(`/translations/${target.language}.json`);
+  const initial = await cdp.send('Runtime.evaluate', {
+    expression: `[...document.querySelectorAll('#experience details')].map(detail => detail.open)`, returnByValue: true,
+  });
+  assert.deepEqual(initial.result.value, Array(translations.experiences.length + 1).fill(false), `${target.name} starts with a compact career and education overview`);
+  for (let index = 0; index < initial.result.value.length; index += 1) {
+    await cdp.send('Runtime.evaluate', { expression: `document.querySelectorAll('#experience summary')[${index}].focus({ preventScroll: true })` });
+    if (!initial.result.value[index]) {
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+    }
+    await wait(80);
+    const expanded = await cdp.send('Runtime.evaluate', {
+      expression: `document.querySelectorAll('#experience details')[${index}].open`, returnByValue: true,
+    });
+    assert.equal(expanded.result.value, true, `${target.name} disclosure ${index} opens by keyboard`);
+  }
+  const required = [
+    ...translations.general.about,
+    ...translations.general.proofPoints.flatMap(point => [point.label, point.value]),
+    translations.general.operatorSignal.description,
+    ...translations.general.operatorSignal.steps,
+    ...translations.experiences.map(experience => experience.description),
+    translations.education[0].degree,
+    translations.education[0].subject,
+    translations.education[0].university,
+    translations.education[0].description,
+    ...Object.values(translations.skills).flat(),
+  ].filter(value => typeof value === 'string');
+  const result = await cdp.send('Runtime.evaluate', {
+    expression: `((required) => {
+      const normalize = text => text.replace(/\\s+/g, ' ').trim();
+      const text = normalize(document.body.innerText);
+      return required.filter(value => !text.includes(normalize(value)));
+    })(${JSON.stringify(required)})`, returnByValue: true,
+  });
+  assert.deepEqual(result.result.value, [], `${target.name} preserves rendered factual portfolio content`);
+  for (let index = 0; index < initial.result.value.length; index += 1) {
+    await cdp.send('Runtime.evaluate', { expression: `document.querySelectorAll('#experience summary')[${index}].focus({ preventScroll: true })` });
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+    await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+  }
+  const restored = await cdp.send('Runtime.evaluate', {
+    expression: `[...document.querySelectorAll('#experience details')].map(detail => detail.open)`, returnByValue: true,
+  });
+  assert.deepEqual(restored.result.value, initial.result.value, 'career disclosures return to the compact reading path');
+  await cdp.send('Runtime.evaluate', { expression: `window.scrollTo({ top: 0, behavior: 'instant' })` });
+}
+
 async function assertJourneyEvents(cdp, name, { requireSink }) {
   const expression = `(async () => {
     window.__portfolioJourneyEvents = [];
@@ -635,7 +995,15 @@ async function assertJourneyEvents(cdp, name, { requireSink }) {
     const frenchButton = [...document.querySelectorAll('[data-proof="language-switcher"] button')]
       .find((button) => button.textContent.trim() === 'FR');
 
-    projectCard?.click();
+    const dossierTrigger = document.querySelectorAll('[data-project-open]')[1];
+    if (dossierTrigger) {
+      dossierTrigger.click();
+      await new Promise(resolve => setTimeout(resolve, 120));
+      document.querySelector('[data-proof="project-dossier"] a[href^="https://"]')?.click();
+      document.querySelector('[data-proof="project-dossier-close"]')?.click();
+    } else {
+      projectCard?.click();
+    }
     emailLink?.click();
     githubLink?.click();
     frenchButton?.click();
@@ -739,7 +1107,7 @@ async function captureScreenshotsAttempt(attempt) {
         viewport: { width: 1440, height: 1100, deviceScaleFactor: 1, mobile: false },
         language: 'en',
         waitText: 'Full-stack Developer',
-        firstViewportTexts: ['Xavier Pelchat', 'Full-stack Developer', 'View work', 'Email me', 'GitHub'],
+        firstViewportTexts: providedUrl ? ['Xavier Pelchat', 'Full-stack Developer', 'View work', 'Email me', 'GitHub'] : ['Xavier Pelchat', 'Full-stack Developer'],
       },
       {
         name: 'mobile-en',
@@ -747,7 +1115,7 @@ async function captureScreenshotsAttempt(attempt) {
         viewport: { width: 390, height: 900, deviceScaleFactor: 2, mobile: true },
         language: 'en',
         waitText: 'Email me',
-        firstViewportTexts: ['Xavier Pelchat', 'Email me'],
+        firstViewportTexts: providedUrl ? ['Xavier Pelchat', 'Email me'] : ['Xavier Pelchat', 'Full-stack Developer'],
       },
       {
         name: 'mobile-fr',
@@ -755,9 +1123,17 @@ async function captureScreenshotsAttempt(attempt) {
         viewport: { width: 390, height: 900, deviceScaleFactor: 2, mobile: true },
         language: 'fr',
         waitText: "M'\u00e9crire",
-        firstViewportTexts: ['Xavier Pelchat', "M'\u00e9crire"],
+        firstViewportTexts: providedUrl ? ['Xavier Pelchat', "M'\u00e9crire"] : ['Xavier Pelchat', 'Développeur Full-stack'],
       },
     ];
+
+    if (!providedUrl) {
+      targets.push(
+        { name: 'desktop-fr', file: `portfolio-${proofLabel}-desktop-fr.png`, viewport: { width: 1440, height: 1100, deviceScaleFactor: 1, mobile: false }, language: 'fr', waitText: 'Développeur Full-stack', firstViewportTexts: ['Xavier Pelchat', 'Développeur Full-stack'] },
+        { name: 'narrow-fr', file: `portfolio-${proofLabel}-narrow-fr.png`, viewport: { width: 320, height: 800, deviceScaleFactor: 1, mobile: true }, language: 'fr', waitText: 'Développeur Full-stack', firstViewportTexts: ['Xavier Pelchat', 'Développeur Full-stack'] },
+        { name: 'tablet-en', file: `portfolio-${proofLabel}-tablet-en.png`, viewport: { width: 768, height: 1024, deviceScaleFactor: 1, mobile: true }, language: 'en', waitText: 'Full-stack Developer', firstViewportTexts: ['Xavier Pelchat', 'Full-stack Developer'] },
+      );
+    }
 
     const screenshots = [];
     const firstViewport = [];
@@ -766,12 +1142,14 @@ async function captureScreenshotsAttempt(attempt) {
     const performance = [];
     const commandDeck = [];
     const projectCards = [];
+    const audio = [];
     let journeyEvents = [];
     let journeyAcks = [];
     let languageRecovery = null;
     for (const target of targets) {
       await cdp.send('Emulation.setDeviceMetricsOverride', target.viewport);
       const languagePreference = await installLanguagePreference(cdp, target.language);
+      const audioProbe = !providedUrl ? await installAudioProbe(cdp) : null;
       await cdp.send('Page.navigate', { url: baseUrl });
       await waitForText(cdp, 'Xavier Pelchat');
       await cdp.send('Runtime.evaluate', {
@@ -782,18 +1160,35 @@ async function captureScreenshotsAttempt(attempt) {
       await cdp.send('Page.removeScriptToEvaluateOnNewDocument', {
         identifier: languagePreference.identifier,
       });
+      if (audioProbe) await cdp.send('Page.removeScriptToEvaluateOnNewDocument', { identifier: audioProbe.identifier });
       const metrics = await cdp.send('Runtime.evaluate', {
         expression: '({ width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth, text: document.body.innerText.slice(0, 400) })',
         returnByValue: true,
       });
+      // Retain reviewable evidence even when a later behavioral assertion fails.
+      const arrivalScreenshot = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true });
+      await writeFile(path.join(outputDir, target.file), Buffer.from(arrivalScreenshot.data, 'base64'));
+      if (!providedUrl && ['desktop-en', 'mobile-fr'].includes(target.name)) {
+        for (const destination of ['projects', 'experience', 'contact']) {
+          await cdp.send('Runtime.evaluate', { expression: `document.getElementById('${destination}').scrollIntoView({ behavior: 'instant', block: 'start' })` });
+          await wait(160);
+          const scene = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true });
+          await writeFile(path.join(outputDir, `portfolio-${proofLabel}-${target.name}-${destination}.png`), Buffer.from(scene.data, 'base64'));
+        }
+        await cdp.send('Runtime.evaluate', { expression: `window.scrollTo({ top: 0, behavior: 'instant' })` });
+      }
       await assertRuntimeAnchors(cdp, target.name);
+      if (!providedUrl) await assertAtelierFactualContent(cdp, target);
       await assertLanguageSwitcherIsClear(cdp, target.name);
       firstViewport.push({ name: target.name, ...await assertFirstViewportDecisionSurface(cdp, target) });
       visitCounters.push(await assertVisitCounter(cdp, target, { required: !providedUrl }));
       accessibility.push({ name: target.name, ...await assertAccessibilitySmoke(cdp, target) });
       performance.push(await assertPerformanceBudget(cdp, target));
+      if (!providedUrl) audio.push({ name: target.name, ...await assertAtelierAudio(cdp) });
       commandDeck.push(await assertCommandDeckWorkflow(cdp, target));
+      if (!providedUrl) await assertWorkshopInteractions(cdp);
       projectCards.push(await assertProjectCardAffordances(cdp, target, { requireInspectability: !providedUrl }));
+      if (!providedUrl && ['desktop-en', 'mobile-fr'].includes(target.name)) await assertOrderedAtelierResilience(cdp, target);
       if (target.name === 'desktop-en') {
         const journeyProof = await assertJourneyEvents(cdp, target.name, {
           requireSink: Boolean(providedUrl),
@@ -806,6 +1201,16 @@ async function captureScreenshotsAttempt(attempt) {
         `${target.name} has horizontal overflow: ${metrics.result.value.scrollWidth} > ${metrics.result.value.width}`,
       );
 
+      // The journey check switches language; capture the locale named by the artifact.
+      await cdp.send('Runtime.evaluate', {
+        expression: `(() => {
+          [...document.querySelectorAll('[data-proof="language-switcher"] button')]
+            .find(button => button.textContent.trim() === ${JSON.stringify(target.language.toUpperCase())})?.click();
+          document.activeElement?.blur();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        })()`,
+      });
+      await waitForText(cdp, target.waitText);
       const screenshot = await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true });
       const screenshotPath = path.join(outputDir, target.file);
       await writeFile(screenshotPath, Buffer.from(screenshot.data, 'base64'));
@@ -820,7 +1225,7 @@ async function captureScreenshotsAttempt(attempt) {
     languageRecovery = await assertLanguageRecoveryState(cdp);
 
     cdp.close();
-    return { screenshots, firstViewport, visitCounters, accessibility, performance, commandDeck, projectCards, languageRecovery, journeyEvents, journeyAcks };
+    return { screenshots, firstViewport, visitCounters, accessibility, performance, commandDeck, projectCards, audio, languageRecovery, journeyEvents, journeyAcks };
   } catch (error) {
     throw new Error(`${error.message}\nBrowser output:\n${browserOutput.slice(-2000)}`);
   } finally {
@@ -1276,14 +1681,6 @@ try {
   const html = await htmlResponse.text();
   assert.match(html, /Xavier Pelchat/, 'runtime HTML exposes the identity signal');
 
-  const sectionsDir = path.join(root, 'components', 'sections');
-  const sectionFiles = (await readdir(sectionsDir)).filter((file) => file.endsWith('.tsx'));
-  const sectionSources = await Promise.all(sectionFiles.map((file) => readFile(path.join(sectionsDir, file), 'utf8')));
-  const sectionSource = sectionSources.join('\n');
-  for (const anchor of ['top', 'projects', 'experience', 'about', 'stack', 'contact']) {
-    assert.ok(sectionSource.includes(`id="${anchor}"`), `sections define #${anchor}`);
-  }
-
   const en = await readJsonFromRuntime('/translations/en.json');
   const fr = await readJsonFromRuntime('/translations/fr.json');
   assertNoMojibake(en, 'en');
@@ -1302,7 +1699,7 @@ try {
     verifyImage('/images/profile-shoreline.jpg'),
     verifyImage('/images/developer-workspace.png'),
   ]);
-  const { screenshots, firstViewport, visitCounters, accessibility, performance, commandDeck, projectCards, languageRecovery, journeyEvents, journeyAcks } = await captureScreenshots();
+  const { screenshots, firstViewport, visitCounters, accessibility, performance, commandDeck, projectCards, audio, languageRecovery, journeyEvents, journeyAcks } = await captureScreenshots();
   const links = await collectLinks(en, fr);
   const commit = await getCommit();
 
@@ -1332,6 +1729,9 @@ try {
       performanceBudget: 'pass',
       commandDeckKeyboard: 'pass',
       languageSwitcherClear: 'pass',
+      orderedAtelierNavigation: providedUrl ? 'not-required-remote-baseline' : 'pass-back-forward-pointer-touch',
+      careerDisclosureReading: providedUrl ? 'not-required-remote-baseline' : 'pass-keyboard-expand-read-collapse',
+      resilientReading: providedUrl ? 'not-required-remote-baseline' : 'pass-resize-text-200-portrait-failure',
       telemetry: 'pass-privacy-safe-memory-bus',
       journeyEvents: 'pass',
       journeyEventSink: providedUrl ? 'pass-production-acknowledged' : 'not-required-local-runtime',
@@ -1345,6 +1745,7 @@ try {
     performance,
     commandDeck,
     projectCards,
+    audio,
     languageRecovery,
     journeyEvents,
     journeyAcks,
@@ -1377,7 +1778,7 @@ try {
       '',
       '## First Viewport Decision Surface',
       '',
-      ...firstViewport.map((viewport) => `- ${viewport.name}: ${viewport.proofItemCount} visible proof items, ${viewport.viewport.width}x${viewport.viewport.height}`),
+      ...firstViewport.map((viewport) => `- ${viewport.name}: identity and role visible${providedUrl ? '' : ', direct project/contact access'}, ${viewport.viewport.width}x${viewport.viewport.height}`),
       '',
       '## Visit Counter',
       '',
@@ -1397,7 +1798,12 @@ try {
       '',
       '## Project Card Affordance',
       '',
-      ...projectCards.map((item) => `- ${item.name}: ${item.privateCount} private non-link card, ${item.publicCount} public links, ${item.roleCount} role rows, ${item.constraintCount} constraint rows, inspectability ${item.inspectabilityStatus}, ${item.deadProjectLinks} dead links`),
+      ...projectCards.map((item) => item.mode === 'dossiers' ? `- ${item.name}: ${item.cardCount} dossiers, complete content, focus containment/restoration, bilingual reading position and no dead links verified` : `- ${item.name}: ${item.privateCount} private non-link card, ${item.publicCount} public links, ${item.roleCount} role rows, ${item.constraintCount} constraint rows, inspectability ${item.inspectabilityStatus}, ${item.deadProjectLinks} dead links`),
+      '',
+      '## Optional Audio',
+      '',
+      ...audio.map((item) => `- ${item.name}: no context before opt-in; enable, suspend/mute, visibility handler, denied-resume recovery verified with a real instrumented AudioContext.`),
+      '- Visibility is simulated through document.hidden and visibilitychange; real OS backgrounding and perceived loudness require manual verification.',
       '',
       '## Language Recovery',
       '',

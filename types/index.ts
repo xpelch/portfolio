@@ -115,6 +115,49 @@ export interface Translations {
   education: Education[];
   projects: Project[];
   home: HomeCopy;
+  atelier: AtelierCopy;
+}
+
+export interface AtelierCopy {
+    portraitAlt: string;
+    portraitCaption: string;
+    qualityLabel: string;
+    agenticLabel: string;
+  welcome: string;
+  welcomeNote: string;
+  scrollInvitation: string;
+  indexLabel: string;
+  entryLabel: string;
+  deskLabel: string;
+  libraryLabel: string;
+  contactLabel: string;
+  deskHeading: string;
+  deskNote: string;
+  openProject: string;
+  closeDossier: string;
+  dossierLabel: string;
+  backToWorkshop: string;
+  libraryHeading: string;
+  libraryNote: string;
+  experienceNotebook: string;
+  profileNotebook: string;
+  stackNotebook: string;
+  contactNote: string;
+  lampLabel: string;
+  lampOn: string;
+  lampOff: string;
+  coffeeLabel: string;
+  coffeeWarm: string;
+  coffeeRest: string;
+  notebookLabel: string;
+  soundLabel: string;
+  soundOn: string;
+  soundOff: string;
+  soundUnavailable: string;
+  roomAlt: string;
+  deskAlt: string;
+  libraryAlt: string;
+  skipToWork: string;
 }
 
 export interface HomeCopy {

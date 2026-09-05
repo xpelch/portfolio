@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-primary-100: oklch(0.24 0.042 190);
@@ -25,14 +25,14 @@
   --color-on-background: oklch(0.92 0.022 112);
   --color-on-surface: oklch(0.965 0.016 112);
   --color-text-secondary: oklch(0.78 0.026 126);
-  --color-text-muted: oklch(0.62 0.027 140);
+  --color-text-muted: oklch(0.72 0.027 140);
   --color-border: oklch(0.43 0.033 166);
   --color-border-accent: oklch(0.76 0.115 97);
   --color-hover: oklch(0.82 0.086 106);
 
-  --font-body: "Work Sans", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: "Libre Baskerville", Georgia, "Times New Roman", serif;
-  --font-mono: "Azeret Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-body: var(--font-work-sans), 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--font-libre-baskerville), Georgia, serif;
+  --font-mono: var(--font-azeret-mono), Consolas, monospace;
 }
 
 @layer base {
@@ -46,13 +46,28 @@
   }
 
   body {
+    --font-body: var(--font-work-sans), 'Segoe UI', system-ui, sans-serif;
+    --font-display: var(--font-libre-baskerville), Georgia, serif;
+    --font-mono: var(--font-azeret-mono), Consolas, monospace;
     font-family: var(--font-body);
     min-height: 100dvh;
     overflow-x: hidden;
     background:
-      radial-gradient(circle at 76% 6%, color-mix(in oklch, var(--color-primary-400) 15%, transparent), transparent 30rem),
-      radial-gradient(circle at 14% 22%, color-mix(in oklch, var(--color-secondary-300) 13%, transparent), transparent 36rem),
-      linear-gradient(180deg, color-mix(in oklch, var(--color-surface-200) 54%, transparent), transparent 42rem),
+      radial-gradient(
+        circle at 76% 6%,
+        color-mix(in oklch, var(--color-primary-400) 15%, transparent),
+        transparent 30rem
+      ),
+      radial-gradient(
+        circle at 14% 22%,
+        color-mix(in oklch, var(--color-secondary-300) 13%, transparent),
+        transparent 36rem
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in oklch, var(--color-surface-200) 54%, transparent),
+        transparent 42rem
+      ),
       var(--color-surface-100);
     background-size: auto;
     color: var(--color-on-background);
@@ -82,14 +97,16 @@
   h6 {
     font-family: var(--font-body);
     letter-spacing: 0;
+    text-wrap: balance;
   }
 
   p {
     max-width: 72ch;
+    text-wrap: pretty;
   }
 
   .handwritten {
-    font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
     letter-spacing: 0;
   }
 
@@ -100,24 +117,6 @@
   .serif-display {
     font-family: var(--font-display);
     letter-spacing: 0;
-  }
-
-  .paper-noise {
-    position: relative;
-  }
-
-  .paper-noise::before {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    content: "";
-    opacity: 0.18;
-    background-image:
-      linear-gradient(color-mix(in oklch, var(--color-on-surface) 6%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklch, var(--color-on-surface) 4%, transparent) 1px, transparent 1px);
-    background-size: 3px 3px, 5px 5px;
-    mix-blend-mode: soft-light;
   }
 
   ::-webkit-scrollbar {
@@ -167,21 +166,5 @@
 
   .muted-rule {
     border-color: color-mix(in oklch, var(--color-border) 70%, transparent);
-  }
-
-  .scrap-card {
-    border: 1px solid color-mix(in oklch, var(--color-border) 80%, transparent);
-    background:
-      linear-gradient(180deg, color-mix(in oklch, var(--color-surface-300) 62%, transparent), color-mix(in oklch, var(--color-surface-200) 96%, transparent));
-    box-shadow: 0 22px 80px color-mix(in oklch, var(--color-surface-100) 72%, transparent);
-  }
-
-  .project-visual-grid {
-    background-image:
-      linear-gradient(90deg, rgb(255 255 255 / 10%) 1px, transparent 1px),
-      linear-gradient(180deg, rgb(255 255 255 / 8%) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(206 190 83 / 12%) 1px, transparent 1px),
-      linear-gradient(180deg, rgb(206 190 83 / 10%) 1px, transparent 1px);
-    background-size: 32px 32px, 32px 32px, 128px 128px, 128px 128px;
   }
 }

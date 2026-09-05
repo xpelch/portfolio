@@ -1,4 +1,7 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
+import { containDialogFocus } from '@/lib/dialog-focus';
 
 export type CommandDeckItem = {
   key: string;
@@ -7,14 +10,7 @@ export type CommandDeckItem = {
   action: () => void;
 };
 
-export function CommandDeck({
-  open,
-  onClose,
-  title,
-  status,
-  closeLabel,
-  commands,
-}: {
+export function CommandDeck({ open, onClose, title, status, closeLabel, commands }: {
   open: boolean;
   onClose: () => void;
   title: string;
@@ -22,113 +18,77 @@ export function CommandDeck({
   closeLabel: string;
   commands: CommandDeckItem[];
 }) {
-  const dialogRef = useRef<HTMLDivElement | null>(null);
-  const commandRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const firstCommandRef = useRef<HTMLButtonElement>(null);
+  const releaseDialogRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    if (!open) return;
-    const focusTimer = window.setTimeout(() => commandRefs.current[0]?.focus(), 0);
-    return () => window.clearTimeout(focusTimer);
+    if (!open || !dialogRef.current) return;
+    const dialog = dialogRef.current;
+    const body = document.body;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const previous = { position: body.style.position, top: body.style.top, left: body.style.left, width: body.style.width, overflow: body.style.overflow };
+    let released = false;
+    body.style.position = 'fixed';
+    body.style.top = `-${scrollY}px`;
+    body.style.left = `-${scrollX}px`;
+    body.style.width = '100%';
+    body.style.overflow = 'hidden';
+    dialog.showModal();
+    firstCommandRef.current?.focus({ preventScroll: true });
+
+    const release = () => {
+      if (released) return;
+      released = true;
+      dialog.close();
+      Object.assign(body.style, previous);
+      window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });
+      releaseDialogRef.current = null;
+    };
+    releaseDialogRef.current = release;
+    return release;
   }, [open]);
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      onClose();
-      return;
-    }
-
-    if (event.key !== 'Tab') return;
-
-    const focusable = Array.from(
-      dialogRef.current?.querySelectorAll<HTMLElement>(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-      ) ?? [],
-    ).filter((element) => !element.hasAttribute('disabled'));
-
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (!first || !last) return;
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-      return;
-    }
-
-    if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
+  const close = () => {
+    releaseDialogRef.current?.();
+    onClose();
   };
 
-  if (!open) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-40 grid place-items-center overflow-y-auto bg-surface-100/82 px-4 py-8"
-      role="presentation"
-      onMouseDown={onClose}
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="command-deck-title"
+      aria-describedby="command-deck-status"
+      data-proof="command-deck"
+      className="atelier-command"
+      onKeyDown={containDialogFocus}
+      onCancel={(event) => { event.preventDefault(); close(); }}
+      onClick={(event) => {
+        if (event.target !== event.currentTarget) return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) close();
+      }}
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="command-deck-title"
-        aria-describedby="command-deck-status"
-        data-proof="command-deck"
-        className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-hidden border border-border bg-surface-200 shadow-2xl"
-        onMouseDown={(event) => event.stopPropagation()}
-        onKeyDown={handleKeyDown}
-      >
-        <div className="flex items-start justify-between gap-4 border-b border-border p-4 sm:p-5">
-          <div>
-            <p id="command-deck-title" className="mono-copy text-xs tracking-[0.16em] text-secondary-300">
-              {title}
-            </p>
-            <p id="command-deck-status" className="mt-2 text-sm text-text-secondary">
-              {status}
-            </p>
-          </div>
-          <button
-            type="button"
-            aria-label={closeLabel}
-            data-proof="command-deck-close"
-            onClick={onClose}
-            className={[
-              'mono-copy inline-flex min-h-10 min-w-10 items-center justify-center',
-              'border border-border text-xs text-text-secondary transition',
-              'hover:border-secondary-300 hover:text-secondary-300',
-              'focus-visible:border-secondary-300 focus-visible:text-secondary-300',
-            ].join(' ')}
-          >
-            ESC
+      <header className="atelier-command-heading">
+        <div>
+          <h2 id="command-deck-title">{title}</h2>
+          <p id="command-deck-status">{status}</p>
+        </div>
+        <button type="button" aria-label={closeLabel} data-proof="command-deck-close" onClick={close} className="atelier-command-close">ESC</button>
+      </header>
+      <div className="atelier-command-pages">
+        {commands.map((command, index) => (
+          <button key={command.key} ref={index === 0 ? firstCommandRef : undefined} type="button" onClick={() => {
+            // Unlock the document before a command moves to another destination.
+            close();
+            command.action();
+          }}>
+            <span>{command.label}</span>
+            <span className="atelier-command-meta">{command.meta}</span>
           </button>
-        </div>
-        <div className="max-h-[min(30rem,calc(100dvh-10rem))] divide-y divide-border overflow-y-auto">
-          {commands.map((command, index) => (
-            <button
-              key={command.key}
-              ref={(node) => {
-                commandRefs.current[index] = node;
-              }}
-              type="button"
-              onClick={() => {
-                command.action();
-                onClose();
-              }}
-              className={[
-                'group grid w-full gap-2 px-4 py-4 text-left transition',
-                'hover:bg-surface-300 focus-visible:bg-surface-300',
-                'sm:grid-cols-[1fr_auto] sm:px-5',
-              ].join(' ')}
-            >
-              <span className="font-semibold text-on-surface group-hover:text-secondary-300">{command.label}</span>
-              <span className="mono-copy text-xs text-text-muted">{command.meta}</span>
-            </button>
-          ))}
-        </div>
+        ))}
       </div>
-    </div>
+    </dialog>
   );
 }

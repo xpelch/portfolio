@@ -6,6 +6,14 @@ privacy-safe telemetry loop for the visitor journey.
 
 ## Language
 
+### Creative world
+
+**Atelier**:
+Xavier's inhabited creative world, which the Visitor enters and explores as the
+portfolio itself. Its spaces, objects, and discoveries tell the story of his work
+with a cozy, organized, animated-film sensibility.
+_Avoid_: Workshop hero image, decorative backdrop
+
 ### Audience
 
 **Visitor**:

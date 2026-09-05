@@ -1,0 +1,13 @@
+.atelier-objects { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; margin-top: 24px; padding-top: 24px; border-top: 1px solid #d5dcca; }
+.atelier-objects button { position: relative; display: flex; align-items: center; gap: 10px; min-width: 44px; min-height: 44px; padding: 10px 14px; border: 1px solid #cbd4c3; border-radius: 8px; color: #4c5d47; background: #f5f3eb; font-size: 12px; cursor: pointer; }
+.atelier-objects button:hover { background: #e5eadd; }
+.atelier-lamp-light, .atelier-cord, .atelier-notebook-binding { display: none; }
+.atelier-objects kbd { font-family: var(--font-mono); color: #617257; }
+.atelier-cup-steam { position: absolute; left: 16px; bottom: calc(100% - 5px); display: flex; gap: 7px; pointer-events: none; }
+.atelier-cup-steam i { display: block; width: 2px; height: 18px; background: #8b9b81; border-radius: 50%; opacity: .6; }
+.atelier-sound-control { position: relative; }
+.atelier-sound-control button { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 8px 12px; border-radius: 8px; color: #4c5d47; font-size: 12px; cursor: pointer; }
+.atelier-sound-control button:hover { background: #e5eadd; }
+.atelier-sound-control p { position: absolute; top: 52px; right: 0; z-index: 50; width: min(280px, calc(100vw - 32px)); padding: 16px; background: #faf8f1; border: 1px solid #cbd4c3; border-radius: 12px; color: #303b31; font-size: 13px; line-height: 1.6; }
+@media (max-width: 800px) { .atelier-objects { justify-content: flex-start; } .atelier-sound-control p { left: 0; right: auto; } }
+@media (prefers-reduced-motion: reduce) { .atelier-objects * { transition: none !important; animation: none !important; } }

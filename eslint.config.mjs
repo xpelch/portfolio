@@ -8,6 +8,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     ".next/**",
     ".atlas/**",
+    ".agents/**",
     ".autogrowth/**",
     "out/**",
     "build/**",

@@ -8,39 +8,41 @@ import {
   languageRecoveryNoticeClassName,
 } from '@/components/home/homeClassNames';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
-import { useTypingLoop } from '@/hooks/useTypingLoop';
+
 import { useVisitCounter } from '@/hooks/useVisitCounter';
 import { recordJourneyEvent } from '@/lib/journey-events';
-import { HeroSection } from '@/components/sections/HeroSection';
-import { ProjectsSection } from '@/components/sections/ProjectsSection';
-import { ExperienceSection } from '@/components/sections/ExperienceSection';
-import { AboutSection } from '@/components/sections/AboutSection';
-import { StackSection } from '@/components/sections/StackSection';
-import { ContactSection } from '@/components/sections/ContactSection';
+import { AtelierExperience } from '@/components/atelier/AtelierExperience';
+import './atelier.css';
+import { AtelierProjects } from '@/components/atelier/AtelierProjects';
+import { AtelierLibrary } from '@/components/atelier/AtelierLibrary';
+import { AtelierContact } from '@/components/atelier/AtelierContact';
+import { AtelierObjects, AtelierSoundToggle } from '@/components/atelier/AtelierObjects';
+import { useAtelierSound } from '@/components/atelier/useAtelierSound';
+import './atelier-projects.css';
+import './atelier-library.css';
+import './atelier-command.css';
 
 export default function Home() {
   const { translations, loading, language, setLanguage, languageNotice } = useLanguage();
+  const [activeProject, setActiveProject] = useState<number | null>(null);
+  const sound = useAtelierSound();
   const [commandOpen, setCommandOpen] = useState(false);
   const commandTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const lastFocusedElementRef = useRef<HTMLElement | null>(null);
   const visitCount = useVisitCounter();
 
-  const terminalText = useTypingLoop(translations?.home.terminalMessages ?? []);
+
 
   const openCommandDeck = useCallback(() => {
-    lastFocusedElementRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : commandTriggerRef.current;
     setCommandOpen(true);
   }, []);
 
   const closeCommandDeck = useCallback(() => {
     setCommandOpen(false);
-    window.setTimeout(() => {
-      (lastFocusedElementRef.current ?? commandTriggerRef.current)?.focus({ preventScroll: true });
-    }, 0);
   }, []);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (activeProject !== null) return;
       const target = event.target as HTMLElement | null;
       const isTextEntry =
         target?.tagName === 'INPUT' ||
@@ -48,7 +50,7 @@ export default function Home() {
         target?.tagName === 'SELECT' ||
         target?.isContentEditable;
 
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && commandOpen) {
         closeCommandDeck();
         return;
       }
@@ -61,7 +63,7 @@ export default function Home() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [closeCommandDeck, openCommandDeck]);
+  }, [activeProject, commandOpen, closeCommandDeck, openCommandDeck]);
 
   if (loading || !translations) {
     return <LoadingSpinner />;
@@ -70,7 +72,13 @@ export default function Home() {
   const { general, home } = translations;
   const isFrench = language === 'fr';
   const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`);
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    const destination = document.getElementById(id);
+    if (!destination) return;
+    destination.tabIndex = -1;
+    destination.focus({ preventScroll: true });
+    destination.scrollIntoView({ behavior, block: 'start' });
   };
   const commandItems: CommandDeckItem[] = [
     {
@@ -125,35 +133,15 @@ export default function Home() {
   ];
 
   return (
-    <main className="paper-noise min-h-screen overflow-hidden bg-surface-100 text-on-background">
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 lg:px-10">
-        <header className="flex items-center justify-between gap-6 border-b border-border pb-5">
-          <a
-            href="#top"
-            className="group mono-copy inline-flex min-h-9 items-center text-sm font-semibold tracking-[0.06em]"
-            aria-label={home.backToTop}
-          >
-            <span aria-hidden="true">
-              <span className="text-secondary-300 transition group-hover:text-secondary-400">$</span>
-              <span className="ml-2 text-on-surface transition group-hover:text-secondary-300">cd ~/</span>
-            </span>
-          </a>
-          <nav className="mono-copy hidden items-center gap-9 text-sm text-text-secondary md:flex" aria-label="Primary navigation">
-            <a className="inline-flex min-h-6 items-center hover:text-on-surface" href="#projects">{home.nav.projects}</a>
-            <a className="inline-flex min-h-6 items-center hover:text-on-surface" href="#about">{home.nav.about}</a>
-            <a className="inline-flex min-h-6 items-center hover:text-on-surface" href="#stack">{home.nav.stack}</a>
-            <a className="inline-flex min-h-6 items-center hover:text-on-surface" href="#experience">{home.nav.experience}</a>
-          </nav>
-          <a
-            href={`mailto:${general.socials.email}`}
-            className="mono-copy border border-secondary-300/70 px-4 py-3 text-xs text-secondary-300 transition hover:bg-secondary-300 hover:text-surface-100"
-            onClick={() => recordJourneyEvent('contact_click', 'header')}
-          >
-            {general.buttons.getInTouch}
-          </a>
-        </header>
-
-        {languageNotice === 'recovered' && (
+    <main>
+      <AtelierExperience
+        translations={translations}
+        commandTriggerRef={commandTriggerRef}
+        onOpenCommandDeck={openCommandDeck}
+        visitCount={visitCount}
+        utilities={<AtelierSoundToggle copy={translations.atelier} enabled={sound.enabled} unavailable={sound.unavailable} onToggle={sound.toggleSound} />}
+        onNavigate={scrollToSection}
+        notice={languageNotice === 'recovered' && (
           <div
             role="status"
             data-proof="language-recovery"
@@ -167,29 +155,30 @@ export default function Home() {
               type="button"
               data-proof="language-recovery-action"
               className={languageRecoveryButtonClassName}
-              onClick={() => {
-                void setLanguage(isFrench ? 'en' : 'fr');
-              }}
+              onClick={() => { void setLanguage(isFrench ? 'en' : 'fr'); }}
             >
               {home.languageRecoveryAction}
             </button>
           </div>
         )}
-
-        <HeroSection
-          translations={translations}
-          visitCount={visitCount}
-          terminalText={terminalText}
-          commandTriggerRef={commandTriggerRef}
-          onOpenCommandDeck={openCommandDeck}
-        />
-
-        <ProjectsSection translations={translations} />
-        <ExperienceSection translations={translations} />
-        <AboutSection translations={translations} />
-        <StackSection translations={translations} />
-        <ContactSection translations={translations} />
-      </div>
+        desk={<>
+          <AtelierProjects
+            translations={translations}
+            activeProject={activeProject}
+            onOpenProject={(index) => { sound.playPaper(); setActiveProject(index); }}
+            onCloseProject={() => setActiveProject(null)}
+            onNavigate={scrollToSection}
+            onToggleLanguage={() => {
+              const next = isFrench ? 'en' : 'fr';
+              recordJourneyEvent('language_switch', next);
+              void setLanguage(next);
+            }}
+          />
+          <AtelierObjects copy={translations.atelier} onOpenNotebook={openCommandDeck} onPaperSound={sound.playPaper} onLampSound={sound.playLamp} />
+        </>}
+        library={<AtelierLibrary translations={translations} />}
+        contact={<AtelierContact translations={translations} />}
+      />
       <CommandDeck
         open={commandOpen}
         onClose={closeCommandDeck}
