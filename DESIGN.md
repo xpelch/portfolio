@@ -8,11 +8,11 @@ Deep green canvas#15211e and layered surfaces#1c2c26/#2c3c32; amber#d1ba78 and p
 
 ## Motion
 
-The focal moment is the miniature workstation: a single entrance, a fine-pointer perspective response capped at2degrees, localized warm light and finite steam pulses. Geometry resets on pointer leave, hidden document, offscreen scene or reduced-motion preference. No sound or continuous ambient loop is added.
+The focal moment is the miniature workstation: a single entrance, a fine-pointer perspective response capped at2degrees, localized warm light and looping steam while the workstation is visible. Geometry resets on pointer leave, hidden document, offscreen scene or reduced-motion preference. No sound is added. Steam stops offscreen, when the document is hidden, and with reduced motion.
 
 Project folios settle once when first seen, without hiding content or changing document layout. Public project links lift4px and show a small folded corner on hover; keyboard focus exposes that affordance too. Private work remains a non-clickable article. The career timeline uses a scroll-linked amber thread where supported, with a static line elsewhere. The contact stamp responds briefly to hover or focus within the letter.
 
-Durations:280–320ms folio and stamp feedback;620ms folio settling;700ms workstation return;1800ms finite steam. Existing1100ms workstation entrance and240ms command-panel transition remain. Reduced motion removes spatial animation, while links, labels and state remain available.
+Durations:280–320ms folio and stamp feedback;620ms folio settling;700ms workstation return;1800ms staggered looping steam. Existing1100ms workstation entrance and240ms command-panel transition remain. Reduced motion removes spatial animation, while links, labels and state remain available.
 
 ## References and roles
 

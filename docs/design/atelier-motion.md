@@ -3,7 +3,7 @@
 Scope: preserve the portfolio at207376d and make its existing physical metaphors respond to reading and pointer interaction. Reference synthesis is documented in DESIGN.md. No professional copy, external link, translation, or raster changes.
 
 Implementation:
-- Hero: bounded pointer geometry and light, finite steam pulse, visibility and motion-preference cancellation; event listeners and queued frames cleaned up.
+- Hero: bounded pointer geometry and light, visible-only looping steam, visibility and motion-preference cancellation; event listeners and queued frames cleaned up.
 - Folios: one already-visible settling animation per card, cancelled when offscreen/hidden/reduced; link-only folded corner and hover depth.
 - Career: CSS view-timeline thread with static fallback.
 - Contact: stamp feedback on hover and keyboard focus.
