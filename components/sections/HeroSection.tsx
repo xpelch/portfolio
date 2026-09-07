@@ -132,14 +132,6 @@ export function HeroSection({
               <span className="workspace-steam" aria-hidden="true"><i /><i /><i /></span>
             </div>
           </div>
-          <div className="workspace-note absolute -right-1 bottom-2 z-20 w-36 rotate-[-3deg] bg-secondary-300 p-4 text-surface-100 sm:-right-3 sm:w-40">
-            <p className="handwritten text-2xl leading-tight">{home.note[0]}</p>
-            <ul className="mono-copy mt-2 space-y-1 text-sm">
-              {home.note.slice(1).map((item) => (
-                <li key={item} className="whitespace-nowrap">&gt; {item}</li>
-              ))}
-            </ul>
-          </div>
           <div
             className="workspace-stamp absolute -left-1 bottom-14 z-20 rotate-[-6deg] border border-secondary-300/55 bg-surface-100 px-3 py-2 sm:-left-3"
             aria-label={`${home.visitTitle}: ${visitCount ?? 1}`}
