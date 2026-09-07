@@ -1,5 +1,60 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Work Sans";
+  src: url("/fonts/work-sans-variable-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Work Sans";
+  src: url("/fonts/work-sans-variable-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/fonts/libre-baskerville-variable-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Libre Baskerville";
+  src: url("/fonts/libre-baskerville-variable-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Azeret Mono";
+  src: url("/fonts/azeret-mono-400-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Azeret Mono";
+  src: url("/fonts/azeret-mono-400-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
 @theme {
   --color-primary-100: oklch(0.24 0.042 190);
   --color-primary-200: oklch(0.34 0.052 186);
@@ -10,23 +65,23 @@
 
   --color-secondary-100: oklch(0.31 0.055 98);
   --color-secondary-200: oklch(0.55 0.095 98);
-  --color-secondary-300: oklch(0.76 0.115 97);
-  --color-secondary-400: oklch(0.84 0.088 100);
+  --color-secondary-300: #d1ba78;
+  --color-secondary-400: #e0cc95;
   --color-secondary-500: oklch(0.91 0.052 104);
   --color-secondary-600: oklch(0.96 0.026 108);
 
-  --color-surface-100: oklch(0.18 0.018 185);
-  --color-surface-200: oklch(0.225 0.023 182);
-  --color-surface-300: oklch(0.295 0.03 176);
+  --color-surface-100: #15211e;
+  --color-surface-200: #1c2c26;
+  --color-surface-300: #2c3c32;
   --color-surface-400: oklch(0.42 0.034 168);
   --color-surface-500: oklch(0.58 0.031 158);
   --color-surface-600: oklch(0.73 0.024 142);
 
-  --color-on-background: oklch(0.92 0.022 112);
-  --color-on-surface: oklch(0.965 0.016 112);
-  --color-text-secondary: oklch(0.78 0.026 126);
-  --color-text-muted: oklch(0.62 0.027 140);
-  --color-border: oklch(0.43 0.033 166);
+  --color-on-background: #e2e5d9;
+  --color-on-surface: #f0eee3;
+  --color-text-secondary: #b8c3b4;
+  --color-text-muted: #a0ad9d;
+  --color-border: #435248;
   --color-border-accent: oklch(0.76 0.115 97);
   --color-hover: oklch(0.82 0.086 106);
 
@@ -49,28 +104,25 @@
     font-family: var(--font-body);
     min-height: 100dvh;
     overflow-x: hidden;
-    background:
-      radial-gradient(circle at 76% 6%, color-mix(in oklch, var(--color-primary-400) 15%, transparent), transparent 30rem),
-      radial-gradient(circle at 14% 22%, color-mix(in oklch, var(--color-secondary-300) 13%, transparent), transparent 36rem),
-      linear-gradient(180deg, color-mix(in oklch, var(--color-surface-200) 54%, transparent), transparent 42rem),
-      var(--color-surface-100);
-    background-size: auto;
+    background: var(--color-surface-100);
     color: var(--color-on-background);
   }
 
-  body::selection {
-    background: color-mix(in oklch, var(--color-primary-400) 48%, transparent);
-    color: var(--color-on-surface);
+  ::selection {
+    background: var(--color-secondary-300);
+    color: var(--color-surface-100);
   }
 
   a,
   button {
+    min-height: 24px;
+    min-width: 24px;
     text-underline-offset: 0.22em;
   }
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid var(--color-primary-400);
+    outline: 2px solid var(--color-secondary-300);
     outline-offset: 4px;
   }
 
@@ -82,6 +134,7 @@
   h6 {
     font-family: var(--font-body);
     letter-spacing: 0;
+    text-wrap: balance;
   }
 
   p {
@@ -102,22 +155,8 @@
     letter-spacing: 0;
   }
 
-  .paper-noise {
-    position: relative;
-  }
-
-  .paper-noise::before {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    content: "";
-    opacity: 0.18;
-    background-image:
-      linear-gradient(color-mix(in oklch, var(--color-on-surface) 6%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklch, var(--color-on-surface) 4%, transparent) 1px, transparent 1px);
-    background-size: 3px 3px, 5px 5px;
-    mix-blend-mode: soft-light;
+  section[id] {
+    scroll-margin-top: 2rem;
   }
 
   ::-webkit-scrollbar {
@@ -169,19 +208,137 @@
     border-color: color-mix(in oklch, var(--color-border) 70%, transparent);
   }
 
-  .scrap-card {
-    border: 1px solid color-mix(in oklch, var(--color-border) 80%, transparent);
-    background:
-      linear-gradient(180deg, color-mix(in oklch, var(--color-surface-300) 62%, transparent), color-mix(in oklch, var(--color-surface-200) 96%, transparent));
-    box-shadow: 0 22px 80px color-mix(in oklch, var(--color-surface-100) 72%, transparent);
+  .atelier-page {
+    --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+    background: linear-gradient(180deg, #202d25 0, var(--color-surface-100) 52rem);
   }
 
-  .project-visual-grid {
-    background-image:
-      linear-gradient(90deg, rgb(255 255 255 / 10%) 1px, transparent 1px),
-      linear-gradient(180deg, rgb(255 255 255 / 8%) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(206 190 83 / 12%) 1px, transparent 1px),
-      linear-gradient(180deg, rgb(206 190 83 / 10%) 1px, transparent 1px);
-    background-size: 32px 32px, 32px 32px, 128px 128px, 128px 128px;
+  .atelier-header nav a {
+    position: relative;
+    padding-block: 0.5rem;
+    transition: color 160ms ease;
+  }
+
+  .atelier-header nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--color-secondary-300);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms var(--ease-settle);
+  }
+
+  .atelier-header nav a:hover::after,
+  .atelier-header nav a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .atelier-button {
+    transition-duration: 180ms;
+  }
+
+  .atelier-button svg {
+    transition: transform 200ms var(--ease-settle);
+  }
+
+  .atelier-button:hover svg {
+    transform: translateX(3px);
+  }
+
+  .workspace-print {
+    filter: sepia(0.12);
+  }
+
+  .workspace-note {
+    transform-origin: 50% 0;
+    box-shadow: 2px 10px 18px rgb(0 0 0 / 22%);
+    animation: note-settle 650ms var(--ease-settle) both;
+  }
+
+  .workspace-note::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1.5rem;
+    background: rgb(87 65 20 / 6%);
+  }
+
+  .workspace-stamp {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .project-sheet {
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface-200);
+    transition: border-color 200ms ease, background-color 200ms ease;
+  }
+
+  .project-masthead {
+    min-height: 11rem;
+    background: #29362b;
+  }
+
+  .project-sheet-1 .project-masthead {
+    background: #263735;
+  }
+
+  .project-sheet-2 .project-masthead {
+    background: #35362a;
+  }
+
+  .project-sheet-link:hover,
+  .project-sheet-link:focus-visible {
+    border-color: var(--color-secondary-300);
+    background: #223329;
+  }
+
+  .project-tag {
+    background: color-mix(in srgb, var(--color-on-surface) 6%, transparent);
+  }
+
+  [data-proof="command-deck"] {
+    border-radius: 12px;
+    animation: command-open 240ms var(--ease-settle);
+  }
+
+  [data-proof="language-switcher"] > div {
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+  }
+
+  @keyframes note-settle {
+    from { transform: translateY(-8px) rotate(3deg); }
+    to { transform: translateY(0) rotate(0); }
+  }
+
+  @keyframes command-open {
+    from { opacity: 0.7; transform: translateY(8px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @media (max-width: 639px) {
+    .hero-proof > div {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .hero-proof > div > p {
+      margin-top: 0;
+    }
+
+    .workspace-composition {
+      max-width: 26rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .atelier-button:hover svg {
+      transform: none;
+    }
   }
 }

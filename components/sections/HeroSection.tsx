@@ -34,7 +34,7 @@ export function HeroSection({
 
   return (
     <section id="top" className={heroSectionClassName}>
-      <div className="space-y-6 sm:space-y-9">
+      <div className="min-w-0 space-y-6 sm:space-y-7">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-secondary-300">
           <div className="flex items-center gap-2">
             <LocationIcon />
@@ -48,18 +48,17 @@ export function HeroSection({
             {general.name}
           </h1>
           <div className="space-y-4 sm:space-y-5">
-            <p className="text-xl font-semibold leading-tight text-secondary-300 sm:text-3xl">
+            <p className="text-lg font-medium leading-tight text-secondary-300 sm:text-xl">
               {general.role}
             </p>
-            <div className="h-px w-20 bg-secondary-300" />
-            <p className="max-w-xl text-xl leading-tight text-on-surface sm:text-3xl">
+            <p className="max-w-xl text-xl leading-snug text-on-surface sm:text-2xl">
               {general.headline}
             </p>
             <p className="max-w-xl text-base leading-7 text-text-secondary">{home.sub}</p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
           <a
             href="#projects"
             className={heroPrimaryLinkClassName}
@@ -87,7 +86,7 @@ export function HeroSection({
           </a>
         </div>
 
-        <div className="grid max-w-2xl gap-3 border-y border-border py-5 sm:grid-cols-3">
+        <div className="hero-proof grid max-w-2xl gap-4 border-t border-border pt-5 sm:grid-cols-3">
           {proofPoints.map((point) => (
             <div key={point.label}>
               <p className="mono-copy text-[0.68rem] tracking-[0.12em] text-text-muted">{point.label}</p>
@@ -101,20 +100,20 @@ export function HeroSection({
         </p>
       </div>
 
-      <div className="relative mx-auto w-full max-w-xl lg:mr-0">
+      <div className="workspace-composition relative mx-auto w-full max-w-xl px-3 pb-3 sm:px-5 lg:mr-0">
         <div className="relative overflow-visible">
-          <div className="absolute left-1/2 top-0 z-20 h-8 w-28 -translate-x-1/2 -rotate-2 bg-secondary-300/28" />
-          <div className="origin-center scale-105 sm:scale-110">
+          <div className="workspace-print origin-center">
             <Image
               src="/images/developer-workspace-cutout.png"
               alt="Black and white developer workspace with a laptop and notebook"
               width={980}
               height={980}
               priority
-              className="aspect-[3/2] w-full object-contain"
+              sizes="(min-width: 1024px) 480px, (min-width: 640px) 540px, 90vw"
+              className="aspect-square w-full object-contain"
             />
           </div>
-          <div className="absolute -right-2 bottom-5 z-20 w-40 rotate-[-3deg] bg-secondary-300 p-4 text-surface-100 shadow-2xl sm:-right-8">
+          <div className="workspace-note absolute -right-1 bottom-8 z-20 w-36 rotate-[-3deg] bg-secondary-300 p-4 text-surface-100 sm:-right-3 sm:w-40">
             <p className="handwritten text-2xl leading-tight">{home.note[0]}</p>
             <ul className="mono-copy mt-2 space-y-1 text-sm">
               {home.note.slice(1).map((item) => (
@@ -123,7 +122,7 @@ export function HeroSection({
             </ul>
           </div>
           <div
-            className="absolute -left-2 bottom-10 z-20 rotate-[-8deg] border border-secondary-300/55 bg-surface-100/92 px-3 py-2 shadow-xl sm:-left-7"
+            className="workspace-stamp absolute -left-1 bottom-14 z-20 rotate-[-6deg] border border-secondary-300/55 bg-surface-100 px-3 py-2 sm:-left-3"
             aria-label={`${home.visitTitle}: ${visitCount ?? 1}`}
             data-proof="visit-counter"
             title={home.visitTitle}
@@ -143,8 +142,8 @@ export function HeroSection({
           aria-label={home.commandTriggerLabel}
           data-proof="command-deck-trigger"
         >
-          <span className="inline-block max-w-[36ch] overflow-hidden whitespace-nowrap" aria-live="polite">{terminalText}</span>
-          <span className="h-4 w-2 animate-pulse bg-on-surface" />
+          <span className="min-w-0 flex-1 overflow-hidden whitespace-nowrap" aria-hidden="true">{terminalText}</span>
+          <kbd className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-border text-text-muted" aria-hidden="true">/</kbd>
         </button>
       </div>
     </section>

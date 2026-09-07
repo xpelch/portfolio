@@ -19,7 +19,7 @@ export function AboutSection({ translations }: { translations: Translations }) {
             alt="Person standing by a rocky shoreline in a quiet reset moment"
             width={520}
             height={620}
-            loading="eager"
+            sizes="(min-width: 1024px) 380px, 90vw"
             className="aspect-[4/5] w-full object-cover object-center"
           />
         </div>
@@ -78,7 +78,7 @@ export function AboutSection({ translations }: { translations: Translations }) {
                 {operator.steps.map((step, index) => (
                   <li key={step} className="min-w-0 border border-border px-3 py-3">
                     <span className="mono-copy block text-[0.68rem] text-text-muted">0{index + 1}</span>
-                    <span className="mt-2 block whitespace-nowrap text-sm leading-5 text-on-background">{step}</span>
+                    <span className="mt-2 block text-sm leading-5 text-on-background">{step}</span>
                   </li>
                 ))}
               </ol>

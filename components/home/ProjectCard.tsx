@@ -1,6 +1,6 @@
 import { recordJourneyEvent } from '@/lib/journey-events';
 import type { Project } from '@/types';
-import { CrossIcon, ExternalIcon } from './HomePrimitives';
+import { ExternalIcon } from './HomePrimitives';
 
 type ProjectCardLabels = {
   role: string;
@@ -10,42 +10,6 @@ type ProjectCardLabels = {
   private: string;
   open: string;
 };
-
-function ProjectVisual({ project, index }: { project: Project; index: number }) {
-  const lanes = project.stack?.slice(0, 4) ?? [project.framework];
-
-  return (
-    <div className="relative h-44 overflow-hidden border-b border-border bg-surface-100 p-4">
-      <div className="absolute inset-0 opacity-70">
-        <div className="project-visual-grid h-full w-full" />
-      </div>
-      <div className="relative flex h-full flex-col justify-between">
-        <div className="flex items-start justify-between gap-4">
-          <div className="space-y-2">
-            <div className="mono-copy text-[0.68rem] text-text-muted">case.0{index + 1}</div>
-            <div className="max-w-48 text-xl font-semibold leading-tight text-on-surface">
-              {project.name}
-            </div>
-          </div>
-          <div className="h-8 w-8 border border-secondary-300/70 text-secondary-300">
-            <CrossIcon />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2">
-          {lanes.map((lane) => (
-            <div
-              key={lane}
-              className="mono-copy border border-border bg-surface-200/80 px-2 py-1 text-[0.66rem] text-text-secondary"
-            >
-              {lane}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function ProjectCard({
   project,
@@ -57,22 +21,17 @@ export function ProjectCard({
   labels: ProjectCardLabels;
 }) {
   const isPrivate = project.href === '#';
-  const cardClassName = `scrap-card group block overflow-hidden transition duration-300 ${
-    isPrivate ? 'cursor-default' : 'hover:-translate-y-1 hover:border-secondary-300/70'
+  const cardClassName = `project-sheet project-sheet-${index} group flex flex-col overflow-hidden ${
+    isPrivate ? 'cursor-default' : 'project-sheet-link'
   }`;
   const cardBody = (
     <>
-      <ProjectVisual project={project} index={index} />
-      <div className="space-y-5 p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="mono-copy text-xs text-secondary-300">{project.framework}</p>
-            <h3 className="mt-2 text-2xl font-semibold leading-tight text-on-surface">{project.name}</h3>
-          </div>
-          <span className="mono-copy whitespace-nowrap border border-border px-2 py-1 text-[0.68rem] text-text-secondary">
-            {project.stars}
-          </span>
-        </div>
+      <div className="project-masthead border-b border-border p-6">
+        <h3 className="text-2xl font-medium leading-tight text-on-surface">{project.name}</h3>
+        <p className="mono-copy mt-4 text-xs leading-5 text-secondary-300">{project.framework}</p>
+        <span className="mt-3 inline-block text-xs text-text-secondary">{project.stars}</span>
+      </div>
+      <div className="flex flex-1 flex-col gap-5 p-6">
         <p className="text-sm leading-6 text-text-secondary">{project.description}</p>
         <dl className="space-y-3 border-t border-border pt-4 text-sm">
           {project.role && (
@@ -100,7 +59,12 @@ export function ProjectCard({
             </div>
           )}
         </dl>
-        <div className="flex items-center gap-2 text-sm font-medium text-secondary-300">
+        <div className="mt-auto flex flex-wrap gap-2">
+          {(project.stack?.slice(0, 4) ?? [project.framework]).map((technology) => (
+            <span key={technology} className="project-tag mono-copy rounded px-2 py-1 text-[0.65rem] text-text-secondary">{technology}</span>
+          ))}
+        </div>
+        <div className="flex items-center justify-between gap-2 border-t border-border pt-4 text-sm font-medium text-secondary-300">
           <span>{project.href === '#' ? labels.private : labels.open}</span>
           {project.href !== '#' && <ExternalIcon />}
         </div>

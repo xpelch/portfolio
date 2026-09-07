@@ -2,7 +2,7 @@
 
 import type { Translations } from '@/types';
 import { ProjectCard } from '@/components/home/ProjectCard';
-import { ArrowIcon, SectionLabel } from '@/components/home/HomePrimitives';
+import { ArrowIcon } from '@/components/home/HomePrimitives';
 import { sectionGithubLinkClassName } from '@/components/home/homeClassNames';
 import { recordJourneyEvent } from '@/lib/journey-events';
 
@@ -14,7 +14,7 @@ export function ProjectsSection({ translations }: { translations: Translations }
   return (
     <section id="projects" data-section className="py-14">
       <div className="mb-8 flex items-end justify-between gap-5">
-        <SectionLabel>{home.recent}</SectionLabel>
+        <h2 className="serif-display text-3xl leading-tight text-on-surface sm:text-4xl">{home.recent}</h2>
         <a
           href={general.socials.github}
           target="_blank"

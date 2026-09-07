@@ -70,7 +70,8 @@ export default function Home() {
   const { general, home } = translations;
   const isFrench = language === 'fr';
   const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    document.getElementById(id)?.scrollIntoView({ behavior, block: 'start' });
   };
   const commandItems: CommandDeckItem[] = [
     {
@@ -125,9 +126,9 @@ export default function Home() {
   ];
 
   return (
-    <main className="paper-noise min-h-screen overflow-hidden bg-surface-100 text-on-background">
+    <main className="atelier-page min-h-screen text-on-background">
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 lg:px-10">
-        <header className="flex items-center justify-between gap-6 border-b border-border pb-5">
+        <header className="atelier-header flex items-center justify-between gap-6 border-b border-border pb-5">
           <a
             href="#top"
             className="group mono-copy inline-flex min-h-9 items-center text-sm font-semibold tracking-[0.06em]"
@@ -138,15 +139,15 @@ export default function Home() {
               <span className="ml-2 text-on-surface transition group-hover:text-secondary-300">cd ~/</span>
             </span>
           </a>
-          <nav className="mono-copy hidden items-center gap-9 text-sm text-text-secondary md:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-7 text-sm text-text-secondary md:flex" aria-label={isFrench ? 'Navigation principale' : 'Primary navigation'}>
             <a className="inline-flex min-h-6 items-center hover:text-on-surface" href="#projects">{home.nav.projects}</a>
+            <a className="inline-flex min-h-6 items-center hover:text-on-surface" href="#experience">{home.nav.experience}</a>
             <a className="inline-flex min-h-6 items-center hover:text-on-surface" href="#about">{home.nav.about}</a>
             <a className="inline-flex min-h-6 items-center hover:text-on-surface" href="#stack">{home.nav.stack}</a>
-            <a className="inline-flex min-h-6 items-center hover:text-on-surface" href="#experience">{home.nav.experience}</a>
           </nav>
           <a
             href={`mailto:${general.socials.email}`}
-            className="mono-copy border border-secondary-300/70 px-4 py-3 text-xs text-secondary-300 transition hover:bg-secondary-300 hover:text-surface-100"
+            className="rounded border border-border px-4 py-2.5 text-sm text-on-background transition hover:border-secondary-300 hover:text-secondary-300"
             onClick={() => recordJourneyEvent('contact_click', 'header')}
           >
             {general.buttons.getInTouch}
