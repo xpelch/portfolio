@@ -277,7 +277,7 @@
   }
 
   .project-masthead {
-    min-height: 11rem;
+    border-bottom: 1px solid var(--color-border);
     background: #29362b;
   }
 
@@ -297,6 +297,94 @@
 
   .project-tag {
     background: color-mix(in srgb, var(--color-on-surface) 6%, transparent);
+  }
+
+  .project-facts dd {
+    line-height: 1.65;
+    margin-top: 0.5rem;
+    text-wrap: pretty;
+  }
+
+  .project-arrow {
+    transition: background-color 200ms ease, color 200ms ease, transform 250ms var(--ease-settle);
+  }
+
+  .project-sheet-link:hover .project-arrow,
+  .project-sheet-link:focus-visible .project-arrow {
+    background: var(--color-secondary-300);
+    color: var(--color-surface-100);
+    transform: rotate(5deg);
+  }
+
+  .portrait-print {
+    background: var(--color-on-background);
+    color: var(--color-surface-100);
+    box-shadow: 0 14px 28px rgb(0 0 0 / 18%);
+  }
+
+  .experience-timeline article {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .experience-timeline article::before {
+    content: "";
+    position: absolute;
+    top: 0.4rem;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--color-secondary-300);
+    border-radius: 50%;
+  }
+
+  .experience-timeline article:first-child::before {
+    background: var(--color-secondary-300);
+  }
+
+  .contact-letter {
+    background: var(--color-on-background);
+    color: var(--color-surface-100);
+    box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
+  }
+
+  .contact-letter .atelier-button {
+    background: var(--color-surface-100);
+    color: var(--color-on-surface);
+    border-color: var(--color-surface-100);
+  }
+
+  .contact-letter .atelier-button:hover {
+    background: var(--color-surface-300);
+  }
+
+  .contact-letter a:focus-visible {
+    outline-color: var(--color-surface-100);
+  }
+
+  .letter-stamp {
+    transform: rotate(5deg);
+  }
+
+  .footer-signature:hover {
+    color: var(--color-secondary-300);
+  }
+
+  @media (min-width: 1024px) {
+    .project-sheet {
+      grid-template-columns: 0.9fr 1.4fr;
+    }
+
+    .project-masthead {
+      border-bottom: 0;
+      border-right: 1px solid var(--color-border);
+    }
+
+    .section-intro {
+      align-self: start;
+      position: sticky;
+      top: 2rem;
+    }
   }
 
   [data-proof="command-deck"] {

@@ -27,7 +27,7 @@ export function ProjectsSection({ translations }: { translations: Translations }
         </a>
       </div>
 
-      <div className="grid gap-7 lg:grid-cols-3">
+      <div className="project-collection grid gap-6">
         {featuredProjects.map((project, index) => (
           <ProjectCard key={project.name} project={project} index={index} labels={home.labels} />
         ))}

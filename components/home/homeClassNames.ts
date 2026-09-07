@@ -50,8 +50,8 @@ export const timelineArticleClassName = [
 ].join(' ');
 
 export const contactPrimaryLinkClassName = [
-  'atelier-button inline-flex items-center justify-center gap-3 rounded border border-secondary-300 bg-secondary-300 px-7 py-4',
-  'font-medium text-surface-100 transition hover:bg-secondary-400',
+  'atelier-button inline-flex items-center justify-center gap-3 rounded border px-7 py-4',
+  'font-medium transition',
 ].join(' ');
 
 export const footerLinkClassName = [

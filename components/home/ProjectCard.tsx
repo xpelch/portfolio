@@ -21,19 +21,24 @@ export function ProjectCard({
   labels: ProjectCardLabels;
 }) {
   const isPrivate = project.href === '#';
-  const cardClassName = `project-sheet project-sheet-${index} group flex flex-col overflow-hidden ${
+  const cardClassName = `project-sheet project-sheet-${index} group grid overflow-hidden ${
     isPrivate ? 'cursor-default' : 'project-sheet-link'
   }`;
   const cardBody = (
     <>
-      <div className="project-masthead border-b border-border p-6">
-        <h3 className="text-2xl font-medium leading-tight text-on-surface">{project.name}</h3>
-        <p className="mono-copy mt-4 text-xs leading-5 text-secondary-300">{project.framework}</p>
-        <span className="mt-3 inline-block text-xs text-text-secondary">{project.stars}</span>
-      </div>
-      <div className="flex flex-1 flex-col gap-5 p-6">
+      <div className="project-masthead flex flex-col gap-5 p-6 sm:p-8">
+        <h3 className="serif-display text-3xl font-normal leading-tight text-on-surface">{project.name}</h3>
+        <p className="mono-copy text-xs leading-5 text-secondary-300">{project.framework}</p>
         <p className="text-sm leading-6 text-text-secondary">{project.description}</p>
-        <dl className="space-y-3 border-t border-border pt-4 text-sm">
+        <div className="mt-auto flex flex-wrap gap-2 pt-2">
+          {(project.stack?.slice(0, 4) ?? [project.framework]).map((technology) => (
+            <span key={technology} className="project-tag mono-copy rounded px-2 py-1 text-[0.65rem] text-text-secondary">{technology}</span>
+          ))}
+        </div>
+        <span className="text-xs text-text-secondary">{project.stars}</span>
+      </div>
+      <div className="flex flex-col gap-6 p-6 sm:p-8">
+        <dl className="project-facts grid gap-x-8 gap-y-6 text-sm sm:grid-cols-2">
           {project.role && (
             <div data-proof="project-role">
               <dt className="mono-copy text-[0.68rem] tracking-[0.12em] text-text-muted">{labels.role}</dt>
@@ -59,14 +64,9 @@ export function ProjectCard({
             </div>
           )}
         </dl>
-        <div className="mt-auto flex flex-wrap gap-2">
-          {(project.stack?.slice(0, 4) ?? [project.framework]).map((technology) => (
-            <span key={technology} className="project-tag mono-copy rounded px-2 py-1 text-[0.65rem] text-text-secondary">{technology}</span>
-          ))}
-        </div>
-        <div className="flex items-center justify-between gap-2 border-t border-border pt-4 text-sm font-medium text-secondary-300">
+        <div className="project-action mt-auto flex min-h-12 items-center justify-between gap-2 border-t border-border pt-4 text-sm font-medium text-secondary-300">
           <span>{project.href === '#' ? labels.private : labels.open}</span>
-          {project.href !== '#' && <ExternalIcon />}
+          {project.href !== '#' && <span className="project-arrow flex h-9 w-9 items-center justify-center rounded-full border border-border"><ExternalIcon /></span>}
         </div>
       </div>
     </>

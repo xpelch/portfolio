@@ -11,9 +11,9 @@ export function AboutSection({ translations }: { translations: Translations }) {
 
   return (
     <section id="about" data-section className="grid gap-12 py-16 lg:grid-cols-[0.8fr_1.2fr]">
-      <div className="relative max-w-sm">
+      <figure className="portrait-figure relative mx-auto w-full max-w-sm self-start lg:mx-0">
         <div className="absolute left-10 top-0 z-10 h-8 w-28 -rotate-3 bg-on-surface/18" />
-        <div className="rotate-[-3deg] border border-border bg-surface-200 p-3 shadow-2xl">
+        <div className="portrait-print rotate-[-3deg] p-3 pb-5 sm:p-4 sm:pb-6">
           <Image
             src="/images/profile-shoreline.jpg"
             alt="Person standing by a rocky shoreline in a quiet reset moment"
@@ -22,11 +22,11 @@ export function AboutSection({ translations }: { translations: Translations }) {
             sizes="(min-width: 1024px) 380px, 90vw"
             className="aspect-[4/5] w-full object-cover object-center"
           />
-        </div>
-        <p className="handwritten mt-7 max-w-48 -rotate-6 text-xl leading-7 text-text-secondary">
+        <figcaption className="handwritten mt-5 text-center text-xl leading-7">
           reset. focus. ship.
-        </p>
-      </div>
+        </figcaption>
+        </div>
+      </figure>
 
       <div className="space-y-8">
         <SectionLabel>{general.sections.about}</SectionLabel>

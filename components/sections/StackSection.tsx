@@ -8,9 +8,9 @@ export function StackSection({ translations }: { translations: Translations }) {
 
   return (
     <section id="stack" data-section className="grid gap-12 py-16 lg:grid-cols-[0.9fr_1.1fr]">
-      <div>
+      <div className="section-intro">
         <SectionLabel>{general.sections.skills}</SectionLabel>
-        <h2 className="mt-5 max-w-md text-4xl font-semibold leading-tight text-on-surface">
+        <h2 className="serif-display mt-5 max-w-md text-3xl font-normal leading-snug text-on-surface sm:text-4xl">
           {experienceSummary.title}
         </h2>
         <ul className="mt-8 space-y-4 text-text-secondary">

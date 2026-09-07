@@ -25,7 +25,7 @@ export default function Home() {
   const lastFocusedElementRef = useRef<HTMLElement | null>(null);
   const visitCount = useVisitCounter();
 
-  const terminalText = useTypingLoop(translations?.home.terminalMessages ?? []);
+  const terminalText = useTypingLoop(translations?.home.terminalMessages ?? [], commandTriggerRef);
 
   const openCommandDeck = useCallback(() => {
     lastFocusedElementRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : commandTriggerRef.current;

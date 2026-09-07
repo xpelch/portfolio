@@ -284,6 +284,40 @@ async function assertFirstViewportDecisionSurface(cdp, target) {
   return value;
 }
 
+async function assertTypingMotion(cdp, target) {
+  const evaluate = async (expression) => {
+    const result = await cdp.send('Runtime.evaluate', { expression, returnByValue: true });
+    return result.result.value;
+  };
+  const readTerminal = () => evaluate('document.querySelector(\'[data-proof="command-deck-trigger"] span\').textContent');
+  const translations = await readJsonFromRuntime(`/translations/${target.language}.json`);
+
+  await evaluate('document.getElementById("contact").scrollIntoView({ behavior: "instant" })');
+  await wait(150);
+  const paused = await readTerminal();
+  await wait(350);
+  assert.equal(await readTerminal(), paused, 'Terminal typing must pause when offscreen');
+
+  await evaluate('document.querySelector(\'[data-proof="command-deck-trigger"]\').scrollIntoView({ behavior: "instant", block: "center" })');
+  const resumedFrames = new Set();
+  for (let frame = 0; frame < 12; frame += 1) {
+    await wait(150);
+    resumedFrames.add(await readTerminal());
+  }
+  assert.ok(resumedFrames.size > 1, 'Terminal typing must resume when visible');
+
+  await cdp.send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+  });
+  await wait(150);
+  assert.equal(await readTerminal(), translations.home.terminalMessages[0], 'Reduced motion must show a complete message');
+  await wait(350);
+  assert.equal(await readTerminal(), translations.home.terminalMessages[0], 'Reduced motion must keep the message static');
+  await cdp.send('Emulation.setEmulatedMedia', { features: [] });
+  await evaluate('window.scrollTo({ top: 0, behavior: "instant" })');
+  console.log('portfolio typing pause/resume and reduced motion: ok');
+}
+
 async function assertVisitCounter(cdp, target, { required }) {
   const expression = `(() => {
     const counter = document.querySelector('[data-proof="visit-counter"]');
@@ -792,6 +826,9 @@ async function captureScreenshotsAttempt(attempt) {
       visitCounters.push(await assertVisitCounter(cdp, target, { required: !providedUrl }));
       accessibility.push({ name: target.name, ...await assertAccessibilitySmoke(cdp, target) });
       performance.push(await assertPerformanceBudget(cdp, target));
+      if (target.name === 'desktop-en' && !providedUrl) {
+        await assertTypingMotion(cdp, target);
+      }
       commandDeck.push(await assertCommandDeckWorkflow(cdp, target));
       projectCards.push(await assertProjectCardAffordances(cdp, target, { requireInspectability: !providedUrl }));
       if (target.name === 'desktop-en') {

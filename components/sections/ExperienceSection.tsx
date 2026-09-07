@@ -10,19 +10,19 @@ export function ExperienceSection({ translations }: { translations: Translations
   return (
     <section id="experience" data-section className="border-y border-border py-16">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-        <div>
+        <div className="section-intro">
           <SectionLabel>{general.sections.experiences}</SectionLabel>
-          <h2 className="mt-5 max-w-md text-4xl font-semibold leading-tight text-on-surface">
+          <h2 className="serif-display mt-5 max-w-md text-3xl font-normal leading-snug text-on-surface sm:text-4xl">
             {home.experienceHeading}
           </h2>
         </div>
-        <div className="space-y-6">
+        <div className="experience-timeline space-y-8">
           {experiences.map((experience) => (
             <article
               key={`${experience.company}-${experience.startDate}`}
               className={timelineArticleClassName}
             >
-              <div className="mono-copy text-xs text-text-muted">
+              <div className="timeline-date mono-copy text-xs leading-6 text-text-muted">
                 {experience.startDate}<br />{experience.endDate}
               </div>
               <div>
