@@ -1,0 +1,122 @@
+@layer components {
+  .project-sheet {
+    position: relative;
+    transform-origin: center bottom;
+    box-shadow:
+      0 2px 3px #080f0926,
+      0 10px 24px #080f091a;
+    transition:
+      transform 320ms var(--ease-settle),
+      box-shadow 320ms var(--ease-settle),
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .project-sheet-link::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(45deg, #c3b47a 48%, #19271f 51%);
+    clip-path: polygon(100% 0, 100% 100%, 0 0);
+    transform: scale(0);
+    transform-origin: top right;
+    transition: transform 280ms var(--ease-settle);
+    pointer-events: none;
+  }
+
+  .project-sheet-link:focus-visible::after {
+    transform: scale(1);
+  }
+
+  .contact-letter .letter-stamp {
+    transition:
+      transform 280ms var(--ease-settle),
+      box-shadow 280ms var(--ease-settle);
+  }
+
+  .contact-letter:focus-within .letter-stamp {
+    transform: rotate(0deg) translateY(-3px);
+    box-shadow: 0 4px 6px #19271f1a;
+  }
+
+  .experience-timeline {
+    position: relative;
+  }
+
+  .experience-timeline::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 2px;
+    width: 1px;
+    background: var(--color-border);
+    pointer-events: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .experience-timeline {
+        view-timeline-name: --career-reading;
+        view-timeline-axis: block;
+      }
+
+      .experience-timeline::after {
+        content: "";
+        position: absolute;
+        top: 10px;
+        bottom: 10px;
+        left: 2px;
+        width: 1px;
+        background: var(--color-secondary-300);
+        transform-origin: top;
+        animation: career-thread linear both;
+        animation-timeline: --career-reading;
+        animation-range: entry 20% exit 65%;
+        pointer-events: none;
+      }
+    }
+  }
+
+  @keyframes career-thread {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .project-sheet-link:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 4px 6px #080f0933,
+        0 18px 32px #080f0933;
+    }
+
+    .project-sheet-link:hover::after {
+      transform: scale(1);
+    }
+
+    .contact-letter:hover .letter-stamp {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 4px 6px #19271f1a;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-sheet,
+    .project-sheet-link::after,
+    .contact-letter .letter-stamp {
+      transition: none;
+    }
+
+    .contact-letter:focus-within .letter-stamp {
+      transform: rotate(5deg);
+    }
+  }
+}
