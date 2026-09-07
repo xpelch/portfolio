@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import type { RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import type { Translations } from '@/types';
 import { ArrowIcon, ExternalIcon, LocationIcon } from '@/components/home/HomePrimitives';
 import {
@@ -31,6 +31,22 @@ export function HeroSection({
 }: HeroSectionProps) {
   const { general, home } = translations;
   const proofPoints = general.proofPoints ?? [];
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const [sceneVisible, setSceneVisible] = useState(false);
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setSceneVisible(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.3 });
+    observer.observe(scene);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section id="top" className={heroSectionClassName}>
@@ -102,18 +118,21 @@ export function HeroSection({
 
       <div className="workspace-composition relative mx-auto w-full max-w-xl px-3 pb-3 sm:px-5 lg:mr-0">
         <div className="relative overflow-visible">
-          <div className="workspace-print origin-center">
-            <Image
-              src="/images/developer-workspace-cutout.png"
-              alt="Black and white developer workspace with a laptop and notebook"
-              width={980}
-              height={980}
-              priority
-              sizes="(min-width: 1024px) 480px, (min-width: 640px) 540px, 90vw"
-              className="aspect-square w-full object-contain"
-            />
+          <div ref={sceneRef} className="workspace-scene" data-visible={sceneVisible}>
+            <div className="workspace-model">
+              <Image
+                src="/images/developer-atelier.png"
+                alt=""
+                width={1254}
+                height={1254}
+                priority
+                sizes="(min-width: 1024px) 480px, (min-width: 640px) 540px, 90vw"
+                className="aspect-square w-full object-contain"
+              />
+              <span className="workspace-steam" aria-hidden="true"><i /><i /><i /></span>
+            </div>
           </div>
-          <div className="workspace-note absolute -right-1 bottom-8 z-20 w-36 rotate-[-3deg] bg-secondary-300 p-4 text-surface-100 sm:-right-3 sm:w-40">
+          <div className="workspace-note absolute -right-1 bottom-2 z-20 w-36 rotate-[-3deg] bg-secondary-300 p-4 text-surface-100 sm:-right-3 sm:w-40">
             <p className="handwritten text-2xl leading-tight">{home.note[0]}</p>
             <ul className="mono-copy mt-2 space-y-1 text-sm">
               {home.note.slice(1).map((item) => (

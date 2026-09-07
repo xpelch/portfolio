@@ -313,6 +313,23 @@ async function assertTypingMotion(cdp, target) {
   assert.equal(await readTerminal(), translations.home.terminalMessages[0], 'Reduced motion must show a complete message');
   await wait(350);
   assert.equal(await readTerminal(), translations.home.terminalMessages[0], 'Reduced motion must keep the message static');
+  await evaluate('document.querySelector(".workspace-scene").scrollIntoView({ behavior: "instant", block: "center" })');
+  await wait(150);
+  const scene = await evaluate(`(() => {
+    const scene = document.querySelector('.workspace-scene');
+    const image = scene.querySelector('img');
+    return {
+      visible: scene.dataset.visible,
+      loaded: image.complete && image.naturalWidth > 0,
+      filter: getComputedStyle(image).filter,
+      duration: parseFloat(getComputedStyle(scene).animationDuration),
+      steamDuration: parseFloat(getComputedStyle(scene.querySelector('.workspace-steam i')).animationDuration),
+    };
+  })()`);
+  assert.equal(scene.visible, 'true', 'Atelier animation must activate when scrolled into view');
+  assert.equal(scene.loaded, true, 'Atelier illustration must load');
+  assert.equal(scene.filter, 'none', 'Atelier illustration must retain natural colors');
+  assert.ok(scene.duration < 0.001 && scene.steamDuration < 0.001, 'Reduced motion must suppress atelier animations');
   await cdp.send('Emulation.setEmulatedMedia', { features: [] });
   await evaluate('window.scrollTo({ top: 0, behavior: "instant" })');
   console.log('portfolio typing pause/resume and reduced motion: ok');

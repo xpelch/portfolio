@@ -247,8 +247,71 @@
     transform: translateX(3px);
   }
 
-  .workspace-print {
-    filter: sepia(0.12);
+  .workspace-scene {
+    perspective: 1000px;
+  }
+
+  .workspace-scene[data-visible="true"] {
+    animation: atelier-arrive 1100ms var(--ease-settle) both;
+  }
+
+  .workspace-model {
+    position: relative;
+    transition: transform 700ms var(--ease-settle);
+    transform-origin: 50% 75%;
+  }
+
+  .workspace-steam {
+    position: absolute;
+    left: 74%;
+    top: 35%;
+    width: 5%;
+    height: 7%;
+    pointer-events: none;
+  }
+
+  .workspace-steam i {
+    position: absolute;
+    bottom: 0;
+    width: 25%;
+    height: 75%;
+    border-left: 1px solid var(--color-secondary-400);
+    border-radius: 50%;
+    opacity: 0;
+  }
+
+  .workspace-scene[data-visible="true"] .workspace-steam i {
+    animation-name: coffee-steam;
+    animation-duration: 1800ms;
+    animation-timing-function: ease-out;
+    animation-iteration-count: 2;
+  }
+
+  .workspace-steam i:nth-child(2) {
+    left: 35%;
+    animation-delay: 250ms;
+  }
+
+  .workspace-steam i:nth-child(3) {
+    left: 70%;
+    animation-delay: 500ms;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .workspace-scene:hover .workspace-model {
+      transform: translateY(-6px) rotateX(2deg) rotateY(-3deg);
+    }
+  }
+
+  @keyframes atelier-arrive {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes coffee-steam {
+    0% { opacity: 0; transform: translateY(6px) scaleX(0.8); }
+    25% { opacity: 0.5; }
+    100% { opacity: 0; transform: translateY(-18px) scaleX(1.5); }
   }
 
   .workspace-note {

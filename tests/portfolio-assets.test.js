@@ -25,7 +25,7 @@ async function main() {
   ]);
 
   const requiredAssets = [
-    '/images/developer-workspace-cutout.png',
+    '/images/developer-atelier.png',
     '/images/profile-shoreline.jpg',
     '/logos/github-mark-white.png',
     '/logos/linkedin-mark-white.png',
