@@ -1,0 +1,106 @@
+@layer components {
+  .workspace-scene[data-motion-active="false"] {
+    animation-play-state: paused !important;
+  }
+
+  .workspace-scene[data-visible="true"] {
+    animation: atelier-arrive 1100ms var(--ease-settle) both;
+  }
+
+  .workspace-model {
+    position: relative;
+    transition: transform 700ms var(--ease-settle);
+    transform-origin: 50% 75%;
+  }
+
+  .workspace-steam {
+    position: absolute;
+    left: 74%;
+    top: 35%;
+    width: 5%;
+    height: 7%;
+    pointer-events: none;
+  }
+
+  .workspace-steam i {
+    position: absolute;
+    bottom: 0;
+    width: 25%;
+    height: 75%;
+    border-left: 1px solid var(--color-secondary-400);
+    border-radius: 50%;
+    opacity: 0;
+  }
+
+  @keyframes atelier-arrive {
+    from {
+      opacity: 0.8;
+      transform: translateY(24px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes coffee-steam {
+    0% {
+      opacity: 0;
+      transform: translateY(6px) scaleX(0.8);
+    }
+    25% {
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-18px) scaleX(1.5);
+    }
+  }
+
+  .workspace-scene[data-motion-active="false"] .workspace-model {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .workspace-scene[data-motion-active="false"] .workspace-light {
+    opacity: 0;
+  }
+
+  .workspace-light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at var(--light-x, 50%) var(--light-y, 35%),
+      rgb(224 204 149 / 20%),
+      transparent 34%
+    );
+    mix-blend-mode: screen;
+    opacity: 0.7;
+    transition: opacity 240ms ease;
+  }
+
+  .workspace-steam i {
+    animation: none !important;
+  }
+
+  .workspace-scene[data-motion-active="true"] .workspace-steam.is-pulsing i {
+    animation: coffee-steam 1800ms ease-out 1 !important;
+  }
+
+  @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+    .workspace-scene,
+    .workspace-scene[data-motion-active="false"] {
+      animation: none !important;
+    }
+
+    .workspace-scene .workspace-model {
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .workspace-light {
+      opacity: 0;
+    }
+  }
+}
