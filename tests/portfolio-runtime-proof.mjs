@@ -1035,6 +1035,206 @@ async function assertCommandDeckWorkflow(cdp, target) {
   return { name: target.name, ...value };
 }
 
+async function assertAtelierObjectAndReaderWorkflow(cdp, target) {
+  await cdp.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+  });
+  try {
+    const expression = `(async () => {
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const waitFor = async (predicate) => {
+        for (let attempt = 0; attempt < 80; attempt += 1) {
+          const value = predicate();
+          if (value) return value;
+          await sleep(50);
+        }
+        return null;
+      };
+      const lamp = document.querySelector('.workspace-lamp-control');
+      const monitor = document.querySelector('.workspace-monitor-control');
+      if (!lamp || !monitor) return { missingObjects: true };
+      const readLamp = () => ({
+        pressed: lamp.getAttribute('aria-pressed'),
+        glow: document.querySelector('.workspace-lamp-glow')?.getAttribute('data-lamp-on'),
+      });
+      const lampBefore = readLamp();
+      lamp.click();
+      await waitFor(() => readLamp().pressed !== lampBefore.pressed);
+      const lampAfterToggle = readLamp();
+      lamp.click();
+      await waitFor(() => readLamp().pressed === lampBefore.pressed);
+      const lampRestored = readLamp();
+
+      monitor.focus({ preventScroll: true });
+      monitor.click();
+      const commandDialog = await waitFor(() => document.querySelector('[data-proof="command-deck"]'));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      await waitFor(() => !document.querySelector('[data-proof="command-deck"]'));
+      await waitFor(() => document.activeElement === monitor);
+      const monitorRestored = document.activeElement === monitor;
+
+      const folioTrigger = document.querySelector('.folio-read');
+      if (!folioTrigger) return { missingObjects: false, missingReaderTrigger: true };
+      folioTrigger.focus({ preventScroll: true });
+      folioTrigger.click();
+      const reader = await waitFor(() => document.querySelector('.project-reader[open]'));
+      const initialHeading = reader?.querySelector('#reader-title')?.textContent?.trim() ?? '';
+      const activeInsideBeforeContainment = Boolean(reader?.contains(document.activeElement));
+      document.querySelector('[data-proof="command-deck-trigger"]')?.focus({ preventScroll: true });
+      const focusContained = Boolean(reader?.contains(document.activeElement));
+      const privateExternalLinkCount = reader?.querySelectorAll('.reader-proof a').length ?? -1;
+      const reducedReaderAnimation = reader ? getComputedStyle(reader.querySelector('.reader-paper')).animationName : '';
+      const nextButton = [...(reader?.querySelectorAll('.reader-navigation button') ?? [])].at(-1);
+      nextButton?.click();
+      await waitFor(() => (reader?.querySelector('#reader-title')?.textContent?.trim() ?? '') !== initialHeading);
+      const nextHeading = reader?.querySelector('#reader-title')?.textContent?.trim() ?? '';
+      await waitFor(() => document.activeElement === reader?.querySelector('#reader-title'));
+      const headingFocusedAfterNext = document.activeElement === reader?.querySelector('#reader-title');
+      return {
+        missingObjects: false,
+        missingReaderTrigger: false,
+        lampBefore,
+        lampAfterToggle,
+        lampRestored,
+        commandOpened: Boolean(commandDialog),
+        monitorRestored,
+        readerOpened: Boolean(reader),
+        activeInsideBeforeContainment,
+        focusContained,
+        privateExternalLinkCount,
+        initialHeading,
+        nextHeading,
+        headingFocusedAfterNext,
+        reducedReaderAnimation,
+      };
+    })()`;
+    const result = await cdp.send("Runtime.evaluate", {
+      expression,
+      awaitPromise: true,
+      returnByValue: true,
+    });
+    const value = result.result.value;
+    await cdp.send("Input.dispatchKeyEvent", {
+      type: "keyDown",
+      key: "Escape",
+      code: "Escape",
+      windowsVirtualKeyCode: 27,
+    });
+    await cdp.send("Input.dispatchKeyEvent", {
+      type: "keyUp",
+      key: "Escape",
+      code: "Escape",
+      windowsVirtualKeyCode: 27,
+    });
+    await wait(100);
+    const afterEscape = await cdp.send("Runtime.evaluate", {
+      expression: `(() => {
+        const trigger = document.querySelector('.folio-read');
+        return {
+          readerClosed: !document.querySelector('.project-reader[open]'),
+          bodyOverflow: document.body.style.overflow,
+          folioFocusRestored: document.activeElement === trigger,
+        };
+      })()`,
+      returnByValue: true,
+    });
+    Object.assign(value, afterEscape.result.value);
+    assert.equal(
+      value.missingObjects,
+      false,
+      `${target.name} is missing atelier object controls`,
+    );
+    assert.equal(
+      value.lampBefore.pressed,
+      "true",
+      `${target.name} lamp should start on`,
+    );
+    assert.equal(
+      value.lampAfterToggle.pressed,
+      "false",
+      `${target.name} lamp toggle did not update aria-pressed`,
+    );
+    assert.equal(
+      value.lampAfterToggle.glow,
+      "false",
+      `${target.name} lamp toggle did not update localized glow`,
+    );
+    assert.deepEqual(
+      value.lampRestored,
+      value.lampBefore,
+      `${target.name} lamp did not restore its initial state`,
+    );
+    assert.equal(
+      value.commandOpened,
+      true,
+      `${target.name} monitor did not open command deck`,
+    );
+    assert.equal(
+      value.monitorRestored,
+      true,
+      `${target.name} command deck Escape did not restore monitor focus`,
+    );
+    assert.equal(
+      value.missingReaderTrigger,
+      false,
+      `${target.name} is missing project reader trigger`,
+    );
+    assert.equal(
+      value.readerOpened,
+      true,
+      `${target.name} project reader did not open`,
+    );
+    assert.equal(
+      value.activeInsideBeforeContainment,
+      true,
+      `${target.name} project reader did not move focus inside`,
+    );
+    assert.equal(
+      value.focusContained,
+      true,
+      `${target.name} project reader allowed focus to escape`,
+    );
+    assert.equal(
+      value.privateExternalLinkCount,
+      0,
+      `${target.name} private project file must not expose an external link`,
+    );
+    assert.notEqual(
+      value.nextHeading,
+      value.initialHeading,
+      `${target.name} next project control did not change the heading`,
+    );
+    assert.equal(
+      value.headingFocusedAfterNext,
+      true,
+      `${target.name} next project heading did not receive focus`,
+    );
+    assert.equal(
+      value.reducedReaderAnimation,
+      "none",
+      `${target.name} reduced motion must disable reader animation`,
+    );
+    assert.equal(
+      value.readerClosed,
+      true,
+      `${target.name} project reader did not close on Escape`,
+    );
+    assert.equal(
+      value.bodyOverflow,
+      "",
+      `${target.name} project reader did not restore body overflow`,
+    );
+    assert.equal(
+      value.folioFocusRestored,
+      true,
+      `${target.name} project reader did not restore folio focus`,
+    );
+    return { name: target.name, ...value };
+  } finally {
+    await cdp.send("Emulation.setEmulatedMedia", { features: [] });
+  }
+}
+
 async function assertProjectCardAffordances(
   cdp,
   target,
@@ -1413,6 +1613,7 @@ async function captureScreenshotsAttempt(attempt) {
     const accessibility = [];
     const performance = [];
     const commandDeck = [];
+    const atelierObjects = [];
     const navigation = [];
     const projectCards = [];
     let journeyEvents = [];
@@ -1459,6 +1660,9 @@ async function captureScreenshotsAttempt(attempt) {
         await assertMotionContracts(cdp, target);
       }
       commandDeck.push(await assertCommandDeckWorkflow(cdp, target));
+      atelierObjects.push(
+        await assertAtelierObjectAndReaderWorkflow(cdp, target),
+      );
       projectCards.push(
         await assertProjectCardAffordances(cdp, target, {
           requireInspectability: !providedUrl,
@@ -1501,6 +1705,7 @@ async function captureScreenshotsAttempt(attempt) {
       navigation,
       performance,
       commandDeck,
+      atelierObjects,
       projectCards,
       languageRecovery,
       journeyEvents,

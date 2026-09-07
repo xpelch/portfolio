@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useLanguage } from "@/contexts/LanguageContext";
 import {
   useCallback,
   useEffect,
@@ -42,6 +43,8 @@ export function HeroSection({
   onOpenCommandDeck,
 }: HeroSectionProps) {
   const { general, home } = translations;
+  const { language } = useLanguage();
+  const isFrench = language === "fr";
   const proofPoints = general.proofPoints ?? [];
   const sceneRef = useRef<HTMLDivElement>(null);
   const modelRef = useRef<HTMLDivElement>(null);
@@ -57,6 +60,21 @@ export function HeroSection({
   const [sceneEntered, setSceneEntered] = useState(false);
   const [motionEnabled, setMotionEnabled] = useState(false);
   const [steamPulsing, setSteamPulsing] = useState(false);
+  const [lampOn, setLampOn] = useState(true);
+  const [coffeeBurst, setCoffeeBurst] = useState(0);
+
+  useEffect(() => {
+    if (!coffeeBurst) return;
+    const timeout = window.setTimeout(() => setCoffeeBurst(0), 1800);
+    return () => window.clearTimeout(timeout);
+  }, [coffeeBurst]);
+
+  const lampLabel = isFrench
+    ? "Allumer ou éteindre la lampe"
+    : "Toggle desk lamp";
+  const monitorLabel = isFrench
+    ? "Ouvrir les actions rapides"
+    : home.commandTriggerLabel;
 
   const pulseSteam = useCallback(() => {
     if (!motionEnabledRef.current || !sceneVisibleRef.current) return;
@@ -291,6 +309,78 @@ export function HeroSection({
                 <i />
                 <i />
                 <i />
+              </span>
+              <span
+                className="workspace-lamp-glow"
+                data-lamp-on={lampOn}
+                aria-hidden="true"
+              />
+              <button
+                type="button"
+                className="workspace-object-control workspace-lamp-control"
+                data-tooltip={lampLabel}
+                aria-label={lampLabel}
+                aria-pressed={lampOn}
+                onClick={() => setLampOn((current) => !current)}
+              >
+                <span aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="workspace-object-control workspace-monitor-control"
+                data-tooltip={monitorLabel}
+                aria-label={monitorLabel}
+                onClick={onOpenCommandDeck}
+              >
+                <span aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="workspace-object-control workspace-cup-control"
+                aria-label={
+                  isFrench
+                    ? "Prendre une petite pause café"
+                    : "Take a little coffee break"
+                }
+                data-tooltip={
+                  isFrench ? "Une petite recharge ?" : "A little recharge?"
+                }
+                onClick={() => setCoffeeBurst((burst) => burst + 1)}
+              >
+                <span aria-hidden="true" />
+              </button>
+              {coffeeBurst > 0 && (
+                <span
+                  key={coffeeBurst}
+                  className="workspace-coffee-burst"
+                  aria-hidden="true"
+                >
+                  {[0, 1, 2, 3].map((spark) => (
+                    <svg
+                      key={spark}
+                      className="coffee-heal"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
+                      <path d="M9 3Q9 2 10 2h4q1 0 1 1v6h6q1 0 1 1v4q0 1-1 1h-6v6q0 1-1 1h-4q-1 0-1-1v-6H3q-1 0-1-1v-4q0-1 1-1h6Z" />
+                      <path
+                        d="M10 4h3M4 10h4"
+                        fill="none"
+                        stroke="#fff5d5"
+                        strokeWidth="1.3"
+                        strokeLinecap="round"
+                        opacity=".65"
+                      />
+                    </svg>
+                  ))}
+                </span>
+              )}
+              <span className="sr-only" role="status">
+                {coffeeBurst > 0
+                  ? isFrench
+                    ? "Petite pause, énergie retrouvée."
+                    : "A little break. Energy restored."
+                  : ""}
               </span>
             </div>
           </div>
