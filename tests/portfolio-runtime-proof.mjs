@@ -1250,9 +1250,9 @@ async function assertProjectCardAffordances(
       cardCount: cards.length,
       privateCount: privateCards.length,
       publicCount: publicCards.length,
-      privateAnchors: privateCards.filter((card) => card.tagName.toLowerCase() === 'a' || card.getAttribute('href') === '#').length,
-      publicAnchors: publicCards.filter((card) => card.tagName.toLowerCase() === 'a' && card.getAttribute('href')?.startsWith('https://')).length,
-      deadProjectLinks: cards.filter((card) => card.tagName.toLowerCase() === 'a' && card.getAttribute('href') === '#').length,
+      privateAnchors: privateCards.filter((card) => card.tagName.toLowerCase() === 'a' || card.getAttribute('href') === '#' || Boolean(card.querySelector('a[href="#"]'))).length,
+      publicAnchors: publicCards.filter((card) => (card.tagName.toLowerCase() === 'a' && card.getAttribute('href')?.startsWith('https://')) || Boolean(card.querySelector('a[href^="https://"]'))).length,
+      deadProjectLinks: cards.filter((card) => (card.tagName.toLowerCase() === 'a' && card.getAttribute('href') === '#') || Boolean(card.querySelector('a[href="#"]'))).length,
       roleCount: roleRows.length,
       constraintCount: constraintRows.length,
       privateCardsWithConstraint: privateCards.filter((card) => card.querySelector('[data-proof="project-constraint"]')).length,
@@ -1333,6 +1333,7 @@ async function assertLanguageRecoveryState(cdp) {
 
   await cdp.send("Page.navigate", { url: baseUrl });
   await waitForText(cdp, "Xavier Pelchat");
+  await waitForText(cdp, "Language recovered", 40).catch(() => {});
   await cdp.send("Page.removeScriptToEvaluateOnNewDocument", {
     identifier: recoveryScript.identifier,
   });
@@ -1416,7 +1417,7 @@ async function assertJourneyEvents(cdp, name, { requireSink }) {
       if (anchor) event.preventDefault();
     }, { capture: true });
 
-    const projectCard = document.querySelector('[data-proof="project-card"][data-project-state="public"]');
+    const projectCard = document.querySelector('[data-proof="project-card"][data-project-state="public"] a[href^="https://"]') ?? document.querySelector('[data-proof="project-card"][data-project-state="public"]');
     const emailLink = [...document.querySelectorAll('a')]
       .find((anchor) => anchor.href.startsWith('mailto:'));
     const githubLink = [...document.querySelectorAll('a')]

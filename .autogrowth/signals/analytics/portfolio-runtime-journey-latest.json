@@ -1,28 +1,26 @@
 {
   "schema": "portfolio-journey-analytics-signal-v1",
-  "generatedAt": "2026-06-13T15:02:39.145Z",
+  "generatedAt": "2026-11-20T19:33:13.442Z",
   "sourceProof": "logs\\visual\\portfolio-runtime-proof.json",
   "environment": "production-local-next-start",
   "url": "http://127.0.0.1:3107",
-  "commit": "e9ba8b8",
+  "commit": "6548a73",
   "result": "pass",
   "analytics": {
     "eventNames": [
       "project_open",
       "contact_click",
       "external_profile_click",
-      "language_switch",
-      "contact_copy"
+      "language_switch"
     ],
     "acknowledgedEventNames": [
       "project_open",
       "contact_click",
-      "language_switch",
       "external_profile_click",
-      "contact_copy"
+      "language_switch"
     ],
-    "eventCount": 5,
-    "acknowledgementCount": 5
+    "eventCount": 4,
+    "acknowledgementCount": 4
   },
   "performance": {
     "budget": {
@@ -36,32 +34,42 @@
     "viewports": [
       {
         "name": "desktop-en",
-        "domContentLoadedMs": 13,
-        "loadCompleteMs": 24,
-        "responseEndMs": 4,
-        "firstContentfulPaintMs": 32,
-        "resourceCount": 13,
-        "transferKiB": 1351,
-        "largestResourceKiB": 1200
+        "domContentLoadedMs": 93,
+        "loadCompleteMs": 119,
+        "responseEndMs": 6,
+        "firstContentfulPaintMs": 100,
+        "resourceCount": 14,
+        "transferKiB": 323,
+        "largestResourceKiB": 88
       },
       {
         "name": "mobile-en",
-        "domContentLoadedMs": 12,
-        "loadCompleteMs": 20,
-        "responseEndMs": 3,
-        "firstContentfulPaintMs": 20,
-        "resourceCount": 13,
-        "transferKiB": 1351,
-        "largestResourceKiB": 1200
+        "domContentLoadedMs": 47,
+        "loadCompleteMs": 54,
+        "responseEndMs": 6,
+        "firstContentfulPaintMs": 52,
+        "resourceCount": 14,
+        "transferKiB": 339,
+        "largestResourceKiB": 88
+      },
+      {
+        "name": "narrow-en",
+        "domContentLoadedMs": 20,
+        "loadCompleteMs": 30,
+        "responseEndMs": 5,
+        "firstContentfulPaintMs": null,
+        "resourceCount": 15,
+        "transferKiB": 323,
+        "largestResourceKiB": 88
       },
       {
         "name": "mobile-fr",
-        "domContentLoadedMs": 11,
-        "loadCompleteMs": 19,
-        "responseEndMs": 3,
-        "firstContentfulPaintMs": 24,
-        "resourceCount": 13,
-        "transferKiB": 1351,
+        "domContentLoadedMs": 17,
+        "loadCompleteMs": 46,
+        "responseEndMs": 5,
+        "firstContentfulPaintMs": 48,
+        "resourceCount": 15,
+        "transferKiB": 1538,
         "largestResourceKiB": 1200
       }
     ]
@@ -69,7 +77,7 @@
   "commandDeck": [
     {
       "name": "desktop-en",
-      "commandCount": 6,
+      "commandCount": 11,
       "dialogRole": "dialog",
       "modal": "true",
       "activeInside": true,
@@ -78,7 +86,16 @@
     },
     {
       "name": "mobile-en",
-      "commandCount": 6,
+      "commandCount": 11,
+      "dialogRole": "dialog",
+      "modal": "true",
+      "activeInside": true,
+      "restoredAfterClose": true,
+      "restoredAfterEscape": true
+    },
+    {
+      "name": "narrow-en",
+      "commandCount": 11,
       "dialogRole": "dialog",
       "modal": "true",
       "activeInside": true,
@@ -87,7 +104,7 @@
     },
     {
       "name": "mobile-fr",
-      "commandCount": 6,
+      "commandCount": 11,
       "dialogRole": "dialog",
       "modal": "true",
       "activeInside": true,
@@ -117,6 +134,16 @@
       "deadProjectLinks": 0
     },
     {
+      "name": "narrow-en",
+      "cardCount": 3,
+      "privateCount": 1,
+      "publicCount": 2,
+      "roleCount": 3,
+      "constraintCount": 3,
+      "inspectabilityStatus": "present",
+      "deadProjectLinks": 0
+    },
+    {
       "name": "mobile-fr",
       "cardCount": 3,
       "privateCount": 1,
@@ -127,10 +154,6 @@
       "deadProjectLinks": 0
     }
   ],
-  "contactCopy": {
-    "buttonPresent": true,
-    "status": "xpelch.dev@proton.me"
-  },
   "languageRecovery": {
     "recovered": {
       "bannerPresent": true,
@@ -143,7 +166,7 @@
     "resolved": {
       "bannerPresent": false,
       "savedLanguage": "fr",
-      "body": "XP\nContact\nQuébec, Canada\nCanada / Remote US\nXavier Pelchat\n\nIngénieur full-stack / lead technique\n\nJe construis des systèmes web de production avec .NET, React et des workflows AI pragmatiques.\n\nDéveloppeur full-stack spécialisé en applications web de production, automatisation et workflows AI utiles.\n\nVoir les travaux\nM'écrire\nGitHub\n\nStack production\n\n.NET, React, SQL, Docker\n\nMode d'opération\n\nLivrer, stabiliser, automatiser\n\nAngle AI\n\nWorkflows agentic, OpenAI, Codex\n\ncomprendre. construire"
+      "body": "Aller au contenu principal\n$cd ~/\nEN\nFR\nQuébec, Canada\nÀ distance\nXavier Pelchat\n\nDéveloppeur Full-stack\n\nJe conçois des produits web et mobiles qui tiennent en production.\n\nJe privilégie un logiciel fiable : code propre, tests automatisés, livraison régulière.\n\nVoir les travaux\nM'écrire\nGitHub\n\nStack production\n\n.NET, React, TypeScript, PostgreSQL\n\nImpact mesuré\n\n>80 % de gain sur des chemins SQL et routage\n\nOuverture mobile\n\nNext.js, React Native, Expo\n\ncomprendre. construire. tester. améliore"
     }
   },
   "privacy": {

@@ -34,12 +34,12 @@
 
   @keyframes atelier-arrive {
     from {
-      opacity: 0.8;
-      transform: translateY(24px) scale(0.97);
+      opacity: 0.82;
+      transform: translateY(18px);
     }
     to {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
   }
 
@@ -129,8 +129,12 @@
     opacity: 1;
     border-color: var(--color-secondary-300);
     background: rgb(21 31 27 / 58%);
-    outline: none;
     transform: scale(1.06);
+  }
+
+  .workspace-object-control:focus-visible {
+    outline: 2px solid var(--color-secondary-300);
+    outline-offset: 3px;
   }
 
   .workspace-object-control::after {
@@ -162,8 +166,8 @@
   }
 
   .workspace-lamp-control {
-    left: 21%;
-    top: 39%;
+    left: 24%;
+    top: 32%;
   }
 
   .workspace-lamp-control::after {
@@ -318,6 +322,12 @@
     .workspace-object-control:hover,
     .workspace-object-control:focus-visible {
       transform: none;
+    }
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .workspace-object-control {
+      opacity: 0.45;
     }
   }
 }

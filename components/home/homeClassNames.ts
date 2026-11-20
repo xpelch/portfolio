@@ -10,8 +10,8 @@ export const languageRecoveryButtonClassName = [
 ].join(' ');
 
 export const heroSectionClassName = [
-  'atelier-hero relative grid items-start gap-12 py-10',
-  'sm:py-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-10 lg:py-20',
+  'atelier-hero relative grid items-start gap-10 py-8',
+  'sm:py-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-10 lg:py-14',
 ].join(' ');
 
 export const heroTitleClassName = [
@@ -30,8 +30,8 @@ export const heroSecondaryLinkClassName = [
 ].join(' ');
 
 export const heroProfileLinkClassName = [
-  'atelier-button col-span-2 inline-flex items-center justify-center gap-2 rounded px-4 py-3.5',
-  'text-sm text-text-secondary transition hover:border-primary-400 hover:text-primary-500',
+  'atelier-button inline-flex items-center justify-center gap-2 rounded px-4 py-3.5',
+  'text-sm text-text-secondary transition hover:border-secondary-300 hover:text-secondary-300',
 ].join(' ');
 
 export const commandTriggerClassName = [
@@ -40,8 +40,8 @@ export const commandTriggerClassName = [
 ].join(' ');
 
 export const sectionGithubLinkClassName = [
-  'mono-copy hidden items-center gap-2 text-sm text-text-secondary',
-  'hover:text-secondary-300 sm:flex',
+  'mono-copy inline-flex min-h-11 items-center gap-2 text-sm text-text-secondary',
+  'transition hover:text-secondary-300',
 ].join(' ');
 
 export const timelineArticleClassName = [

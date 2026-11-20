@@ -10,6 +10,8 @@ import {
   languageRecoveryButtonClassName,
   languageRecoveryNoticeClassName,
 } from "@/components/home/homeClassNames";
+import { CloseIcon, MenuIcon } from "@/components/home/HomePrimitives";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { useTypingLoop } from "@/hooks/useTypingLoop";
 import { useVisitCounter } from "@/hooks/useVisitCounter";
@@ -21,11 +23,17 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { StackSection } from "@/components/sections/StackSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
+const SECTION_IDS = ["projects", "experience", "about", "stack", "contact"] as const;
+
 export default function Home() {
   const { translations, loading, language, setLanguage, languageNotice } =
     useLanguage();
   const [commandOpen, setCommandOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<number | null>(null);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
   const commandTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastFocusedElementRef = useRef<HTMLElement | null>(null);
   const visitCount = useVisitCounter();
 
@@ -39,6 +47,7 @@ export default function Home() {
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : commandTriggerRef.current;
+    setMobileMenuOpen(false);
     setCommandOpen(true);
   }, []);
 
@@ -51,6 +60,37 @@ export default function Home() {
     }, 0);
   }, []);
 
+  const closeMobileMenu = useCallback((restoreFocus = false) => {
+    setMobileMenuOpen(false);
+    if (restoreFocus) {
+      window.setTimeout(() => {
+        mobileMenuButtonRef.current?.focus({ preventScroll: true });
+      }, 0);
+    }
+  }, []);
+
+  useEffect(() => {
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (element): element is HTMLElement => Boolean(element),
+    );
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] },
+    );
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [loading]);
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
@@ -60,34 +100,62 @@ export default function Home() {
         target?.tagName === "SELECT" ||
         target?.isContentEditable;
 
-      if (event.key === "Escape" && commandOpen) {
-        closeCommandDeck();
-        return;
+      if (event.key === "Escape") {
+        if (commandOpen) {
+          closeCommandDeck();
+          return;
+        }
+        if (mobileMenuOpen) {
+          closeMobileMenu(true);
+          return;
+        }
       }
 
+      const isSlashTrigger =
+        event.key === "/" && !event.altKey && !event.ctrlKey && !event.metaKey;
+      const isPaletteTrigger =
+        event.key.toLowerCase() === "k" &&
+        (event.metaKey || event.ctrlKey) &&
+        !event.altKey;
+
       if (
-        event.key === "/" &&
-        !event.altKey &&
-        !event.ctrlKey &&
-        !event.metaKey &&
+        (isSlashTrigger || isPaletteTrigger) &&
         !isTextEntry &&
         !target?.closest("dialog")
       ) {
         event.preventDefault();
-        openCommandDeck();
+        if (commandOpen) {
+          closeCommandDeck();
+        } else {
+          openCommandDeck();
+        }
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [closeCommandDeck, openCommandDeck, commandOpen]);
+  }, [
+    closeCommandDeck,
+    closeMobileMenu,
+    openCommandDeck,
+    commandOpen,
+    mobileMenuOpen,
+  ]);
 
   if (loading || !translations) {
     return <LoadingSpinner />;
   }
 
-  const { general, home } = translations;
+  const { general, home, projects, cta } = translations;
   const isFrench = language === "fr";
+  const featuredProjects = projects.slice(0, 3);
+  const navLinks = [
+    { id: "projects", href: "#projects", label: home.nav.projects },
+    { id: "experience", href: "#experience", label: home.nav.experience },
+    { id: "about", href: "#about", label: home.nav.about },
+    { id: "stack", href: "#stack", label: home.nav.stack },
+  ];
+
   const scrollToSection = (id: string) => {
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
       .matches
@@ -95,30 +163,67 @@ export default function Home() {
       : "smooth";
     document.getElementById(id)?.scrollIntoView({ behavior, block: "start" });
   };
+
+  const projectsGroup = isFrench ? "Dossiers projets" : "Project dossiers";
+  const navigateGroup = isFrench ? "Navigation" : "Navigate";
+  const actionsGroup = isFrench ? "Actions" : "Actions";
+
   const commandItems: CommandDeckItem[] = [
+    ...featuredProjects.map((project, index) => ({
+      key: `dossier-${index}`,
+      group: projectsGroup,
+      label: project.name,
+      meta: isFrench ? "dossier" : "dossier",
+      action: () => {
+        recordJourneyEvent("project_open", project.name);
+        scrollToSection("projects");
+        window.setTimeout(() => setSelectedProject(index), 80);
+      },
+    })),
     {
       key: "work",
+      group: navigateGroup,
       label: home.commandWorkLabel,
       meta: "#projects",
       action: () => scrollToSection("projects"),
     },
     {
-      key: "contact",
-      label: home.commandContactLabel,
-      meta: "mailto",
-      action: () => {
-        recordJourneyEvent("contact_click", "command-deck");
-        window.location.href = `mailto:${general.socials.email}`;
-      },
+      key: "experience",
+      group: navigateGroup,
+      label: home.nav.experience,
+      meta: "#experience",
+      action: () => scrollToSection("experience"),
     },
     {
       key: "operator",
+      group: navigateGroup,
       label: home.commandOperatorLabel,
       meta: "#about",
       action: () => scrollToSection("about"),
     },
     {
+      key: "contact",
+      group: navigateGroup,
+      label: home.commandContactLabel,
+      meta: "#contact",
+      action: () => {
+        recordJourneyEvent("contact_click", "command-deck");
+        scrollToSection("contact");
+      },
+    },
+    {
+      key: "copy-email",
+      group: actionsGroup,
+      label: cta.copyEmail ?? (isFrench ? "Copier le courriel" : "Copy email"),
+      meta: general.socials.email,
+      action: () => {
+        recordJourneyEvent("contact_click", "command-deck-copy");
+        void navigator.clipboard?.writeText?.(general.socials.email);
+      },
+    },
+    {
       key: "github",
+      group: actionsGroup,
       label: "GitHub",
       meta: "external",
       action: () => {
@@ -128,6 +233,7 @@ export default function Home() {
     },
     {
       key: "linkedin",
+      group: actionsGroup,
       label: "LinkedIn",
       meta: "external",
       action: () => {
@@ -137,6 +243,7 @@ export default function Home() {
     },
     {
       key: "language",
+      group: actionsGroup,
       label: home.commandLanguageLabel,
       meta: isFrench ? "EN" : "FR",
       action: () => {
@@ -148,13 +255,30 @@ export default function Home() {
   ];
 
   return (
-    <main className="atelier-page min-h-screen text-on-background">
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 lg:px-10">
-        <header className="atelier-header flex items-center justify-between gap-6 border-b border-border pb-5">
+    <div className="atelier-page min-h-screen text-on-background">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-secondary-300 focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-surface-100"
+      >
+        {home.labels.skipToContent ??
+          (isFrench ? "Aller au contenu principal" : "Skip to main content")}
+      </a>
+
+      <header
+        className="atelier-header sticky top-0 z-30 border-b border-border/90 bg-surface-100/92 backdrop-blur-md"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && mobileMenuOpen) {
+            event.preventDefault();
+            closeMobileMenu(true);
+          }
+        }}
+      >
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-10">
           <a
             href="#top"
-            className="group mono-copy inline-flex min-h-9 items-center text-sm font-semibold tracking-[0.06em]"
+            className="group mono-copy inline-flex min-h-11 items-center text-sm font-semibold tracking-[0.06em]"
             aria-label={home.backToTop}
+            onClick={() => closeMobileMenu(false)}
           >
             <span aria-hidden="true">
               <span className="text-secondary-300 transition group-hover:text-secondary-400">
@@ -165,46 +289,113 @@ export default function Home() {
               </span>
             </span>
           </a>
+
           <nav
             className="hidden items-center gap-7 text-sm text-text-secondary md:flex"
             aria-label={
               isFrench ? "Navigation principale" : "Primary navigation"
             }
           >
-            <a
-              className="inline-flex min-h-6 items-center hover:text-on-surface"
-              href="#projects"
-            >
-              {home.nav.projects}
-            </a>
-            <a
-              className="inline-flex min-h-6 items-center hover:text-on-surface"
-              href="#experience"
-            >
-              {home.nav.experience}
-            </a>
-            <a
-              className="inline-flex min-h-6 items-center hover:text-on-surface"
-              href="#about"
-            >
-              {home.nav.about}
-            </a>
-            <a
-              className="inline-flex min-h-6 items-center hover:text-on-surface"
-              href="#stack"
-            >
-              {home.nav.stack}
-            </a>
+            {navLinks.map((link) => {
+              const isCurrent = activeSection === link.id;
+              return (
+                <a
+                  key={link.href}
+                  className={`inline-flex min-h-6 items-center hover:text-on-surface ${
+                    isCurrent ? "text-secondary-300" : ""
+                  }`}
+                  href={link.href}
+                  aria-current={isCurrent ? "location" : undefined}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
-          <a
-            href={`mailto:${general.socials.email}`}
-            className="rounded border border-border px-4 py-2.5 text-sm text-on-background transition hover:border-secondary-300 hover:text-secondary-300"
-            onClick={() => recordJourneyEvent("contact_click", "header")}
-          >
-            {general.buttons.getInTouch}
-          </a>
-        </header>
 
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <LanguageSwitcher />
+            <a
+              href="#contact"
+              className="hidden min-h-11 items-center justify-center rounded border border-border px-4 py-2 text-sm text-on-background transition hover:border-secondary-300 hover:text-secondary-300 sm:inline-flex md:min-h-9"
+              onClick={() => recordJourneyEvent("contact_click", "header")}
+            >
+              {general.buttons.getInTouch}
+            </a>
+            <button
+              ref={mobileMenuButtonRef}
+              type="button"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded border border-border text-on-surface transition hover:border-secondary-300 hover:text-secondary-300 md:hidden"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav"
+              aria-label={
+                mobileMenuOpen
+                  ? (home.labels.closeMenu ??
+                    (isFrench ? "Fermer le menu" : "Close menu"))
+                  : (home.labels.openMenu ??
+                    (isFrench ? "Ouvrir le menu" : "Open menu"))
+              }
+              onClick={() => setMobileMenuOpen((open) => !open)}
+            >
+              {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
+            </button>
+          </div>
+        </div>
+
+        {mobileMenuOpen && (
+          <nav
+            id="mobile-nav"
+            aria-label={isFrench ? "Navigation mobile" : "Mobile navigation"}
+            className="absolute inset-x-0 top-full z-30 border-b border-border bg-surface-100 px-5 py-3 shadow-2xl md:hidden"
+          >
+            <div className="mx-auto flex max-w-7xl flex-col gap-1">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="flex min-h-11 items-center justify-between rounded px-3 text-base text-on-surface transition hover:bg-surface-200 hover:text-secondary-300"
+                  onClick={() => closeMobileMenu(false)}
+                >
+                  <span>{link.label}</span>
+                  <span
+                    className="mono-copy text-xs text-text-muted"
+                    aria-hidden="true"
+                  >
+                    {link.href}
+                  </span>
+                </a>
+              ))}
+              <a
+                href="#contact"
+                className="mt-1 flex min-h-11 items-center justify-between rounded border border-secondary-300/45 bg-surface-200 px-3 text-base font-medium text-secondary-300 transition hover:bg-secondary-300 hover:text-surface-100"
+                onClick={() => {
+                  recordJourneyEvent("contact_click", "mobile-nav");
+                  closeMobileMenu(false);
+                }}
+              >
+                <span>{general.buttons.getInTouch}</span>
+                <span className="mono-copy text-xs" aria-hidden="true">
+                  #contact
+                </span>
+              </a>
+            </div>
+          </nav>
+        )}
+      </header>
+
+      {mobileMenuOpen && (
+        <div
+          data-proof="mobile-nav-backdrop"
+          className="fixed inset-0 z-20 bg-surface-100/72 backdrop-blur-[2px] md:hidden"
+          aria-hidden="true"
+          onClick={() => closeMobileMenu(false)}
+        />
+      )}
+
+      <main
+        id="main-content"
+        className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-8 pt-4 sm:px-8 lg:px-10"
+      >
         {languageNotice === "recovered" && (
           <div
             role="status"
@@ -240,20 +431,33 @@ export default function Home() {
           onOpenCommandDeck={openCommandDeck}
         />
 
-        <ProjectsSection translations={translations} />
+        <ProjectsSection
+          translations={translations}
+          selectedProject={selectedProject}
+          onSelectProject={setSelectedProject}
+        />
         <ExperienceSection translations={translations} />
         <AboutSection translations={translations} />
         <StackSection translations={translations} />
         <ContactSection translations={translations} />
-      </div>
+      </main>
+
       <CommandDeck
         open={commandOpen}
         onClose={closeCommandDeck}
         title={home.commandTitle}
         status={home.commandStatus}
         closeLabel={home.commandCloseLabel}
+        searchPlaceholder={
+          isFrench
+            ? "Filtrer projets, sections ou actions..."
+            : "Filter projects, sections, or actions..."
+        }
+        emptyLabel={
+          isFrench ? "Aucune action correspondante." : "No matching actions."
+        }
         commands={commandItems}
       />
-    </main>
+    </div>
   );
 }

@@ -2,8 +2,15 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { Translations } from '@/types';
+import enData from '@/public/translations/en.json';
+import frData from '@/public/translations/fr.json';
 
 type Language = 'en' | 'fr';
+
+const BUNDLED_TRANSLATIONS: Record<Language, Translations> = {
+  en: enData as Translations,
+  fr: frData as Translations,
+};
 
 interface LanguageContextType {
   language: Language;
@@ -29,64 +36,54 @@ interface LanguageProviderProps {
 
 export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>('en');
-  const [translations, setTranslations] = useState<Translations | null>(null);
-  const [loading, setLoading] = useState(true);
   const [languageNotice, setLanguageNotice] = useState<'recovered' | null>(null);
 
-  const loadTranslations = async (lang: Language) => {
-    const response = await fetch(`/translations/${lang}.json`);
-    if (!response.ok) {
-      throw new Error(`translation_${lang}_unavailable`);
-    }
-    return response.json() as Promise<Translations>;
-  };
-
   const setLanguage = async (lang: Language) => {
-    try {
-      const data = await loadTranslations(lang);
-      setLanguageState(lang);
-      localStorage.setItem('portfolio-language', lang);
-      setTranslations(data);
-      setLanguageNotice(null);
-    } catch (error) {
-      console.error('Failed to load translations:', error);
+    if (!BUNDLED_TRANSLATIONS[lang]) {
       setLanguageNotice('recovered');
+      return;
+    }
+    setLanguageState(lang);
+    setLanguageNotice(null);
+    try {
+      localStorage.setItem('portfolio-language', lang);
+    } catch {
+      // Ignore storage failures in restricted browsing modes.
     }
   };
 
   useEffect(() => {
-    const savedLanguage = localStorage.getItem('portfolio-language');
-    const initialLanguage: Language = savedLanguage === 'fr' || savedLanguage === 'en' ? savedLanguage : 'en';
-    if (savedLanguage && savedLanguage !== initialLanguage) {
-      localStorage.setItem('portfolio-language', initialLanguage);
-      setLanguageNotice('recovered');
-    }
-    setLanguageState(initialLanguage);
-    
-    const loadInitialTranslations = async () => {
+    let active = true;
+    const syncSavedLanguage = async () => {
+      await Promise.resolve();
+      if (!active) return;
       try {
-        const data = await loadTranslations(initialLanguage);
-        setTranslations(data);
-      } catch (error) {
-        console.error('Failed to load translations:', error);
-        const fallbackData = await loadTranslations('en');
-        setLanguageState('en');
-        localStorage.setItem('portfolio-language', 'en');
-        setTranslations(fallbackData);
-        setLanguageNotice('recovered');
-      } finally {
-        setLoading(false);
+        const savedLanguage = localStorage.getItem('portfolio-language');
+        if (savedLanguage === 'fr' || savedLanguage === 'en') {
+          setLanguageState(savedLanguage);
+          return;
+        }
+        if (savedLanguage) {
+          localStorage.setItem('portfolio-language', 'en');
+          setLanguageState('en');
+          setLanguageNotice('recovered');
+        }
+      } catch {
+        // Fall back silently to bundled English translations.
       }
     };
 
-    loadInitialTranslations();
+    void syncSavedLanguage();
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const value = {
+  const value: LanguageContextType = {
     language,
     setLanguage,
-    translations,
-    loading,
+    translations: BUNDLED_TRANSLATIONS[language],
+    loading: false,
     languageNotice,
   };
 

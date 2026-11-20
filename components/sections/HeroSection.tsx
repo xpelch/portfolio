@@ -73,6 +73,9 @@ export function HeroSection({
     ? "Allumer ou éteindre la lampe"
     : "Toggle desk lamp";
   const monitorLabel = isFrench
+    ? "Ouvrir les actions rapides depuis l'écran"
+    : "Open quick actions from monitor";
+  const monitorTooltip = isFrench
     ? "Ouvrir les actions rapides"
     : home.commandTriggerLabel;
 
@@ -215,7 +218,7 @@ export function HeroSection({
           </div>
           <span className="hidden h-px w-8 bg-border sm:block" />
           <span className="mono-copy text-xs text-text-secondary">
-            {general.availability ?? "Remote"}
+            {isFrench ? "À distance" : (general.availability ?? "Remote")}
           </span>
         </div>
         <div className="space-y-5 sm:space-y-7">
@@ -233,7 +236,7 @@ export function HeroSection({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+        <div className="flex flex-wrap items-center gap-3">
           <a href="#projects" className={heroPrimaryLinkClassName}>
             {general.buttons.viewProjects}
             <ArrowIcon />
@@ -328,7 +331,7 @@ export function HeroSection({
               <button
                 type="button"
                 className="workspace-object-control workspace-monitor-control"
-                data-tooltip={monitorLabel}
+                data-tooltip={monitorTooltip}
                 aria-label={monitorLabel}
                 onClick={onOpenCommandDeck}
               >
@@ -385,12 +388,12 @@ export function HeroSection({
             </div>
           </div>
           <div
-            className="workspace-stamp absolute -left-1 bottom-14 z-20 rotate-[-6deg] border border-secondary-300/55 bg-surface-100 px-3 py-2 sm:-left-3"
+            className="workspace-stamp absolute -left-1 bottom-14 z-20 min-h-14 min-w-14 rotate-[-6deg] border border-secondary-300/55 bg-surface-100 px-3 py-2 sm:-left-3"
             aria-label={`${home.visitTitle}: ${visitCount ?? 1}`}
             data-proof="visit-counter"
             title={home.visitTitle}
           >
-            <span className="mono-copy block text-[0.58rem] uppercase tracking-[0.16em] text-text-muted">
+            <span className="mono-copy block text-[0.65rem] uppercase tracking-[0.14em] text-text-muted">
               {home.visitLabel}
             </span>
             <span className="serif-display block text-2xl leading-none text-secondary-300">

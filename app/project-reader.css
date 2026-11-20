@@ -7,7 +7,7 @@
 }
 .folio-number {
   color: var(--color-text-muted);
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   padding-bottom: 0.7rem;
   letter-spacing: 0.12em;
 }
@@ -131,8 +131,8 @@
   box-shadow: -3px 0 5px #71633f1a;
 }
 .reader-framework {
-  font-size: 0.7rem;
-  color: #52634f;
+  font-size: 0.75rem;
+  color: #455642;
   margin-bottom: 16px;
 }
 .reader-heading h2 {
@@ -152,9 +152,149 @@
 }
 .reader-tags span {
   padding: 5px 8px;
-  border: 1px solid #6c735e40;
+  border: 1px solid #6c735e55;
   border-radius: 4px;
-  font-size: 0.65rem;
+  font-size: 0.72rem;
+}
+.reader-metric {
+  margin-top: 28px;
+  padding: 16px 20px;
+  border-radius: 6px;
+  background: #26362e;
+  color: #f0eee3;
+}
+.reader-metric-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #d1ba78;
+}
+.reader-metric-value {
+  margin-top: 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.reader-section {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #6c735e40;
+}
+.reader-section-title {
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #455642;
+  margin-bottom: 14px;
+}
+.reader-diagram {
+  margin: 0;
+}
+.reader-diagram-mobile {
+  padding: 14px;
+  border-radius: 6px;
+  background: #ece4cd;
+  border: 1px solid #6c735e55;
+}
+.reader-mobile-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.reader-mobile-step {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.reader-mobile-node {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: #f5efde;
+  border: 1px solid #45564266;
+  color: #26362e;
+}
+.reader-mobile-node.is-highlight {
+  background: #26362e;
+  border-color: #26362e;
+  color: #f0eee3;
+}
+.reader-mobile-tag {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: #455642;
+}
+.reader-mobile-node.is-highlight .reader-mobile-tag {
+  color: #d1ba78;
+}
+.reader-mobile-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.reader-mobile-sub {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #3a4a3f;
+}
+.reader-mobile-node.is-highlight .reader-mobile-sub {
+  color: #d3d9c9;
+}
+.reader-mobile-connector {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0;
+  color: #455642;
+}
+.reader-mobile-rail {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #6c735e66;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: #3a4a3f;
+}
+.reader-diagram-caption {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #3a4a3f;
+}
+.reader-decisions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.reader-decisions li {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.reader-decision-index {
+  font-size: 0.75rem;
+  color: #455642;
+  padding-top: 3px;
+}
+.reader-decision-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1c2c26;
+}
+.reader-decision-detail {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #2b3b33;
 }
 .reader-facts {
   display: grid;
@@ -165,9 +305,9 @@
   border-top: 1px solid #6c735e40;
 }
 .reader-facts dt {
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: #52634f;
+  color: #455642;
 }
 .reader-facts dd {
   margin-top: 10px;

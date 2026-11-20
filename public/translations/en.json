@@ -7,8 +7,8 @@
     "availability": "Remote",
     "proofPoints": [
       { "label": "Production stack", "value": ".NET, React, TypeScript, PostgreSQL" },
-      { "label": "Software quality", "value": "SOLID, clean architecture, automated tests" },
-      { "label": "Web + mobile", "value": "Next.js, React Native, Expo" }
+      { "label": "Measured impact", "value": ">80% faster targeted SQL & routing paths" },
+      { "label": "Expanding to mobile", "value": "Next.js, React Native, Expo" }
     ],
 "operatorSignal": {
       "title": "Operating loop",
@@ -64,20 +64,22 @@
     "web3": ["Solidity", "viem", "wagmi", "Base", "Farcaster"]
   },
   "experienceSummary": {
-    "title": "Production full-stack work, 4+ years",
+    "title": "How I choose and structure a stack",
     "bullets": [
-      "Built and maintained .NET + React applications used in operational environments.",
-      "Integrated REST and WebSocket APIs for real-time workflows and data synchronization.",
-      "Designed validation, reconciliation, caching, and delta-sync flows across structured business data.",
-      "Improved SQL, EF Core, LINQ, and routing/geolocation workloads, including reductions above 80% on targeted processing paths.",
-      "Contributed to code reviews, automated tests, QA, and CI/CD pipelines to support continuous delivery."
+      "Start with strongly typed boundaries: C# / .NET and TypeScript keep domain models explicit from database to UI.",
+      "Treat tests, Docker, and CI/CD as part of the feature so releases stay routine instead of fragile.",
+      "Adopt mobile (React Native / Expo) and applied AI where they solve real user friction, never as decoration."
     ]
   },
   "cta": {
     "title": "Remote",
     "subtitle": "Send the problem, the constraints, and the release target. I will reply with a practical next step.",
     "buttonText": "Email me",
-    "email": "xpelch.dev@proton.me"
+    "email": "xpelch.dev@proton.me",
+    "availabilityDetail": "Full-time or contract · Remote (EST / Quebec) · Typically replies within 24h",
+    "copyEmail": "Copy email",
+    "copiedEmail": "Email copied",
+    "copyError": "Select the email below to copy"
   },
   "experiences": [
     {
@@ -86,19 +88,14 @@
       "href": "#",
       "startDate": "03/2023",
       "endDate": "Present",
-      "description": "Built and maintained production web applications with .NET/C# and React. Integrated REST and WebSocket APIs, implemented authentication and role-based access control, designed data mapping, validation, and automated testing workflows, optimized SQL and EF Core paths, contributed to Docker and CI/CD pipelines, and helped coordinate planning, code review, backlog priorities, QA, and stakeholder delivery. Also explored LLM-powered and agentic workflow concepts inside practical logistics and internal business systems.",
+      "description": "Built and maintained production web applications with .NET/C# and React across APIs, RBAC, SQL optimization, Docker, CI/CD, and stakeholder delivery.",
+      "highlights": [
+        "Optimized SQL, EF Core, LINQ, and routing/geolocation workloads, cutting targeted processing paths by >80%.",
+        "Built REST and WebSocket APIs with RBAC, validation, reconciliation, caching, and automated test workflows.",
+        "Coordinated planning, code reviews, backlog priorities, Docker/CI-CD pipelines, and practical LLM/agentic workflows."
+      ],
       "logo": "OP",
-      "skills": [".NET", "React", "TypeScript", "SQL", "REST", "WebSocket", "RBAC", "Automated testing", "Docker", "CI/CD", "AI workflows"]
-    },
-    {
-      "title": "Administrative Assistant",
-      "company": "Université Laval",
-      "href": "https://www.ulaval.ca",
-      "startDate": "08/2021",
-      "endDate": "04/2023",
-      "description": "Provided administrative and technical support at Université Laval, including document management, data organization, and contribution to internal workflows.",
-      "logo": "UL",
-      "skills": ["Organization", "Excel", "Data management"]
+      "skills": [".NET", "React", "TypeScript", "SQL", "WebSocket", "Docker", "CI/CD", "RBAC", "Automated testing", "REST", "AI workflows"]
     },
     {
       "title": "Full-Stack Developer (Internship)",
@@ -109,6 +106,16 @@
       "description": "Contributed to backend and frontend features with Node.js, C#, JavaScript, and SQL in an internal application context.",
       "logo": "EC",
       "skills": ["Node.js", "C#", "JavaScript", "SQL"]
+    },
+    {
+      "title": "Administrative Assistant",
+      "company": "Université Laval",
+      "href": "https://www.ulaval.ca",
+      "startDate": "08/2021",
+      "endDate": "04/2023",
+      "description": "Provided administrative and technical support at Université Laval, including document management, data organization, and contribution to internal workflows.",
+      "logo": "UL",
+      "skills": ["Organization", "Excel", "Data management"]
     }
   ],
   "education": [
@@ -135,38 +142,89 @@
     {
       "name": "Logix Operations",
       "framework": "ASP.NET Core / React",
-      "description": "Confidential production work across APIs, auth, data mapping, SQL optimization, background processing, and deployment workflows.",
+      "description": "Confidential production logistics and operational platform spanning REST + WebSocket APIs, RBAC, ETL data mapping, SQL/EF optimization, and CI/CD delivery.",
       "href": "#",
-      "stars": "Private project",
+      "stars": "Private production system",
       "role": "Full-stack developer / technical lead",
-      "outcome": "Made operational workflows faster, clearer, and easier to maintain.",
-      "proof": "REST + WebSocket APIs, RBAC, ETL/data mapping, SQL/EF optimization, Docker, CI/CD.",
-      "constraint": "Client details stay private, so the work is framed as architecture and delivery evidence.",
-      "stack": [".NET", "React", "SQL", "Docker", "CI/CD", "AI workflows"]
+      "outcome": "Cut targeted SQL, EF Core, and routing/geolocation processing workloads by >80% while making daily operations clearer and easier to maintain.",
+      "proof": "REST + WebSocket APIs, RBAC, validation & delta-sync reconciliation, SQL/EF + routing optimization (>80% reduction), Docker, CI/CD.",
+      "constraint": "Client details stay private; framed through system architecture and measurable delivery proof.",
+      "stack": [".NET", "React", "SQL", "Docker", "CI/CD", "AI workflows"],
+      "metricLabel": "Measured impact",
+      "metricValue": ">80% faster targeted SQL, EF Core & routing paths",
+      "diagramKey": "logix",
+      "decisions": [
+        {
+          "title": "Targeted SQL, EF Core & routing profiling",
+          "detail": "Isolated high-cost LINQ/EF Core queries and geolocation/routing workloads, redesigning query boundaries and caching to achieve >80% reductions on targeted paths."
+        },
+        {
+          "title": "Resilient REST + WebSocket synchronization",
+          "detail": "Paired live WebSocket updates with explicit validation, reconciliation, caching, and delta-sync flows so operational state stays trustworthy under load."
+        },
+        {
+          "title": "Operational safety & release discipline",
+          "detail": "Enforced role-based access control (RBAC), automated test checks, Dockerized environments, and CI/CD pipelines alongside code reviews and QA handoffs."
+        }
+      ]
     },
     {
       "name": "Blockhead AI Chatbot",
       "framework": "Next.js",
       "description": "A crypto-focused AI chatbot for fast market context: trending pairs, gas monitoring, wallet-aware flows, and streaming AI responses.",
       "href": "https://github.com/xpelch/ai-chatbot",
-      "stars": "Public",
+      "stars": "Public repository",
       "role": "Product and implementation",
-      "outcome": "Turns scattered onchain signals into a conversational workflow.",
-      "proof": "Streaming AI UI, wallet context, market signal surfaces, Next.js application flow.",
-      "constraint": "Keeps the assistant useful without pretending to replace trading judgment.",
-      "stack": ["Next.js", "AI", "Wallets", "Streaming UI"]
+      "outcome": "Turns scattered onchain signals into a single streaming conversational research workflow.",
+      "proof": "Streaming AI UI, wallet context integration, live market signal surfaces, Next.js application flow.",
+      "constraint": "Keeps the assistant useful for research without pretending to replace trading judgment.",
+      "stack": ["Next.js", "AI", "Wallets", "Streaming UI"],
+      "metricLabel": "Architecture focus",
+      "metricValue": "Token-streamed Next.js routes grounded with live gas & wallet context",
+      "diagramKey": "blockhead",
+      "decisions": [
+        {
+          "title": "Incremental streaming response loop",
+          "detail": "Streamed LLM responses token-by-token through Next.js routes so users read market context immediately instead of waiting on blocking completions."
+        },
+        {
+          "title": "Live onchain & wallet grounding",
+          "detail": "Injected trending pair snapshots, gas fee telemetry, and active wallet state into the chat surface to keep answers anchored to current conditions."
+        },
+        {
+          "title": "Bounded assistant UX",
+          "detail": "Structured outputs as inspectable context rather than autonomous trade execution, keeping human judgment in control of financial actions."
+        }
+      ]
     },
     {
       "name": "Sweep Token Consolidation",
       "framework": "Next.js / Farcaster",
       "description": "A Farcaster Mini App that consolidates multiple token holdings into a target token through one-click swaps powered by 0x.",
       "href": "https://github.com/xpelch/sweep",
-      "stars": "Public",
+      "stars": "Public repository",
       "role": "Full-stack product build",
-      "outcome": "Compresses a multi-step token cleanup workflow into a focused swap experience.",
-      "proof": "Farcaster Mini App flow, 0x Protocol integration, token selection, transaction-oriented UI.",
-      "constraint": "Needs trust, clarity, and careful transaction affordances in a small surface.",
-      "stack": ["Next.js", "Farcaster", "0x", "viem", "wagmi"]
+      "outcome": "Compresses repetitive per-token wallet cleanup into one focused, transparent consolidation flow.",
+      "proof": "Farcaster Mini App flow, 0x Protocol quote & swap integration, multi-token selection, typed viem/wagmi execution.",
+      "constraint": "Needs high trust, clear transaction previews, and zero clutter inside a compact Mini App viewport.",
+      "stack": ["Next.js", "Farcaster", "0x", "viem", "wagmi"],
+      "metricLabel": "Architecture focus",
+      "metricValue": "Typed 0x quote aggregation + viem/wagmi multi-token batch swaps",
+      "diagramKey": "sweep",
+      "decisions": [
+        {
+          "title": "Single-pass multi-token consolidation",
+          "detail": "Replaced manual one-by-one DEX swaps with a batch selection flow that routes multiple small balances into one chosen target token."
+        },
+        {
+          "title": "Typed 0x quote & execution pipeline",
+          "detail": "Connected 0x Protocol routing with viem and wagmi so quotes, allowances, and swap payloads remain strictly typed before wallet confirmation."
+        },
+        {
+          "title": "Compact Mini App trust affordances",
+          "detail": "Designed explicit token summaries and confirmation states tailored to Farcaster's tight embedded viewport so users verify every swap clearly."
+        }
+      ]
     },
     {
       "name": "Portfolio System",
@@ -194,6 +252,8 @@
     "recent": "Recent work",
     "allProjects": "View projects",
     "aboutHand": "I like understanding how things work, then making them better.",
+    "portraitAlt": "Xavier Pelchat standing by a rocky shoreline in Quebec",
+    "portraitCaption": "reset. focus. ship.",
     "stackNote": "and always more to learn...",
     "contactTitle": "Available for new projects",
     "contactBody": "Send the idea, constraints, or release that needs to ship cleanly.",
@@ -212,9 +272,16 @@
       "outcome": "OUTCOME",
       "proof": "PROOF",
       "private": "Private case study",
-      "open": "Open project"
+      "open": "View on GitHub",
+      "readCaseStudy": "Read case study",
+      "viewRepo": "View repository on GitHub",
+      "systemOverview": "System overview",
+      "engineeringDecisions": "Key engineering decisions",
+      "skipToContent": "Skip to main content",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
     },
-    "experienceHeading": "useful products, shipped with discipline",
+    "experienceHeading": "Useful products, shipped with discipline",
     "projectsNote": "the work speaks for itself.",
     "commandWorkLabel": "See the projects",
     "commandContactLabel": "Get in touch",

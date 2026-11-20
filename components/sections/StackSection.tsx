@@ -1,10 +1,13 @@
 'use client';
 
 import type { Translations } from '@/types';
+import { useLanguage } from '@/contexts/LanguageContext';
 import { SectionLabel, StackTable } from '@/components/home/HomePrimitives';
 
 export function StackSection({ translations }: { translations: Translations }) {
   const { general, home, experienceSummary } = translations;
+  const { language } = useLanguage();
+  const isFrench = language === 'fr';
 
   return (
     <section id="stack" data-section className="grid gap-12 py-16 lg:grid-cols-[0.9fr_1.1fr]">
@@ -24,8 +27,8 @@ export function StackSection({ translations }: { translations: Translations }) {
       </div>
 
       <div className="space-y-7">
-        <StackTable translations={translations} />
-        <p className="handwritten text-2xl text-text-secondary">{home.stackNote}</p>
+        <StackTable translations={translations} isFrench={isFrench} />
+        <p className="handwritten text-xl text-text-secondary">{home.stackNote}</p>
       </div>
     </section>
   );

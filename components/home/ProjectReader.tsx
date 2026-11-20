@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { Project, Translations } from "@/types";
 import { ExternalIcon } from "./HomePrimitives";
+import { ProjectArchitectureDiagram } from "./ProjectArchitectureDiagram";
 import { recordJourneyEvent } from "@/lib/journey-events";
 import "@/app/project-reader.css";
 
@@ -120,6 +121,57 @@ export function ProjectReader({
                 ))}
               </div>
             </div>
+
+            {project.metricValue && (
+              <div className="reader-metric">
+                {project.metricLabel && (
+                  <span className="mono-copy reader-metric-label">
+                    {project.metricLabel}
+                  </span>
+                )}
+                <p className="reader-metric-value">{project.metricValue}</p>
+              </div>
+            )}
+
+            {project.diagramKey && (
+              <section className="reader-section">
+                <h3 className="mono-copy reader-section-title">
+                  {labels.systemOverview ??
+                    (isFrench ? "Vue d'ensemble du système" : "System overview")}
+                </h3>
+                <ProjectArchitectureDiagram
+                  diagramKey={project.diagramKey}
+                  isFrench={isFrench}
+                />
+              </section>
+            )}
+
+            {project.decisions && project.decisions.length > 0 && (
+              <section className="reader-section">
+                <h3 className="mono-copy reader-section-title">
+                  {labels.engineeringDecisions ??
+                    (isFrench
+                      ? "Décisions d'ingénierie clés"
+                      : "Key engineering decisions")}
+                </h3>
+                <ol className="reader-decisions">
+                  {project.decisions.map((decision, idx) => (
+                    <li key={decision.title}>
+                      <span className="mono-copy reader-decision-index">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <div>
+                        <p className="reader-decision-title">{decision.title}</p>
+                        <p className="reader-decision-detail">
+                          {decision.detail}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
             <dl className="reader-facts">
               {facts.map(
                 ([label, value]) =>
@@ -132,9 +184,9 @@ export function ProjectReader({
               )}
             </dl>
             <footer className="reader-proof">
-              <span>{project.stars}</span>
+              <span className="mono-copy">{project.stars}</span>
               {project.href === "#" ? (
-                <span>{labels.private}</span>
+                <span className="mono-copy">{labels.private}</span>
               ) : (
                 <a
                   href={project.href}
@@ -144,7 +196,7 @@ export function ProjectReader({
                     recordJourneyEvent("project_open", project.name)
                   }
                 >
-                  {labels.open}
+                  {labels.viewRepo ?? labels.open}
                   <ExternalIcon />
                 </a>
               )}

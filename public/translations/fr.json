@@ -7,8 +7,8 @@
     "availability": "Remote",
     "proofPoints": [
       { "label": "Stack production", "value": ".NET, React, TypeScript, PostgreSQL" },
-      { "label": "Qualité logicielle", "value": "SOLID, architecture propre, tests automatisés" },
-      { "label": "Web + mobile", "value": "Next.js, React Native, Expo" }
+      { "label": "Impact mesuré", "value": ">80 % de gain sur des chemins SQL et routage" },
+      { "label": "Ouverture mobile", "value": "Next.js, React Native, Expo" }
     ],
 "operatorSignal": {
       "title": "Boucle d'opération",
@@ -64,20 +64,22 @@
     "web3": ["Solidity", "viem", "wagmi", "Base", "Farcaster"]
   },
   "experienceSummary": {
-    "title": "4+ ans à livrer des systèmes full-stack en production",
+    "title": "Comment je choisis et structure une stack",
     "bullets": [
-      "Conception et maintenance d'applications .NET + React utilisées dans des environnements opérationnels.",
-      "Intégration d'APIs REST et WebSocket pour des workflows temps réel et la synchronisation de données.",
-      "Conception de flux de validation, réconciliation, caching et delta-sync sur des données d'affaires structurées.",
-      "Optimisation de chemins SQL, EF Core, LINQ et géolocalisation/routage, incluant des réductions de plus de 80 % sur des traitements ciblés.",
-      "Contribution aux revues de code, aux tests automatisés, à la QA et aux pipelines CI/CD pour livrer de façon continue."
+      "Partir de frontières fortement typées : C# / .NET et TypeScript gardent les modèles métier explicites de la base à l'interface.",
+      "Intégrer tests automatisés, Docker et CI/CD dans chaque livraison pour garder des déploiements calmes et prévisibles.",
+      "Adopter le mobile (React Native / Expo) et l'IA appliquée là où ils réduisent une vraie friction, jamais par effet de mode."
     ]
   },
   "cta": {
     "title": "Remote",
     "subtitle": "Envoyez le problème, les contraintes et la cible de release. Je répondrai avec une prochaine étape concrète.",
     "buttonText": "M'écrire",
-    "email": "xpelch.dev@proton.me"
+    "email": "xpelch.dev@proton.me",
+    "availabilityDetail": "Temps plein ou contrat · À distance (HNE / Québec) · Réponse habituelle en 24 h",
+    "copyEmail": "Copier le courriel",
+    "copiedEmail": "Courriel copié",
+    "copyError": "Sélectionnez l'adresse ci-dessous pour copier"
   },
   "experiences": [
     {
@@ -86,19 +88,14 @@
       "href": "#",
       "startDate": "03/2023",
       "endDate": "Présent",
-      "description": "Conception et maintenance d'applications web de production avec .NET/C# et React. Intégration d'APIs REST et WebSocket, authentification et contrôle d'accès par rôle, workflows de mapping, validation de données et tests automatisés, optimisation SQL et EF Core, contribution aux pipelines Docker et CI/CD, puis coordination de la planification, des revues de code, des priorités backlog, de la QA et de la livraison. Exploration aussi de workflows LLM et agentic dans des systèmes logistiques et internes.",
+      "description": "Conception et maintenance d'applications web de production avec .NET/C# et React : APIs, RBAC, optimisation SQL, Docker, CI/CD et livraison continue.",
+      "highlights": [
+        "Optimisation de chemins SQL, EF Core, LINQ et géolocalisation/routage avec des gains de plus de 80 % sur les traitements ciblés.",
+        "Conception d'APIs REST et WebSocket avec contrôle d'accès (RBAC), validation, réconciliation, cache et tests automatisés.",
+        "Coordination de la planification, des revues de code, des pipelines Docker/CI-CD, de la QA et de workflows IA/agentic concrets."
+      ],
       "logo": "OP",
-      "skills": [".NET", "React", "TypeScript", "SQL", "REST", "WebSocket", "RBAC", "Tests automatisés", "Docker", "CI/CD", "AI workflows"]
-    },
-    {
-      "title": "Auxiliaire administratif",
-      "company": "Université Laval",
-      "href": "https://www.ulaval.ca",
-      "startDate": "08/2021",
-      "endDate": "04/2023",
-      "description": "Support administratif et technique au sein de l'Université Laval, incluant la gestion documentaire, l'organisation de données et la contribution à des processus internes.",
-      "logo": "UL",
-      "skills": ["Organisation", "Excel", "Gestion de données"]
+      "skills": [".NET", "React", "TypeScript", "SQL", "WebSocket", "Docker", "CI/CD", "RBAC", "Tests automatisés", "REST", "Workflows IA"]
     },
     {
       "title": "Développeur full-stack (stage)",
@@ -109,6 +106,16 @@
       "description": "Contribution à des fonctionnalités backend et frontend avec Node.js, C#, JavaScript et SQL dans un contexte d'application interne.",
       "logo": "EC",
       "skills": ["Node.js", "C#", "JavaScript", "SQL"]
+    },
+    {
+      "title": "Auxiliaire administratif",
+      "company": "Université Laval",
+      "href": "https://www.ulaval.ca",
+      "startDate": "08/2021",
+      "endDate": "04/2023",
+      "description": "Support administratif et technique au sein de l'Université Laval, incluant la gestion documentaire, l'organisation de données et la contribution à des processus internes.",
+      "logo": "UL",
+      "skills": ["Organisation", "Excel", "Gestion de données"]
     }
   ],
   "education": [
@@ -135,38 +142,89 @@
     {
       "name": "Logix Opérations",
       "framework": "ASP.NET Core / React",
-      "description": "Travail de production confidentiel autour d'APIs, auth, mapping de données, optimisation SQL, traitements en arrière-plan et workflows de déploiement.",
+      "description": "Plateforme logistique et opérationnelle en production couvrant APIs REST + WebSocket, RBAC, mapping ETL, optimisation SQL/EF et livraison CI/CD.",
       "href": "#",
-      "stars": "Projet privé",
+      "stars": "Système privé en production",
       "role": "Développeur full-stack / lead technique",
-      "outcome": "Rendre des workflows opérationnels plus rapides, plus clairs et plus maintenables.",
-      "proof": "APIs REST + WebSocket, RBAC, ETL/mapping, optimisation SQL/EF, Docker, CI/CD.",
-      "constraint": "Les détails client restent privés; le projet est présenté par l'architecture et les preuves de livraison.",
-      "stack": [".NET", "React", "SQL", "Docker", "CI/CD", "AI workflows"]
+      "outcome": "Réduction de plus de 80 % sur des chemins SQL, EF Core et routage/géolocalisation ciblés, avec des opérations plus claires et maintenables.",
+      "proof": "APIs REST + WebSocket, RBAC, validation et réconciliation delta-sync, optimisation SQL/EF et routage (>80 % de gain), Docker, CI/CD.",
+      "constraint": "Les détails client restent privés ; le travail est présenté par son architecture et ses preuves mesurables.",
+      "stack": [".NET", "React", "SQL", "Docker", "CI/CD", "Workflows IA"],
+      "metricLabel": "Impact mesuré",
+      "metricValue": ">80 % de gain sur des chemins SQL, EF Core et routage",
+      "diagramKey": "logix",
+      "decisions": [
+        {
+          "title": "Profilage ciblé SQL, EF Core et routage",
+          "detail": "Isolation des requêtes LINQ/EF Core et calculs de géolocalisation coûteux, puis refonte des frontières de requêtes et du caching pour dépasser 80 % de gain sur les chemins ciblés."
+        },
+        {
+          "title": "Synchronisation REST + WebSocket résiliente",
+          "detail": "Combinaison des mises à jour WebSocket en temps réel avec validation, réconciliation, caching et delta-sync pour garder des données d'affaires fiables sous charge."
+        },
+        {
+          "title": "Sécurité opérationnelle et discipline de livraison",
+          "detail": "Contrôle d'accès par rôle (RBAC), tests automatisés, conteneurs Docker et pipelines CI/CD intégrés aux revues de code et à la QA."
+        }
+      ]
     },
     {
       "name": "Blockhead AI Chatbot",
       "framework": "Next.js",
-      "description": "Chatbot AI orienté crypto pour obtenir rapidement du contexte marché : paires tendance, gas, flux wallet-aware et réponses AI en streaming.",
+      "description": "Chatbot IA orienté crypto pour obtenir rapidement du contexte marché : paires tendance, gas, flux wallet-aware et réponses IA en streaming.",
       "href": "https://github.com/xpelch/ai-chatbot",
-      "stars": "Public",
+      "stars": "Dépôt public",
       "role": "Produit et implémentation",
-      "outcome": "Transformer des signaux onchain dispersés en workflow conversationnel.",
-      "proof": "UI AI en streaming, contexte wallet, surfaces de signaux marché, flow applicatif Next.js.",
-      "constraint": "Garder l'assistant utile sans prétendre remplacer le jugement de trading.",
-      "stack": ["Next.js", "AI", "Wallets", "Streaming UI"]
+      "outcome": "Regroupe des signaux onchain dispersés dans un workflow conversationnel de recherche en streaming.",
+      "proof": "UI IA en streaming, intégration contexte wallet, signaux marché en direct, architecture applicative Next.js.",
+      "constraint": "Garde l'assistant utile pour la recherche sans prétendre remplacer le jugement de trading.",
+      "stack": ["Next.js", "AI", "Wallets", "Streaming UI"],
+      "metricLabel": "Point technique",
+      "metricValue": "Routes Next.js en streaming ancrées sur le gas et le contexte wallet",
+      "diagramKey": "blockhead",
+      "decisions": [
+        {
+          "title": "Boucle de réponse en streaming incrémental",
+          "detail": "Diffusion jeton par jeton via les routes Next.js pour afficher le contexte marché immédiatement au lieu d'attendre une génération bloquante."
+        },
+        {
+          "title": "Ancrage sur signaux onchain et wallet",
+          "detail": "Injection des paires tendance, frais de gas et état du wallet actif directement dans la surface conversationnelle."
+        },
+        {
+          "title": "UX d'assistant bornée et transparente",
+          "detail": "Présentation des réponses comme contexte d'analyse inspectable plutôt qu'exécution autonome, en laissant la décision finale à l'utilisateur."
+        }
+      ]
     },
     {
       "name": "Sweep Token Consolidation",
       "framework": "Next.js / Farcaster",
       "description": "Mini App Farcaster qui consolide plusieurs tokens vers un token cible avec des swaps en un clic propulsés par 0x.",
       "href": "https://github.com/xpelch/sweep",
-      "stars": "Public",
-      "role": "Build produit full-stack",
-      "outcome": "Réduire un workflow de nettoyage de tokens en une expérience de swap ciblée.",
-      "proof": "Flow Mini App Farcaster, intégration 0x Protocol, sélection de tokens, UI orientée transaction.",
-      "constraint": "Demande de la confiance, de la clarté et des affordances prudentes dans une petite surface.",
-      "stack": ["Next.js", "Farcaster", "0x", "viem", "wagmi"]
+      "stars": "Dépôt public",
+      "role": "Conception et développement full-stack",
+      "outcome": "Condense un nettoyage de portefeuille multi-étapes en un flux de consolidation ciblé et transparent.",
+      "proof": "Flux Mini App Farcaster, intégration de cotations et swaps 0x Protocol, sélection multi-tokens, exécution typée viem/wagmi.",
+      "constraint": "Exige confiance, aperçus de transaction clairs et zéro surcharge dans le format compact d'une Mini App.",
+      "stack": ["Next.js", "Farcaster", "0x", "viem", "wagmi"],
+      "metricLabel": "Point technique",
+      "metricValue": "Agrégation typée des cotations 0x + swaps groupés viem/wagmi",
+      "diagramKey": "sweep",
+      "decisions": [
+        {
+          "title": "Consolidation multi-tokens en une seule passe",
+          "detail": "Remplacement des swaps DEX manuels un par un par une sélection groupée vers un token cible unique."
+        },
+        {
+          "title": "Pipeline typé de cotations et swaps 0x",
+          "detail": "Connexion du routage 0x Protocol avec viem et wagmi pour garder cotations, approbations et payloads strictement typés avant signature."
+        },
+        {
+          "title": "Affordances de confiance en format compact",
+          "detail": "Résumés explicites de tokens et états de confirmation pensés pour la fenêtre intégrée de Farcaster afin de vérifier chaque swap sans ambiguïté."
+        }
+      ]
     },
     {
       "name": "Portfolio System",
@@ -194,6 +252,8 @@
     "recent": "Travaux récents",
     "allProjects": "Voir les projets",
     "aboutHand": "J'aime comprendre comment les choses fonctionnent, puis les améliorer.",
+    "portraitAlt": "Xavier Pelchat au bord d'une berge rocheuse au Québec",
+    "portraitCaption": "pause. cap. livraison.",
     "stackNote": "et toujours plus à apprendre...",
     "contactTitle": "Disponible pour de nouveaux projets",
     "contactBody": "Discutons de votre idée, de vos contraintes ou de la release à stabiliser.",
@@ -207,14 +267,21 @@
     "visitTitle": "Compteur local de passage",
     "note": ["idée", "construire", "valider", "livrer"],
     "labels": {
-      "role": "ROLE",
+      "role": "RÔLE",
       "constraint": "CONTRAINTE",
       "outcome": "IMPACT",
       "proof": "PREUVE",
       "private": "Cas privé",
-      "open": "Projet public"
+      "open": "Voir sur GitHub",
+      "readCaseStudy": "Lire l'étude de cas",
+      "viewRepo": "Voir le dépôt sur GitHub",
+      "systemOverview": "Vue d'ensemble du système",
+      "engineeringDecisions": "Décisions d'ingénierie clés",
+      "skipToContent": "Aller au contenu principal",
+      "openMenu": "Ouvrir le menu",
+      "closeMenu": "Fermer le menu"
     },
-    "experienceHeading": "des produits utiles, livrés de façon méthodique",
+    "experienceHeading": "Des produits utiles, livrés avec discipline",
     "projectsNote": "le travail parle de lui-même.",
     "commandWorkLabel": "Voir les projets",
     "commandContactLabel": "Me contacter",

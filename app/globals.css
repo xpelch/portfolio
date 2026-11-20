@@ -98,7 +98,7 @@
   --color-on-surface: #f0eee3;
   --color-text-secondary: #b8c3b4;
   --color-text-muted: #a0ad9d;
-  --color-border: #435248;
+  --color-border: #64796a;
   --color-border-accent: oklch(0.76 0.115 97);
   --color-hover: oklch(0.82 0.086 106);
 
@@ -162,7 +162,8 @@
   }
 
   .handwritten {
-    font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    font-family: var(--font-display);
+    font-style: italic;
     letter-spacing: 0;
   }
 
@@ -176,7 +177,7 @@
   }
 
   section[id] {
-    scroll-margin-top: 2rem;
+    scroll-margin-top: 5.5rem;
   }
 
   ::-webkit-scrollbar {
@@ -255,7 +256,8 @@
   }
 
   .atelier-header nav a:hover::after,
-  .atelier-header nav a:focus-visible::after {
+  .atelier-header nav a:focus-visible::after,
+  .atelier-header nav a[aria-current="location"]::after {
     transform: scaleX(1);
   }
 
@@ -373,7 +375,8 @@
     background: var(--color-surface-300);
   }
 
-  .contact-letter a:focus-visible {
+  .contact-letter a:focus-visible,
+  .contact-letter button:focus-visible {
     outline-color: var(--color-surface-100);
   }
 
@@ -398,7 +401,7 @@
     .section-intro {
       align-self: start;
       position: sticky;
-      top: 2rem;
+      top: 5.5rem;
     }
   }
 
@@ -409,7 +412,6 @@
 
   [data-proof="language-switcher"] > div {
     border-radius: 6px;
-    box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
   }
 
   @keyframes command-open {

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
 import DynamicLang from "@/components/DynamicLang";
 import HydrationBoundary from "@/components/ui/HydrationBoundary";
 
@@ -37,7 +36,6 @@ export default function RootLayout({
           <LanguageProvider>
             <DynamicLang />
             {children}
-            <LanguageSwitcher />
           </LanguageProvider>
         </HydrationBoundary>
       </body>

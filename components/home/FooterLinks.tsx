@@ -1,7 +1,11 @@
-import Image from 'next/image';
 import { recordJourneyEvent } from '@/lib/journey-events';
 import type { Translations } from '@/types';
-import { MailIcon, SectionLabel } from './HomePrimitives';
+import {
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+  SectionLabel,
+} from './HomePrimitives';
 import { footerLinkClassName } from './homeClassNames';
 
 export function FooterLinks({ translations }: { translations: Translations }) {
@@ -21,7 +25,7 @@ export function FooterLinks({ translations }: { translations: Translations }) {
           aria-label="GitHub"
           title="GitHub"
         >
-          <Image src="/logos/github-mark-white.png" alt="" width={20} height={20} className="opacity-75 transition group-hover:opacity-100" />
+          <GitHubIcon />
         </a>
         <a
           className={footerLinkClassName}
@@ -32,7 +36,7 @@ export function FooterLinks({ translations }: { translations: Translations }) {
           aria-label="LinkedIn"
           title="LinkedIn"
         >
-          <Image src="/logos/linkedin-mark-white.png" alt="" width={20} height={20} className="opacity-75 transition group-hover:opacity-100" />
+          <LinkedInIcon />
         </a>
         <a
           className={footerLinkClassName}

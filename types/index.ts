@@ -70,6 +70,10 @@ export interface CTA {
   subtitle: string;
   buttonText: string;
   email: string;
+  availabilityDetail?: string;
+  copyEmail?: string;
+  copiedEmail?: string;
+  copyError?: string;
 }
 
 export interface Experience {
@@ -79,6 +83,7 @@ export interface Experience {
   startDate: string;
   endDate: string;
   description: string;
+  highlights?: string[];
   logo: string;
   skills: string[];
 }
@@ -93,6 +98,11 @@ export interface Education {
   description: string;
 }
 
+export interface ProjectDecision {
+  title: string;
+  detail: string;
+}
+
 export interface Project {
   name: string;
   framework: string;
@@ -104,6 +114,10 @@ export interface Project {
   proof?: string;
   constraint?: string;
   stack?: string[];
+  metricLabel?: string;
+  metricValue?: string;
+  diagramKey?: 'logix' | 'blockhead' | 'sweep';
+  decisions?: ProjectDecision[];
 }
 
 export interface Translations {
@@ -130,6 +144,8 @@ export interface HomeCopy {
   recent: string;
   allProjects: string;
   aboutHand: string;
+  portraitAlt?: string;
+  portraitCaption?: string;
   stackNote: string;
   contactTitle: string;
   contactBody: string;
@@ -149,6 +165,13 @@ export interface HomeCopy {
     proof: string;
     private: string;
     open: string;
+    readCaseStudy?: string;
+    viewRepo?: string;
+    systemOverview?: string;
+    engineeringDecisions?: string;
+    skipToContent?: string;
+    openMenu?: string;
+    closeMenu?: string;
   };
   experienceHeading: string;
   projectsNote: string;

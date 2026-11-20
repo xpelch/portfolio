@@ -9,10 +9,10 @@ const LanguageSwitcher: React.FC = () => {
 
   return (
     <div
-      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 top-auto z-50"
+      className="inline-flex shrink-0"
       data-proof="language-switcher"
     >
-      <div className="mono-copy flex overflow-hidden border border-border bg-surface-100/95 text-xs">
+      <div className="mono-copy flex overflow-hidden rounded-md border border-border bg-surface-200/90 text-xs">
         {(['en', 'fr'] as const).map((code) => (
           <button
             key={code}
@@ -21,9 +21,9 @@ const LanguageSwitcher: React.FC = () => {
               recordJourneyEvent('language_switch', code);
               setLanguage(code);
             }}
-            className={`px-3 py-2 transition ${
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center px-3 py-2 transition md:min-h-9 md:min-w-9 md:px-2.5 md:py-1.5 ${
               language === code
-                ? 'bg-secondary-300 text-surface-100'
+                ? 'bg-secondary-300 font-semibold text-surface-100'
                 : 'text-text-secondary hover:bg-surface-300 hover:text-on-surface'
             }`}
             aria-pressed={language === code}
