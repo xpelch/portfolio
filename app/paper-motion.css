@@ -43,51 +43,74 @@
   }
 
   .experience-timeline {
+    --entry-gap: 2rem;
+    --marker-center: 0.75rem;
+    display: grid;
+    gap: var(--entry-gap);
+    padding-left: 2rem;
+  }
+
+  .experience-timeline article {
     position: relative;
   }
 
-  .experience-timeline::before {
+  .experience-timeline article::before,
+  .experience-timeline article:not(:last-child)::after {
     content: "";
     position: absolute;
-    top: 10px;
-    bottom: 10px;
-    left: 2px;
-    width: 1px;
-    background: var(--color-border);
+    left: -1.5rem;
+    translate: -50%;
+    top: var(--marker-center);
     pointer-events: none;
+  }
+
+  .experience-timeline article::before {
+    --marker-size: 0.625rem;
+    top: calc(var(--marker-center) - var(--marker-size) / 2);
+    width: var(--marker-size);
+    height: var(--marker-size);
+    border: 2px solid var(--color-secondary-300);
+    border-radius: 50%;
+    background: var(--color-surface-100);
+    box-shadow: 0 0 0 4px var(--color-surface-100);
+    z-index: 1;
+  }
+
+  .experience-timeline article:first-child::before {
+    background: var(--color-secondary-300);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-secondary-300) 14%, transparent);
+  }
+
+  .experience-timeline article:not(:last-child)::after {
+    width: 1px;
+    height: calc(100% + var(--entry-gap));
+    background: var(--color-border);
   }
 
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .experience-timeline {
-        view-timeline-name: --career-reading;
-        view-timeline-axis: block;
+      .experience-timeline article::before {
+        animation: career-marker linear both;
+        animation-timeline: view(block 50% 50%);
       }
 
-      .experience-timeline::after {
-        content: "";
-        position: absolute;
-        top: 10px;
-        bottom: 10px;
-        left: 2px;
-        width: 1px;
-        background: var(--color-secondary-300);
-        transform-origin: top;
+      .experience-timeline article:not(:last-child)::after {
+        background-image: linear-gradient(var(--color-secondary-300) 0 100%);
+        background-repeat: no-repeat;
         animation: career-thread linear both;
-        animation-timeline: --career-reading;
-        animation-range: entry 20% exit 65%;
-        pointer-events: none;
+        animation-timeline: view(block 50% 50%);
       }
     }
   }
 
+  @keyframes career-marker {
+    from { background-color: var(--color-surface-100); }
+    to { background-color: var(--color-secondary-300); }
+  }
+
   @keyframes career-thread {
-    from {
-      transform: scaleY(0);
-    }
-    to {
-      transform: scaleY(1);
-    }
+    from { background-size: 100% 0%; }
+    to { background-size: 100% 100%; }
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

@@ -10,7 +10,7 @@ import {
   languageRecoveryButtonClassName,
   languageRecoveryNoticeClassName,
 } from "@/components/home/homeClassNames";
-import { CloseIcon, MenuIcon } from "@/components/home/HomePrimitives";
+import { CloseIcon, MailIcon, MenuIcon } from "@/components/home/HomePrimitives";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import LoadingSpinner from "@/components/ui/LoadingSpinner";
 import { useTypingLoop } from "@/hooks/useTypingLoop";
@@ -265,7 +265,7 @@ export default function Home() {
       </a>
 
       <header
-        className="atelier-header sticky top-0 z-30 border-b border-border/90 bg-surface-100/92 backdrop-blur-md"
+        className="atelier-header sticky top-0 z-30 border-b border-border/40 bg-surface-100/95 backdrop-blur-md"
         onKeyDown={(event) => {
           if (event.key === "Escape" && mobileMenuOpen) {
             event.preventDefault();
@@ -317,9 +317,10 @@ export default function Home() {
             <LanguageSwitcher />
             <a
               href="#contact"
-              className="hidden min-h-11 items-center justify-center rounded border border-border px-4 py-2 text-sm text-on-background transition hover:border-secondary-300 hover:text-secondary-300 sm:inline-flex md:min-h-9"
+              className="hidden min-h-11 items-center justify-center gap-2 rounded-md border border-secondary-300/55 px-4 py-2 text-sm text-on-background transition hover:border-secondary-300 hover:text-secondary-300 sm:inline-flex md:min-h-9"
               onClick={() => recordJourneyEvent("contact_click", "header")}
             >
+              <MailIcon />
               {general.buttons.getInTouch}
             </a>
             <button
@@ -394,7 +395,7 @@ export default function Home() {
 
       <main
         id="main-content"
-        className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-8 pt-4 sm:px-8 lg:px-10"
+        className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-8 sm:px-8 lg:px-10"
       >
         {languageNotice === "recovered" && (
           <div

@@ -13,7 +13,8 @@ import {
 import type { Translations } from "@/types";
 import {
   ArrowIcon,
-  ExternalIcon,
+  GitHubIcon,
+  MailIcon,
   LocationIcon,
 } from "@/components/home/HomePrimitives";
 import {
@@ -21,11 +22,16 @@ import {
   heroPrimaryLinkClassName,
   heroProfileLinkClassName,
   heroSecondaryLinkClassName,
-  heroSectionClassName,
   heroTitleClassName,
 } from "@/components/home/homeClassNames";
 import { recordJourneyEvent } from "@/lib/journey-events";
 import "@/app/workspace-motion.css";
+
+const proofIcons = [
+  "M3 10 16 3l13 7-13 7L3 10Zm0 6 13 7 13-7M3 22l13 7 13-7",
+  "M4 26a14 14 0 1 1 24 0M16 19l8-9M6 19h2m1-8 1.5 1.5M16 7v2m8 10h2M18 21a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
+  "M10 2h12a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm3 4h6m-4 20h2",
+];
 
 type HeroSectionProps = {
   translations: Translations;
@@ -207,222 +213,259 @@ export function HeroSection({
   };
 
   return (
-    <section id="top" className={heroSectionClassName}>
-      <div className="min-w-0 space-y-6 sm:space-y-7">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-secondary-300">
-          <div className="flex items-center gap-2">
-            <LocationIcon />
-            <span className="mono-copy text-xs text-text-secondary">
-              {general.location}
+    <section id="top" className="atelier-hero" data-lamp-on={lampOn}>
+      <div className="atelier-clearing relative grid items-center lg:grid-cols-[1.06fr_1fr]">
+        <div className="hero-copy relative min-w-0">
+          <div className="mono-copy flex flex-wrap items-center gap-3 text-xs text-on-background [&_svg]:text-secondary-300">
+            <span className="inline-flex items-center gap-2">
+              <LocationIcon /> {general.location}
+            </span>
+            <span className="h-px w-6 bg-border" />
+            <span className="availability inline-flex items-center gap-2.5">
+              {isFrench ? "À distance" : (general.availability ?? "Remote")}
             </span>
           </div>
-          <span className="hidden h-px w-8 bg-border sm:block" />
-          <span className="mono-copy text-xs text-text-secondary">
-            {isFrench ? "À distance" : (general.availability ?? "Remote")}
-          </span>
-        </div>
-        <div className="space-y-5 sm:space-y-7">
-          <h1 className={heroTitleClassName}>{general.name}</h1>
-          <div className="space-y-4 sm:space-y-5">
-            <p className="text-lg font-medium leading-tight text-secondary-300 sm:text-xl">
-              {general.role}
-            </p>
-            <p className="max-w-xl text-xl leading-snug text-on-surface sm:text-2xl">
-              {general.headline}
-            </p>
-            <p className="max-w-xl text-base leading-7 text-text-secondary">
-              {home.sub}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <a href="#projects" className={heroPrimaryLinkClassName}>
-            {general.buttons.viewProjects}
-            <ArrowIcon />
-          </a>
-          <a
-            href={`mailto:${general.socials.email}`}
-            className={heroSecondaryLinkClassName}
-            onClick={() => recordJourneyEvent("contact_click", "hero")}
-          >
-            {general.buttons.emailMe}
-            <ArrowIcon />
-          </a>
-          <a
-            href={general.socials.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={heroProfileLinkClassName}
-            onClick={() =>
-              recordJourneyEvent("external_profile_click", "github")
-            }
-          >
-            GitHub
-            <ExternalIcon />
-          </a>
-        </div>
-
-        <div className="hero-proof grid max-w-2xl gap-4 border-t border-border pt-5 sm:grid-cols-3">
-          {proofPoints.map((point) => (
-            <div key={point.label}>
-              <p className="mono-copy text-[0.68rem] tracking-[0.12em] text-text-muted">
-                {point.label}
-              </p>
-              <p className="mt-2 text-sm text-on-background">{point.value}</p>
-            </div>
-          ))}
-        </div>
-
-        <p className="handwritten max-w-sm rotate-[-2deg] text-xl leading-7 text-secondary-300">
-          {home.intro}
-        </p>
-      </div>
-
-      <div className="workspace-composition relative mx-auto w-full max-w-xl px-3 pb-3 sm:px-5 lg:mr-0">
-        <div className="relative overflow-visible">
-          <div
-            ref={sceneRef}
-            className="workspace-scene"
-            data-visible={sceneEntered}
-            data-motion-active={motionEnabled && sceneVisible}
-            onPointerMove={handlePointerMove}
-            onPointerEnter={pulseSteam}
-            onPointerLeave={handlePointerLeave}
-          >
-            <div ref={modelRef} className="workspace-model">
-              <Image
-                src="/images/developer-atelier.png"
-                alt=""
-                width={1254}
-                height={1254}
-                priority
-                sizes="(min-width: 1024px) 480px, (min-width: 640px) 540px, 90vw"
-                className="aspect-square w-full object-contain"
-              />
-              <span
-                ref={lightRef}
-                className="workspace-light"
-                aria-hidden="true"
-              />
-              <span
-                className={`workspace-steam${steamPulsing ? " is-pulsing" : ""}`}
-                aria-hidden="true"
-              >
-                <i />
-                <i />
-                <i />
+          <h1 className={heroTitleClassName}>
+            {general.name}
+            <span className="text-secondary-300" aria-hidden="true">
+              .
+            </span>
+          </h1>
+          <p className="hero-role serif-display text-xl text-secondary-300 sm:text-2xl">
+            {general.role}
+          </p>
+          <p className="hero-headline max-w-lg text-lg leading-snug text-on-surface sm:text-2xl">
+            {general.headline}
+          </p>
+          <p className="mt-3 max-w-lg text-base leading-relaxed text-text-secondary">
+            {home.sub}
+          </p>
+          <div className="hero-actions mt-5 flex flex-wrap items-center gap-1 min-[370px]:gap-2 sm:mt-7 sm:gap-3">
+            <a href="#projects" className={heroPrimaryLinkClassName}>
+              {general.buttons.viewProjects}
+              <ArrowIcon className="h-4 w-4 rotate-90" />
+            </a>
+            <a
+              href={`mailto:${general.socials.email}`}
+              className={heroSecondaryLinkClassName}
+              onClick={() => recordJourneyEvent("contact_click", "hero")}
+            >
+              <span className="hidden min-[358px]:inline">
+                <MailIcon />
               </span>
-              <span
-                className="workspace-lamp-glow"
-                data-lamp-on={lampOn}
-                aria-hidden="true"
-              />
-              <button
-                type="button"
-                className="workspace-object-control workspace-lamp-control"
-                data-tooltip={lampLabel}
-                aria-label={lampLabel}
-                aria-pressed={lampOn}
-                onClick={() => setLampOn((current) => !current)}
-              >
-                <span aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className="workspace-object-control workspace-monitor-control"
-                data-tooltip={monitorTooltip}
-                aria-label={monitorLabel}
-                onClick={onOpenCommandDeck}
-              >
-                <span aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className="workspace-object-control workspace-cup-control"
-                aria-label={
-                  isFrench
-                    ? "Prendre une petite pause café"
-                    : "Take a little coffee break"
-                }
-                data-tooltip={
-                  isFrench ? "Une petite recharge ?" : "A little recharge?"
-                }
-                onClick={() => setCoffeeBurst((burst) => burst + 1)}
-              >
-                <span aria-hidden="true" />
-              </button>
-              {coffeeBurst > 0 && (
+              {general.buttons.emailMe}
+            </a>
+            <a
+              href={general.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={heroProfileLinkClassName}
+              onClick={() =>
+                recordJourneyEvent("external_profile_click", "github")
+              }
+            >
+              <GitHubIcon />{" "}
+              <span className="sr-only sm:not-sr-only">GitHub</span>
+            </a>
+          </div>
+          <p className="handwritten mt-7 hidden -rotate-2 text-2xl text-secondary-400 lg:block">
+            {home.intro}
+          </p>
+        </div>
+
+        <div className="workspace-composition relative mx-auto w-full">
+          <div className="relative">
+            <svg
+              className="workspace-sky"
+              aria-hidden="true"
+              viewBox="0 0 500 500"
+              fill="currentColor"
+            >
+              <path d="M432 34a16 16 0 1 0 18 22 17 17 0 0 1-18-22Z" />
+              <path d="m455 25 1.3 6.7L462 33l-5.7 1.3L455 41l-1.3-6.7L448 33l5.7-1.3ZM84 89q0 9 7 10-7 1-7 10-1-9-8-10 7-1 8-10M48 154l1.5 5L54 160l-4.5 1.5-1.5 5-1.5-5L42 160l4.5-1ZM159 28q0 8 6 9-6 1-6 9-1-8-7-9 6-1 7-9M487 194q0 8 6 9-6 1-6 9-1-8-7-9 6-1 7-9" />
+              <g className="workspace-constellation">
+                <path
+                  d="m21 103 30-48 26 8 39-28 17 12"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth=".65"
+                />
+                <circle cx="21" cy="103" r="2" />
+                <circle cx="51" cy="55" r="2" />
+                <circle cx="77" cy="63" r="2" />
+                <circle cx="116" cy="35" r="2" />
+                <circle cx="133" cy="47" r="2" />
+              </g>
+            </svg>
+            <div
+              ref={sceneRef}
+              className="workspace-scene"
+              data-visible={sceneEntered}
+              data-motion-active={motionEnabled && sceneVisible}
+              onPointerMove={handlePointerMove}
+              onPointerEnter={pulseSteam}
+              onPointerLeave={handlePointerLeave}
+            >
+              <div ref={modelRef} className="workspace-model">
+                <Image
+                  src="/images/developer-atelier.png"
+                  alt=""
+                  width={1254}
+                  height={1254}
+                  priority
+                  sizes="(min-width: 1024px) 560px, (min-width: 640px) 440px, 88vw"
+                  className="aspect-square w-full object-contain"
+                />
                 <span
-                  key={coffeeBurst}
-                  className="workspace-coffee-burst"
+                  ref={lightRef}
+                  className="workspace-light"
+                  aria-hidden="true"
+                />
+                <span
+                  className={`workspace-steam${steamPulsing ? " is-pulsing" : ""}`}
                   aria-hidden="true"
                 >
-                  {[0, 1, 2, 3].map((spark) => (
-                    <svg
-                      key={spark}
-                      className="coffee-heal"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path d="M9 3Q9 2 10 2h4q1 0 1 1v6h6q1 0 1 1v4q0 1-1 1h-6v6q0 1-1 1h-4q-1 0-1-1v-6H3q-1 0-1-1v-4q0-1 1-1h6Z" />
-                      <path
-                        d="M10 4h3M4 10h4"
-                        fill="none"
-                        stroke="#fff5d5"
-                        strokeWidth="1.3"
-                        strokeLinecap="round"
-                        opacity=".65"
-                      />
-                    </svg>
-                  ))}
+                  <i />
+                  <i />
+                  <i />
                 </span>
-              )}
-              <span className="sr-only" role="status">
-                {coffeeBurst > 0
-                  ? isFrench
-                    ? "Petite pause, énergie retrouvée."
-                    : "A little break. Energy restored."
-                  : ""}
+                <span
+                  className="workspace-lamp-glow"
+                  data-lamp-on={lampOn}
+                  aria-hidden="true"
+                />
+                <button
+                  type="button"
+                  className="workspace-object-control workspace-lamp-control"
+                  data-tooltip={lampLabel}
+                  aria-label={lampLabel}
+                  aria-pressed={lampOn}
+                  onClick={() => setLampOn((current) => !current)}
+                >
+                  <span aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="workspace-object-control workspace-monitor-control"
+                  data-tooltip={monitorTooltip}
+                  aria-label={monitorLabel}
+                  onClick={onOpenCommandDeck}
+                >
+                  <span aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="workspace-object-control workspace-cup-control"
+                  aria-label={
+                    isFrench
+                      ? "Prendre une petite pause café"
+                      : "Take a little coffee break"
+                  }
+                  data-tooltip={
+                    isFrench ? "Une petite recharge ?" : "A little recharge?"
+                  }
+                  onClick={() => setCoffeeBurst((burst) => burst + 1)}
+                >
+                  <span aria-hidden="true" />
+                </button>
+                {coffeeBurst > 0 && (
+                  <span
+                    key={coffeeBurst}
+                    className="workspace-coffee-burst"
+                    aria-hidden="true"
+                  >
+                    {[0, 1, 2, 3].map((spark) => (
+                      <svg
+                        key={spark}
+                        className="coffee-heal"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                      >
+                        <path d="M9 3Q9 2 10 2h4q1 0 1 1v6h6q1 0 1 1v4q0 1-1 1h-6v6q0 1-1 1h-4q-1 0-1-1v-6H3q-1 0-1-1v-4q0-1 1-1h6Z" />
+                        <path
+                          d="M10 4h3M4 10h4"
+                          fill="none"
+                          stroke="#fff5d5"
+                          strokeWidth="1.3"
+                          strokeLinecap="round"
+                          opacity=".65"
+                        />
+                      </svg>
+                    ))}
+                  </span>
+                )}
+                <span className="sr-only" role="status">
+                  {coffeeBurst > 0
+                    ? isFrench
+                      ? "Petite pause, énergie retrouvée."
+                      : "A little break. Energy restored."
+                    : ""}
+                </span>
+              </div>
+            </div>
+            <div
+              className="workspace-stamp absolute bottom-[10%] -rotate-12 text-center"
+              aria-label={`${home.visitTitle}: ${visitCount ?? 1}`}
+              data-proof="visit-counter"
+              title={home.visitTitle}
+            >
+              <span className="mono-copy block text-[0.55rem] uppercase tracking-[0.12em] text-secondary-400">
+                {home.visitLabel}
+              </span>
+              <span className="serif-display block text-xl leading-none text-secondary-300">
+                {String(visitCount ?? 1).padStart(2, "0")}
               </span>
             </div>
           </div>
-          <div
-            className="workspace-stamp absolute -left-1 bottom-14 z-20 min-h-14 min-w-14 rotate-[-6deg] border border-secondary-300/55 bg-surface-100 px-3 py-2 sm:-left-3"
-            aria-label={`${home.visitTitle}: ${visitCount ?? 1}`}
-            data-proof="visit-counter"
-            title={home.visitTitle}
-          >
-            <span className="mono-copy block text-[0.65rem] uppercase tracking-[0.14em] text-text-muted">
-              {home.visitLabel}
-            </span>
-            <span className="serif-display block text-2xl leading-none text-secondary-300">
-              {String(visitCount ?? 1).padStart(2, "0")}
-            </span>
-          </div>
-        </div>
 
-        <button
-          ref={commandTriggerRef}
-          type="button"
-          onClick={onOpenCommandDeck}
-          className={commandTriggerClassName}
-          aria-label={home.commandTriggerLabel}
-          data-proof="command-deck-trigger"
-        >
-          <span
-            className="min-w-0 flex-1 overflow-hidden whitespace-nowrap"
-            aria-hidden="true"
+          <button
+            ref={commandTriggerRef}
+            type="button"
+            onClick={onOpenCommandDeck}
+            className={commandTriggerClassName}
+            aria-label={home.commandTriggerLabel}
+            data-proof="command-deck-trigger"
           >
-            {terminalText}
-          </span>
-          <kbd
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-border text-text-muted"
-            aria-hidden="true"
-          >
-            /
-          </kbd>
-        </button>
+            <span
+              className="min-w-0 flex-1 overflow-hidden whitespace-nowrap"
+              aria-hidden="true"
+            >
+              {terminalText}
+            </span>
+            <kbd
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-border text-text-muted"
+              aria-hidden="true"
+            >
+              /
+            </kbd>
+          </button>
+        </div>
+      </div>
+      <div className="hero-proof grid md:grid-cols-3">
+        {proofPoints.map((point, index) => (
+          <div key={point.label} className="flex items-center gap-4">
+            <svg
+              viewBox="0 0 32 32"
+              aria-hidden="true"
+              className="size-7 shrink-0 text-secondary-300 sm:size-8"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fill="none"
+            >
+              <path d={proofIcons[index]} />
+            </svg>
+            <div>
+              <p className="mono-copy text-[0.68rem] uppercase tracking-[0.12em] text-secondary-300">
+                {point.label}
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-on-background sm:text-base">
+                {point.value}
+              </p>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

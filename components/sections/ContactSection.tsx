@@ -76,16 +76,9 @@ export function ContactSection({ translations }: { translations: Translations })
   return (
     <section id="contact" data-section className="border-t border-border pb-16 pt-16">
       <div className="contact-letter relative grid gap-10 rounded-xl p-6 sm:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:p-14">
-        <div className="flex flex-col justify-between gap-6">
-          <h2 className="serif-display max-w-xl text-3xl leading-tight sm:text-4xl lg:text-5xl">
-            {home.contactTitle}
-          </h2>
-          {cta.availabilityDetail && (
-            <p className="mono-copy max-w-md border-t border-current/25 pt-4 text-xs leading-6 text-current/80">
-              {cta.availabilityDetail}
-            </p>
-          )}
-        </div>
+        <h2 className="serif-display max-w-xl self-center text-3xl leading-tight sm:text-4xl lg:text-5xl">
+          {home.contactTitle}
+        </h2>
         <div className="flex flex-col items-start gap-5 lg:border-l lg:border-current/25 lg:pl-12">
           <span
             className="letter-stamp flex h-12 w-12 items-center justify-center border border-dashed border-current/45"

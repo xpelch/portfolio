@@ -72,6 +72,13 @@
     U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: "Caveat";
+  src: url("/fonts/caveat-500-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
 @theme {
   --color-primary-100: oklch(0.24 0.042 190);
   --color-primary-200: oklch(0.34 0.052 186);
@@ -82,8 +89,8 @@
 
   --color-secondary-100: oklch(0.31 0.055 98);
   --color-secondary-200: oklch(0.55 0.095 98);
-  --color-secondary-300: #d1ba78;
-  --color-secondary-400: #e0cc95;
+  --color-secondary-300: #e1bd79;
+  --color-secondary-400: #f1d59d;
   --color-secondary-500: oklch(0.91 0.052 104);
   --color-secondary-600: oklch(0.96 0.026 108);
 
@@ -95,7 +102,7 @@
   --color-surface-600: oklch(0.73 0.024 142);
 
   --color-on-background: #e2e5d9;
-  --color-on-surface: #f0eee3;
+  --color-on-surface: #fff5df;
   --color-text-secondary: #b8c3b4;
   --color-text-muted: #a0ad9d;
   --color-border: #64796a;
@@ -162,8 +169,8 @@
   }
 
   .handwritten {
-    font-family: var(--font-display);
-    font-style: italic;
+    font-family: "Caveat", var(--font-display);
+    font-weight: 500;
     letter-spacing: 0;
   }
 
@@ -231,11 +238,12 @@
 
   .atelier-page {
     --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
-    background: linear-gradient(
-      180deg,
-      #202d25 0,
-      var(--color-surface-100) 52rem
-    );
+    overflow-x: clip;
+    background: var(--color-surface-100);
+  }
+
+  .atelier-page button:not(:disabled) {
+    cursor: pointer;
   }
 
   .atelier-header nav a {
@@ -273,14 +281,6 @@
     transform: translateX(3px);
   }
 
-  .workspace-scene {
-    perspective: 1000px;
-  }
-
-  .workspace-stamp {
-    font-variant-numeric: tabular-nums;
-  }
-
   .project-sheet {
     border: 1px solid var(--color-border);
     border-radius: 12px;
@@ -292,15 +292,30 @@
 
   .project-masthead {
     border-bottom: 1px solid var(--color-border);
-    background: #29362b;
+    --folio-ink: #20342e;
+    background:
+      linear-gradient(
+        115deg,
+        var(--folio-ink) 18%,
+        color-mix(in srgb, var(--folio-ink) 86%, transparent) 58%,
+        transparent 170%
+      ),
+      url("/images/boreal-dusk.webp") right bottom / auto 100%,
+      var(--folio-ink);
   }
 
   .project-sheet-1 .project-masthead {
-    background: #263735;
+    --folio-ink: #1d3639;
+    background-position:
+      center,
+      78% bottom;
   }
 
   .project-sheet-2 .project-masthead {
-    background: #35362a;
+    --folio-ink: #3c3326;
+    background-position:
+      center,
+      100% 40%;
   }
 
   .project-sheet-link:hover,
@@ -310,7 +325,8 @@
   }
 
   .project-tag {
-    background: color-mix(in srgb, var(--color-on-surface) 6%, transparent);
+    background: #121e1bbb;
+    border: 1px solid #e1bd7930;
   }
 
   .project-facts dd {
@@ -334,35 +350,29 @@
   }
 
   .portrait-print {
-    background: var(--color-on-background);
+    background: var(--color-on-surface);
     color: var(--color-surface-100);
     box-shadow: 0 14px 28px rgb(0 0 0 / 18%);
   }
 
-  .experience-timeline article {
-    position: relative;
-    padding-left: 1.5rem;
-  }
-
-  .experience-timeline article::before {
-    content: "";
-    position: absolute;
-    top: 0.4rem;
-    left: 0;
-    width: 6px;
-    height: 6px;
-    border: 1px solid var(--color-secondary-300);
-    border-radius: 50%;
-  }
-
-  .experience-timeline article:first-child::before {
-    background: var(--color-secondary-300);
-  }
-
   .contact-letter {
-    background: var(--color-on-background);
+    background: var(--color-on-surface);
     color: var(--color-surface-100);
     box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
+    isolation: isolate;
+  }
+
+  .contact-letter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: -1;
+    background: url("/images/boreal-dusk.webp") right 76% / cover;
+    filter: grayscale(1);
+    mix-blend-mode: multiply;
+    mask-image: linear-gradient(transparent 50%, black);
+    opacity: 0.18;
   }
 
   .contact-letter .atelier-button {
@@ -382,6 +392,18 @@
 
   .letter-stamp {
     transform: rotate(5deg);
+    position: relative;
+  }
+
+  .letter-stamp::after {
+    content: "";
+    position: absolute;
+    width: 6rem;
+    height: 2.5rem;
+    left: 80%;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 42' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10q12-7 24 0t24 0 24 0 24 0M0 19q12-7 24 0t24 0 24 0 24 0M0 28q12-7 24 0t24 0 24 0 24 0' fill='none' stroke='%2320352e' opacity='.55'/%3E%3C/svg%3E")
+      no-repeat;
+    transform: rotate(-11deg);
   }
 
   .footer-signature:hover {
@@ -422,23 +444,6 @@
     to {
       opacity: 1;
       transform: translateY(0) scale(1);
-    }
-  }
-
-  @media (max-width: 639px) {
-    .hero-proof > div {
-      display: grid;
-      grid-template-columns: 7.5rem 1fr;
-      align-items: baseline;
-      gap: 0.75rem;
-    }
-
-    .hero-proof > div > p {
-      margin-top: 0;
-    }
-
-    .workspace-composition {
-      max-width: 26rem;
     }
   }
 

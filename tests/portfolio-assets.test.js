@@ -25,6 +25,8 @@ async function main() {
   ]);
 
   const requiredAssets = [
+    '/fonts/caveat-500-latin.woff2',
+    '/images/boreal-dusk.webp',
     '/images/developer-atelier.png',
     '/images/profile-shoreline.jpg',
     '/logos/github-mark-white.png',

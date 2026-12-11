@@ -16,7 +16,7 @@ export function ExperienceSection({ translations }: { translations: Translations
             {home.experienceHeading}
           </h2>
         </div>
-        <div className="experience-timeline space-y-8">
+        <div className="experience-timeline">
           {experiences.map((experience) => {
             const hasExternalLink = experience.href.startsWith('https://');
             return (

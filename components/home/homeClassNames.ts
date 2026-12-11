@@ -9,33 +9,28 @@ export const languageRecoveryButtonClassName = [
   'focus-visible:bg-secondary-300 focus-visible:text-surface-100',
 ].join(' ');
 
-export const heroSectionClassName = [
-  'atelier-hero relative grid items-start gap-10 py-8',
-  'sm:py-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-10 lg:py-14',
-].join(' ');
-
 export const heroTitleClassName = [
-  'serif-display max-w-3xl text-[2.6rem] font-normal leading-[1.12] text-on-surface',
-  'sm:text-[3.75rem] lg:text-[3.5rem] xl:text-[4rem]',
+  'serif-display text-[clamp(2.25rem,11.5vw,3.5rem)] font-normal leading-[1.12] text-on-surface',
+  'sm:text-[4rem] lg:text-[3.875rem] xl:text-[5rem]',
 ].join(' ');
 
 export const heroPrimaryLinkClassName = [
-  'atelier-button inline-flex items-center justify-center gap-3 rounded border border-secondary-300 bg-secondary-300 px-5 py-3.5',
+  'atelier-button inline-flex items-center justify-center gap-1 sm:gap-2.5 rounded-lg border border-secondary-300 bg-secondary-300 px-2 min-[370px]:px-3 py-3 sm:px-5 sm:py-3.5',
   'text-sm font-medium text-surface-100 transition hover:bg-secondary-400 hover:border-secondary-400',
 ].join(' ');
 
 export const heroSecondaryLinkClassName = [
-  'atelier-button inline-flex items-center justify-center gap-3 rounded border border-border px-5 py-3.5',
+  'atelier-button inline-flex items-center justify-center gap-1 sm:gap-2.5 rounded-lg border border-border bg-surface-100/70 px-2 min-[370px]:px-3 py-3 sm:px-5 sm:py-3.5',
   'text-sm font-medium text-on-surface transition hover:bg-surface-200 hover:border-text-secondary',
 ].join(' ');
 
 export const heroProfileLinkClassName = [
-  'atelier-button inline-flex items-center justify-center gap-2 rounded px-4 py-3.5',
-  'text-sm text-text-secondary transition hover:border-secondary-300 hover:text-secondary-300',
+  'atelier-button inline-flex items-center justify-center gap-2 rounded p-2 sm:px-4 sm:py-3.5',
+  'text-sm text-text-secondary transition hover:text-secondary-300',
 ].join(' ');
 
 export const commandTriggerClassName = [
-  'atelier-terminal mono-copy mt-7 flex min-h-12 w-full items-center justify-start gap-2 rounded border border-border bg-surface-200 px-3 py-3',
+  'atelier-terminal mono-copy relative mx-auto flex min-h-11 w-full max-w-sm items-center gap-2 rounded-lg border border-border/60 bg-surface-100/85 px-3 py-2',
   'text-left text-xs text-text-secondary transition hover:border-secondary-300 hover:text-secondary-300',
 ].join(' ');
 
@@ -50,7 +45,7 @@ export const timelineArticleClassName = [
 ].join(' ');
 
 export const contactPrimaryLinkClassName = [
-  'atelier-button inline-flex items-center justify-center gap-3 rounded border px-7 py-4',
+  'atelier-button inline-flex items-center justify-center gap-3 rounded-lg border px-7 py-4',
   'font-medium transition',
 ].join(' ');
 

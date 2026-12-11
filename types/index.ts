@@ -70,7 +70,6 @@ export interface CTA {
   subtitle: string;
   buttonText: string;
   email: string;
-  availabilityDetail?: string;
   copyEmail?: string;
   copiedEmail?: string;
   copyError?: string;

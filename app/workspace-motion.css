@@ -1,4 +1,223 @@
 @layer components {
+  .atelier-clearing {
+    padding-block: 0 2rem;
+    isolation: isolate;
+  }
+
+  .atelier-clearing::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: 100vw;
+    translate: -50%;
+    z-index: -1;
+    background: url("/images/boreal-dusk.webp") center / min(100%, 120rem) 100%
+      no-repeat;
+    mask-image: linear-gradient(
+      90deg,
+      transparent calc(50% - 60rem),
+      black calc(50% - 53rem),
+      black calc(50% + 53rem),
+      transparent calc(50% + 60rem)
+    );
+    transition:
+      filter 800ms ease,
+      opacity 800ms ease;
+  }
+
+  .hero-copy {
+    padding-block: 3.25rem 2.5rem;
+  }
+
+  .hero-copy h1 {
+    margin: 1.5rem 0 1rem -0.04em;
+    letter-spacing: -0.055em;
+  }
+
+  .availability::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: #a6d495;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 4px #94c78c1a,
+      0 0 14px #94c78c77;
+  }
+
+  .hero-role {
+    font-style: italic;
+    letter-spacing: -0.025em;
+  }
+
+  .hero-headline {
+    margin-top: 1.6rem;
+    text-wrap: balance;
+  }
+
+  .hero-actions a:first-child {
+    background-image: linear-gradient(#fff1cb2b, transparent);
+    box-shadow:
+      inset 0 1px #ffe6ab,
+      0 4px 16px #121c1766;
+  }
+
+  .hero-actions a:first-child:hover svg {
+    transform: translateY(3px);
+  }
+
+  .hero-proof {
+    position: relative;
+    border-block: 1px solid #cfbc8748;
+    padding: 1.75rem 0;
+    background: linear-gradient(90deg, transparent, #b1b46f08, transparent);
+  }
+
+  .hero-proof > div {
+    padding-inline: 2rem;
+  }
+
+  .hero-proof > div:first-child {
+    padding-left: 0;
+  }
+  .hero-proof > div:last-child {
+    padding-right: 0;
+  }
+  .hero-proof > div + div {
+    border-left: 1px solid #cfbc8738;
+  }
+
+  .workspace-composition {
+    max-width: 33rem;
+  }
+
+  .workspace-sky {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    color: #ffe3a1;
+    filter: drop-shadow(0 0 8px #ffcd6380);
+    pointer-events: none;
+  }
+
+  .workspace-constellation {
+    opacity: 0;
+    transition: opacity 800ms ease;
+  }
+
+  .atelier-hero[data-lamp-on="false"] .atelier-clearing::before {
+    filter: hue-rotate(105deg) brightness(0.7);
+    opacity: 0.85;
+  }
+
+  .atelier-hero[data-lamp-on="false"] .workspace-constellation {
+    opacity: 1;
+  }
+
+  .atelier-hero[data-lamp-on="false"] .workspace-model img {
+    filter: brightness(0.75) saturate(0.65);
+  }
+
+  .workspace-scene {
+    perspective: 1000px;
+  }
+
+  .workspace-model img {
+    transition: filter 550ms ease;
+  }
+
+  .workspace-stamp {
+    display: grid;
+    align-content: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    left: -3%;
+    font-variant-numeric: tabular-nums;
+    border-radius: 50%;
+    border: 1px solid #d6bd7899;
+    outline: 1px dashed #d6bd7888;
+    outline-offset: -5px;
+    background: #17261feb;
+  }
+
+  .atelier-terminal {
+    box-shadow: 0 6px 22px #08130f4a;
+  }
+
+  .atelier-terminal > span::after {
+    content: "";
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.9em;
+    margin-left: 0.25rem;
+    background: var(--color-secondary-300);
+    vertical-align: middle;
+  }
+
+  @media (max-width: 1023px) {
+    .atelier-clearing::before {
+      background-position: 96% bottom;
+      --landscape-height: 34rem;
+      background-size: auto var(--landscape-height);
+      mask-image: linear-gradient(
+        transparent calc(100% - var(--landscape-height)),
+        black calc(100% - var(--landscape-height) + 8rem),
+        black 84%,
+        transparent
+      );
+    }
+    .hero-copy {
+      margin-inline: auto;
+      width: min(100%, 32rem);
+      padding-block: 2rem 0;
+    }
+    .workspace-composition {
+      max-width: 26rem;
+    }
+    .hero-proof > div {
+      padding-inline: 1rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero-proof {
+      padding: 1.25rem 0;
+      gap: 1rem;
+    }
+    .hero-proof > div {
+      padding: 0;
+    }
+    .hero-proof > div + div {
+      border-left: 0;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .hero-copy h1 {
+      margin-block: 1.1rem 0.625rem;
+    }
+    .hero-headline {
+      margin-top: 1rem;
+    }
+    .workspace-composition {
+      max-width: 21rem;
+    }
+    .workspace-stamp {
+      width: 3.75rem;
+      height: 3.75rem;
+      left: -2%;
+    }
+    .atelier-clearing {
+      padding-bottom: 1.5rem;
+    }
+    .atelier-clearing::before {
+      --landscape-height: 27rem;
+    }
+    .atelier-terminal {
+      font-size: 0.68rem;
+    }
+  }
+
   .workspace-scene[data-motion-active="false"] {
     animation-play-state: paused !important;
   }
@@ -85,9 +304,10 @@
     inset: 0;
     pointer-events: none;
     background: radial-gradient(
-      circle at 24% 43%,
-      rgb(224 204 149 / 22%),
-      transparent 17%
+      circle at 30% 29%,
+      rgb(255 221 133 / 48%),
+      rgb(255 197 92 / 20%) 8%,
+      transparent 22%
     );
     opacity: 1;
     transition: opacity 220ms var(--ease-settle);
@@ -104,11 +324,10 @@
     width: 44px;
     height: 44px;
     place-items: center;
-    border: 1px solid rgb(224 204 149 / 45%);
+    border: 1px solid transparent;
     border-radius: 999px;
-    background: rgb(21 31 27 / 22%);
-    color: var(--color-secondary-300);
-    opacity: 0.75;
+    background: transparent;
+    color: #fff1be;
     transition:
       opacity 180ms ease,
       background-color 180ms ease,
@@ -121,7 +340,10 @@
     height: 8px;
     border-radius: 999px;
     background: currentColor;
-    box-shadow: 0 0 0 3px rgb(224 204 149 / 16%);
+    box-shadow:
+      0 0 0 6px #36280561,
+      0 0 0 7px #ffe6a985,
+      0 0 12px #ffdca3;
   }
 
   .workspace-object-control:hover,
@@ -166,8 +388,8 @@
   }
 
   .workspace-lamp-control {
-    left: 24%;
-    top: 32%;
+    left: calc(30% - 22px);
+    top: calc(24% - 22px);
   }
 
   .workspace-lamp-control::after {
@@ -181,8 +403,8 @@
   }
 
   .workspace-monitor-control {
-    left: 51%;
-    top: 24%;
+    left: calc(52% - 22px);
+    top: calc(27% - 22px);
   }
 
   .workspace-cup-control {
@@ -327,7 +549,7 @@
 
   @media (hover: none), (pointer: coarse) {
     .workspace-object-control {
-      opacity: 0.45;
+      opacity: 0.9;
     }
   }
 }
