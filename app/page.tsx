@@ -148,7 +148,6 @@ export default function Home() {
 
   const { general, home, projects, cta } = translations;
   const isFrench = language === "fr";
-  const featuredProjects = projects.slice(0, 3);
   const navLinks = [
     { id: "projects", href: "#projects", label: home.nav.projects },
     { id: "experience", href: "#experience", label: home.nav.experience },
@@ -169,7 +168,7 @@ export default function Home() {
   const actionsGroup = isFrench ? "Actions" : "Actions";
 
   const commandItems: CommandDeckItem[] = [
-    ...featuredProjects.map((project, index) => ({
+    ...projects.map((project, index) => ({
       key: `dossier-${index}`,
       group: projectsGroup,
       label: project.name,

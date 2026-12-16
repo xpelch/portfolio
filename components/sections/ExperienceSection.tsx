@@ -46,6 +46,11 @@ export function ExperienceSection({ translations }: { translations: Translations
                   ) : (
                     <p className="mt-1 text-secondary-300">{experience.company}</p>
                   )}
+                  {experience.workArrangement && (
+                    <p className="mt-1 text-sm leading-6 text-text-muted">
+                      {experience.workArrangement}
+                    </p>
+                  )}
                   <p className="mt-3 text-sm leading-6 text-text-secondary">
                     {experience.description}
                   </p>

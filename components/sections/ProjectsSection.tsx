@@ -20,14 +20,12 @@ export function ProjectsSection({
   onSelectProject: (index: number | null) => void;
 }) {
   const { general, home, projects } = translations;
-  const featuredProjects = projects.slice(0, 3);
-  const remainingProject = projects[3];
   const collectionRef = usePaperArrival();
   const { language } = useLanguage();
   const isFrench = language === "fr";
 
   const openProjectDossier = (index: number) => {
-    const targetProject = featuredProjects[index];
+    const targetProject = projects[index];
     if (targetProject) {
       recordJourneyEvent("project_open", targetProject.name);
     }
@@ -55,12 +53,12 @@ export function ProjectsSection({
       </div>
 
       <div ref={collectionRef} className="project-collection grid gap-6">
-        {featuredProjects.map((project, index) => (
+        {projects.map((project, index) => (
           <div key={project.name} className="project-folio">
             <div className="folio-tabbar">
               <span className="folio-number mono-copy" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")} /{" "}
-                {String(featuredProjects.length).padStart(2, "0")}
+                {String(projects.length).padStart(2, "0")}
               </span>
               <button
                 className="folio-read mono-copy inline-flex items-center gap-2"
@@ -79,13 +77,11 @@ export function ProjectsSection({
           </div>
         ))}
       </div>
-      {remainingProject && (
-        <p className="handwritten ml-auto mt-6 max-w-xs rotate-[-2deg] text-xl text-text-secondary">
-          {home.projectsNote}
-        </p>
-      )}
+      <p className="handwritten ml-auto mt-6 max-w-xs rotate-[-2deg] text-xl text-text-secondary">
+        {home.projectsNote}
+      </p>
       <ProjectReader
-        projects={featuredProjects}
+        projects={projects}
         selected={selectedProject}
         onSelect={onSelectProject}
         onClose={() => onSelectProject(null)}

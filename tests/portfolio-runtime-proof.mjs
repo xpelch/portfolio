@@ -1248,6 +1248,8 @@ async function assertProjectCardAffordances(
     const constraintRows = [...document.querySelectorAll('[data-proof="project-constraint"]')];
     return {
       cardCount: cards.length,
+      titles: cards.map((card) => card.querySelector('h3')?.textContent),
+      links: publicCards.map((card) => card.getAttribute('href') ?? card.querySelector('a')?.getAttribute('href')),
       privateCount: privateCards.length,
       publicCount: publicCards.length,
       privateAnchors: privateCards.filter((card) => card.tagName.toLowerCase() === 'a' || card.getAttribute('href') === '#' || Boolean(card.querySelector('a[href="#"]'))).length,
@@ -1263,17 +1265,23 @@ async function assertProjectCardAffordances(
     returnByValue: true,
   });
   const value = result.result.value;
-  assert.ok(
-    value.cardCount >= 3,
-    `${target.name} exposes too few project cards`,
+  const { projects } = await readJsonFromRuntime(
+    `/translations/${target.language}.json`,
   );
-  assert.ok(
-    value.privateCount >= 1,
-    `${target.name} should expose a private project card`,
+  assert.deepEqual(
+    value.titles,
+    projects.map((project) => project.name),
+    `${target.name} must show all project files in order`,
   );
-  assert.ok(
-    value.publicCount >= 2,
-    `${target.name} should expose public project cards`,
+  assert.equal(
+    value.privateCount,
+    projects.filter((project) => project.href === "#").length,
+    `${target.name} private projects must remain non-link cards`,
+  );
+  assert.deepEqual(
+    value.links,
+    projects.map((project) => project.href).filter((href) => href !== "#"),
+    `${target.name} must link only to the listed public destinations`,
   );
   assert.equal(
     value.privateAnchors,

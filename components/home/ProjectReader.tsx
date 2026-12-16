@@ -133,18 +133,13 @@ export function ProjectReader({
               </div>
             )}
 
-            {project.diagramKey && (
-              <section className="reader-section">
-                <h3 className="mono-copy reader-section-title">
-                  {labels.systemOverview ??
-                    (isFrench ? "Vue d'ensemble du système" : "System overview")}
-                </h3>
-                <ProjectArchitectureDiagram
-                  diagramKey={project.diagramKey}
-                  isFrench={isFrench}
-                />
-              </section>
-            )}
+            <section className="reader-section">
+              <h3 className="mono-copy reader-section-title">
+                {labels.systemOverview ??
+                  (isFrench ? "Vue d'ensemble du système" : "System overview")}
+              </h3>
+              <ProjectArchitectureDiagram diagram={project.diagram} />
+            </section>
 
             {project.decisions && project.decisions.length > 0 && (
               <section className="reader-section">
@@ -161,7 +156,9 @@ export function ProjectReader({
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <div>
-                        <p className="reader-decision-title">{decision.title}</p>
+                        <p className="reader-decision-title">
+                          {decision.title}
+                        </p>
                         <p className="reader-decision-detail">
                           {decision.detail}
                         </p>

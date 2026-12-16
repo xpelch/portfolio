@@ -85,8 +85,31 @@ assert.match(
     assert.ok(data.general.navigation[key], `${locale}: navigation.${key} exists`);
   }
 
-  assert.ok(data.projects.length >= 3, `${locale}: selected work has at least three projects`);
-  for (const project of data.projects.slice(0, 3)) {
+  assert.deepEqual(
+    data.projects.map((project) => project.name),
+    [
+      'Dither',
+      'Contour',
+      'Damier',
+      'Gen3 Engine — FireRed',
+      locale === 'fr' ? 'Logix Opérations' : 'Logix Operations',
+    ],
+    `${locale}: project files follow the selected order`,
+  );
+  const releases = 'https://github.com/xpelch/ember-reborn-releases/releases';
+  assert.deepEqual(
+    data.projects.map((project) => project.href),
+    ['#', '#', '#', releases, '#'],
+  );
+  assert.match(
+    data.projects[0].description,
+    locale === 'fr' ? /réseaux de neurones/ : /neural networks/,
+  );
+  for (const project of data.projects) {
+    assert.equal(project.diagram.nodes.length, 4, `${project.name}: four diagram steps`);
+    assert.ok(project.diagram.caption && project.diagram.footerBand);
+    assert.ok(project.decisions.length >= 2, `${project.name}: design trade-offs`);
+    assert.ok(project.metricValue && project.role, `${project.name}: card highlights`);
     assert.ok(project.name, `${locale}: project has a name`);
     assert.ok(project.description.length > 80, `${locale}: ${project.name} has useful description`);
     assert.ok(project.outcome, `${locale}: ${project.name} states outcome`);
@@ -96,11 +119,20 @@ assert.match(
     assertUrlOrAnchor(project.href, `${locale}: ${project.name} href`);
   }
 
-  assert.ok(data.experiences.length >= 3, `${locale}: experience timeline has enough entries`);
+  assert.ok(data.experiences.length >= 4, `${locale}: experience timeline has enough entries`);
+  const [nexapp, logix] = data.experiences;
+  assert.equal(nexapp.company, 'Nexapp', `${locale}: Nexapp leads the timeline`);
+  assert.equal(nexapp.startDate, '09/2026');
+  assert.equal(nexapp.endDate, locale === 'fr' ? 'Présent' : 'Present');
+  assert.match(nexapp.workArrangement, /Québec/);
+  assert.match(nexapp.workArrangement, locale === 'fr' ? /Télétravail/ : /Remote/);
+  assert.ok(nexapp.skills.includes('TDD') && nexapp.skills.includes('SOLID'));
+
+  assert.match(logix.company, /^Logix /);
+  assert.equal(logix.endDate, '10/2026');
   assert.ok(
-    data.experiences[0].description.includes('React') &&
-      data.experiences[0].description.includes('SQL'),
-    `${locale}: lead experience mentions production stack evidence`,
+    logix.description.includes('React') && logix.description.includes('SQL'),
+    `${locale}: Logix mentions production stack evidence`,
   );
   assert.equal(data.education[0].university, 'Université Laval', `${locale}: primary degree is from Université Laval`);
   assert.equal(

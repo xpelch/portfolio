@@ -10,7 +10,7 @@
       { "label": "Measured impact", "value": ">80% faster targeted SQL & routing paths" },
       { "label": "Expanding to mobile", "value": "Next.js, React Native, Expo" }
     ],
-"operatorSignal": {
+    "operatorSignal": {
       "title": "Operating loop",
       "description": "How I work: understand the need, pick the smallest useful move, build it, test it, verify with the team, and keep the learning visible.",
       "steps": ["Sense", "Plan", "Build", "Verify", "Learn"]
@@ -58,9 +58,16 @@
     "backend": ["C#", "ASP.NET Core", "EF Core", "SQL", "PostgreSQL", "Redis"],
     "frontend": ["React", "Next.js", "TypeScript", "Tailwind"],
     "mobile": ["React Native", "Expo"],
-    "quality": ["SOLID", "Clean Architecture", "Automated testing", "Code review"],
+    "quality": ["SOLID", "TDD", "Clean Architecture", "Automated testing", "Code review"],
     "devops": ["Docker", "GitHub Actions", "Azure DevOps", "AWS", "OVH"],
-    "agentic": ["OpenAI API", "OpenAI Codex", "Applied AI", "Agentic workflows", "Automation", "Data validation"],
+    "agentic": [
+      "OpenAI API",
+      "OpenAI Codex",
+      "Applied AI",
+      "Agentic workflows",
+      "Automation",
+      "Data validation"
+    ],
     "web3": ["Solidity", "viem", "wagmi", "Base", "Farcaster"]
   },
   "experienceSummary": {
@@ -82,11 +89,27 @@
   },
   "experiences": [
     {
+      "title": "Full-Stack Developer",
+      "company": "Nexapp",
+      "href": "https://www.nexapp.co",
+      "workArrangement": "Permanent full-time · Remote · Québec, QC, Canada",
+      "startDate": "09/2026",
+      "endDate": "Present",
+      "description": "I design and build features end to end, from the user interface to the business rules and APIs behind it.",
+      "highlights": [
+        "In workshops with the product team, I use concrete examples to clarify requirements and turn them into acceptance criteria.",
+        "I contribute to architecture decisions and apply SOLID principles to keep business rules independent of implementation details.",
+        "I use test-driven development (TDD) to capture expected behavior in a failing test, make it pass, then simplify the code."
+      ],
+      "logo": "NX",
+      "skills": ["TDD", "SOLID", "Software architecture", "API design", "Code review"]
+    },
+    {
       "title": "Full-Stack Developer / Technical Lead",
       "company": "Logix Operations",
       "href": "#",
       "startDate": "03/2023",
-      "endDate": "Present",
+      "endDate": "10/2026",
       "description": "Built and maintained production web applications with .NET/C# and React across APIs, RBAC, SQL optimization, Docker, CI/CD, and stakeholder delivery.",
       "highlights": [
         "Optimized SQL, EF Core, LINQ, and routing/geolocation workloads, cutting targeted processing paths by >80%.",
@@ -94,7 +117,19 @@
         "Coordinated planning, code reviews, backlog priorities, Docker/CI-CD pipelines, and practical LLM/agentic workflows."
       ],
       "logo": "OP",
-      "skills": [".NET", "React", "TypeScript", "SQL", "WebSocket", "Docker", "CI/CD", "RBAC", "Automated testing", "REST", "AI workflows"]
+      "skills": [
+        ".NET",
+        "React",
+        "TypeScript",
+        "SQL",
+        "WebSocket",
+        "Docker",
+        "CI/CD",
+        "RBAC",
+        "Automated testing",
+        "REST",
+        "AI workflows"
+      ]
     },
     {
       "title": "Full-Stack Developer (Internship)",
@@ -139,6 +174,222 @@
   ],
   "projects": [
     {
+      "name": "Dither",
+      "framework": "Pixel art engine · Computer vision",
+      "description": "Give Dither a description like “a red-haired florist in a green apron” and it builds 12 poses for a walk cycle. In a separate research project, I use neural networks to study outlines and silhouettes.",
+      "href": "#",
+      "stars": "Creative tools and research lab",
+      "role": "Engine design and machine learning experiments",
+      "constraint": "Keep a character readable at 16 × 32 pixels, even as an arm swings past a bag.",
+      "metricLabel": "Procedural generation",
+      "metricValue": "4 directions × 3 poses, with 15 visible colors per palette",
+      "outcome": "I can edit an outfit in a recipe, replay the walk and inspect exactly which pixels changed before exporting.",
+      "proof": "Tests compare decoded pixels, palette bytes and binary tiles. A market scene brings together 50 interactive characters.",
+      "stack": ["C++20", "Python", "NumPy", "MCP", "WebAssembly", "4 bpp"],
+      "diagram": {
+        "caption": "The renderer draws from recipes. The neural networks study the artwork separately and never repaint it automatically.",
+        "nodes": [
+          {
+            "tag": "INPUT",
+            "title": "Description",
+            "sub": "Job and outfit"
+          },
+          {
+            "tag": "RECIPE",
+            "title": ".pix layers",
+            "sub": "Palette and poses"
+          },
+          {
+            "tag": "RENDER",
+            "title": "C++20 engine",
+            "sub": "12 frames"
+          },
+          {
+            "tag": "EXPORT",
+            "title": "PNG sheet",
+            "sub": "4 bpp tiles"
+          }
+        ],
+        "footerBand": "Checks: foot contact, mirrored profiles and color fidelity."
+      },
+      "decisions": [
+        {
+          "title": "Compose at native resolution",
+          "detail": "I anchor clothes directly to a pixel grid. Layer order changes with the direction the character faces so an arm can swing in front of a bag."
+        },
+        {
+          "title": "Train two ensembles of three networks",
+          "detail": "One estimates which outline pixels should be dark. The other reconstructs a masked 3 × 3 patch of a silhouette. All nine pixels must match for the reconstruction to count."
+        },
+        {
+          "title": "Test on separate characters",
+          "detail": "I keep every pose of one character in the same validation fold and compare predictions against simple baselines such as interpolation. Artistic decisions stay with the artist."
+        }
+      ]
+    },
+    {
+      "name": "Contour",
+      "framework": "3D modeling · Procedural geometry",
+      "description": "I built an engine that turns front, side and back drawings into low-poly 3D characters. A separate three-quarter view reveals shapes that only look right from the front.",
+      "href": "#",
+      "stars": "Local 3D authoring tools",
+      "role": "Engine architecture, geometry and rendering",
+      "constraint": "Recover the volume of a lock of hair or a cheek from flat drawings without losing the silhouette.",
+      "metricLabel": "3D characters",
+      "metricValue": "10 characters built from editable recipes without recompiling the engine",
+      "outcome": "I can move a lock of hair, rebuild the model and compare both versions from the same angle before opening it in Godot.",
+      "proof": "The engine exports two GLBs: one with separate parts and one combined mesh. A rigging prototype adds idle, walk and wave animations.",
+      "stack": ["C++23", "GLB / glTF", "Godot", "MCP", "Win32", "Linux"],
+      "diagram": {
+        "caption": "I hold back the three-quarter drawing until the mesh is built so it can reveal errors in the geometry.",
+        "nodes": [
+          {
+            "tag": "REFERENCES",
+            "title": "2D drawings",
+            "sub": "Front, side, back"
+          },
+          {
+            "tag": "GEOMETRY",
+            "title": "Guided cuts",
+            "sub": "Width and depth"
+          },
+          {
+            "tag": "MODEL",
+            "title": "3D mesh",
+            "sub": "Named parts"
+          },
+          {
+            "tag": "REVIEW",
+            "title": "Software render",
+            "sub": "GLB export"
+          }
+        ],
+        "footerBand": "Comparison: silhouettes, internal edges and facial feature visibility."
+      },
+      "decisions": [
+        {
+          "title": "Give a drawing depth",
+          "detail": "I match folds across the front and side drawings. Each cross section sets a width and depth to shape everything from locks of hair to folded cloth."
+        },
+        {
+          "title": "Catch what a silhouette misses",
+          "detail": "A fringe can hide an eyebrow without changing the outline of the face. I compare the bare face with the full model to identify which part obscures the feature."
+        },
+        {
+          "title": "Separate measurement from art direction",
+          "detail": "I overlay projections on the original drawings, then check the model in Godot. A high geometric score alone cannot tell me if an expression feels right."
+        }
+      ]
+    },
+    {
+      "name": "Damier",
+      "framework": "Tactical RPG · Economic simulation",
+      "description": "In Damier, players can make a living gathering and crafting without fighting a single battle. I build the tactical board and simulate the economy to test the choices players face.",
+      "href": "#",
+      "stars": "Playable offline prototype for a tactical MMO",
+      "role": "Game development and systems design",
+      "constraint": "Make selling and crafting worthwhile alternatives even when players start with identical resources.",
+      "metricLabel": "10,000 paired loot simulations",
+      "metricValue": "Crafting a first hood took 4.70 wins on average instead of 8.02",
+      "outcome": "Reserving four pelts speeds up crafting but delays the first payout. I let players decide which goal comes first.",
+      "proof": "On identical loot streams, the first payout moved from 1.43 to 5.80 wins on average. The experiment simulates rewards, not actual player behavior.",
+      "stack": ["Godot 4.7", "C#", ".NET", "Python", "Simulation"],
+      "diagram": {
+        "caption": "The Godot board and the simulation lab share C# rules for gathering, loot and crafting.",
+        "nodes": [
+          {
+            "tag": "INPUT",
+            "title": "Loot",
+            "sub": "Matched drops"
+          },
+          {
+            "tag": "DECISION",
+            "title": "Priority",
+            "sub": "Sell or reserve"
+          },
+          {
+            "tag": "C# RULES",
+            "title": "Inventory",
+            "sub": "Pelts and wheat"
+          },
+          {
+            "tag": "MEASURE",
+            "title": "Progression",
+            "sub": "Payout and item"
+          }
+        ],
+        "footerBand": "Identical rewards isolate the effect of a single player decision."
+      },
+      "decisions": [
+        {
+          "title": "Share rules without running Godot",
+          "detail": "I isolated the rules in C# so the board and the terminal can run them. I can replay several simulated years of economic activity without a renderer."
+        },
+        {
+          "title": "Preview without changing the game",
+          "detail": "Players can inspect a tactical move before committing. Tests check that repeated previews consume no random draws."
+        },
+        {
+          "title": "Change one decision at a time",
+          "detail": "I replay each loot stream twice. One strategy sells immediately, while the other saves the first pelts. I measure time to the first payout and time to the first crafted item."
+        }
+      ]
+    },
+    {
+      "name": "Gen3 Engine — FireRed",
+      "framework": "Native game engine · Modding",
+      "description": "I’m reimplementing Pokémon FireRed as a native engine without emulating the Game Boy Advance CPU. The same rules drive the on-screen game and automated tests.",
+      "href": "https://github.com/xpelch/ember-reborn-releases/releases",
+      "stars": "Private source · Public releases as Ember Reborn",
+      "role": "Engine architecture, compatibility and modding tools",
+      "constraint": "Preserve game behavior while allowing different renderers and rule changes through mods.",
+      "metricLabel": "Automated validation",
+      "metricValue": "A headless run from New Game to the Hall of Fame",
+      "outcome": "I can replay a sequence with and without a mod and pinpoint the first checkpoint where the results diverge.",
+      "proof": "The 2D renderer and an SVG prototype consume the same game state. Lua and WebAssembly mods share one API.",
+      "stack": ["C17", "C++23", "SDL3", "WebAssembly", "Lua"],
+      "diagram": {
+        "caption": "The C17 core advances the game. The C++23 host sends snapshots to the renderer, which never decides the outcome of a turn.",
+        "nodes": [
+          {
+            "tag": "LOCAL IMPORT",
+            "title": "Player’s ROM",
+            "sub": "SHA-256 check"
+          },
+          {
+            "tag": "DATA",
+            "title": "GameData",
+            "sub": "Versioned format"
+          },
+          {
+            "tag": "SIMULATION",
+            "title": "C17 core",
+            "sub": "Deterministic state"
+          },
+          {
+            "tag": "C++23 HOST",
+            "title": "Presentation",
+            "sub": "2D or SVG output"
+          }
+        ],
+        "footerBand": "The ROM stays on the player’s machine. No extracted content ships with the engine."
+      },
+      "decisions": [
+        {
+          "title": "Isolate the console format",
+          "detail": "Only the importer knows the layout of the player’s ROM. It converts the data locally into a versioned format the engine can read without executing ARM code."
+        },
+        {
+          "title": "Reproduce behavioral differences",
+          "detail": "Given the same initial state, random seed and inputs, the engine must produce the same outcome. I verify checkpoints along the route without opening a window."
+        },
+        {
+          "title": "Open the engine to mods",
+          "detail": "Data mods change content at load time. For new behavior, Lua scripts and WebAssembly modules work through the same commands and events."
+        }
+      ]
+    },
+    {
       "name": "Logix Operations",
       "framework": "ASP.NET Core / React",
       "description": "Confidential production logistics and operational platform spanning REST + WebSocket APIs, RBAC, ETL data mapping, SQL/EF optimization, and CI/CD delivery.",
@@ -151,7 +402,6 @@
       "stack": [".NET", "React", "SQL", "Docker", "CI/CD", "AI workflows"],
       "metricLabel": "Measured impact",
       "metricValue": ">80% faster targeted SQL, EF Core & routing paths",
-      "diagramKey": "logix",
       "decisions": [
         {
           "title": "Targeted SQL, EF Core & routing profiling",
@@ -165,77 +415,34 @@
           "title": "Operational safety & release discipline",
           "detail": "Enforced role-based access control (RBAC), automated test checks, Dockerized environments, and CI/CD pipelines alongside code reviews and QA handoffs."
         }
-      ]
-    },
-    {
-      "name": "Blockhead AI Chatbot",
-      "framework": "Next.js",
-      "description": "A crypto-focused AI chatbot for fast market context: trending pairs, gas monitoring, wallet-aware flows, and streaming AI responses.",
-      "href": "https://github.com/xpelch/ai-chatbot",
-      "stars": "Public repository",
-      "role": "Product and implementation",
-      "outcome": "Turns scattered onchain signals into a single streaming conversational research workflow.",
-      "proof": "Streaming AI UI, wallet context integration, live market signal surfaces, Next.js application flow.",
-      "constraint": "Keeps the assistant useful for research without pretending to replace trading judgment.",
-      "stack": ["Next.js", "AI", "Wallets", "Streaming UI"],
-      "metricLabel": "Architecture focus",
-      "metricValue": "Token-streamed Next.js routes grounded with live gas & wallet context",
-      "diagramKey": "blockhead",
-      "decisions": [
-        {
-          "title": "Incremental streaming response loop",
-          "detail": "Streamed LLM responses token-by-token through Next.js routes so users read market context immediately instead of waiting on blocking completions."
-        },
-        {
-          "title": "Live onchain & wallet grounding",
-          "detail": "Injected trending pair snapshots, gas fee telemetry, and active wallet state into the chat surface to keep answers anchored to current conditions."
-        },
-        {
-          "title": "Bounded assistant UX",
-          "detail": "Structured outputs as inspectable context rather than autonomous trade execution, keeping human judgment in control of financial actions."
-        }
-      ]
-    },
-    {
-      "name": "Sweep Token Consolidation",
-      "framework": "Next.js / Farcaster",
-      "description": "A Farcaster Mini App that consolidates multiple token holdings into a target token through one-click swaps powered by 0x.",
-      "href": "https://github.com/xpelch/sweep",
-      "stars": "Public repository",
-      "role": "Full-stack product build",
-      "outcome": "Compresses repetitive per-token wallet cleanup into one focused, transparent consolidation flow.",
-      "proof": "Farcaster Mini App flow, 0x Protocol quote & swap integration, multi-token selection, typed viem/wagmi execution.",
-      "constraint": "Needs high trust, clear transaction previews, and zero clutter inside a compact Mini App viewport.",
-      "stack": ["Next.js", "Farcaster", "0x", "viem", "wagmi"],
-      "metricLabel": "Architecture focus",
-      "metricValue": "Typed 0x quote aggregation + viem/wagmi multi-token batch swaps",
-      "diagramKey": "sweep",
-      "decisions": [
-        {
-          "title": "Single-pass multi-token consolidation",
-          "detail": "Replaced manual one-by-one DEX swaps with a batch selection flow that routes multiple small balances into one chosen target token."
-        },
-        {
-          "title": "Typed 0x quote & execution pipeline",
-          "detail": "Connected 0x Protocol routing with viem and wagmi so quotes, allowances, and swap payloads remain strictly typed before wallet confirmation."
-        },
-        {
-          "title": "Compact Mini App trust affordances",
-          "detail": "Designed explicit token summaries and confirmation states tailored to Farcaster's tight embedded viewport so users verify every swap clearly."
-        }
-      ]
-    },
-    {
-      "name": "Portfolio System",
-      "framework": "Next.js",
-      "description": "This portfolio: a bilingual, production-oriented one-page site with agentic workflow signals and proof-driven project presentation.",
-      "href": "https://github.com/xpelch/portfolio",
-      "stars": "Public",
-      "role": "Design and implementation",
-      "outcome": "Turns a resume-style page into a clearer product signal.",
-      "proof": "Next.js, typed translations, responsive layout, lint/build proof.",
-      "constraint": "Must stay fast, accessible, and honest.",
-      "stack": ["Next.js", "React", "TypeScript", "Tailwind"]
+      ],
+      "diagram": {
+        "caption": "The React client receives live updates. The API checks permissions and reconciles changes before sending them.",
+        "nodes": [
+          {
+            "tag": "CLIENT",
+            "title": "React + TS",
+            "sub": "Live views",
+            "bidirectional": true
+          },
+          {
+            "tag": "API + AUTH",
+            "title": "ASP.NET Core",
+            "sub": "REST · WebSocket · RBAC"
+          },
+          {
+            "tag": "SYNC",
+            "title": "Validation",
+            "sub": "ETL · Delta sync"
+          },
+          {
+            "tag": ">80%",
+            "title": "SQL / EF Core",
+            "sub": "Routing and LINQ"
+          }
+        ],
+        "footerBand": "Delivery: automated tests, Docker, CI/CD and code review."
+      }
     }
   ],
   "home": {
@@ -247,9 +454,13 @@
     },
     "intro": "understand. build. test. improve.",
     "sub": "I care about software that works: clean code, automated tests, steady delivery.",
-    "terminalMessages": ["> build, verify, learn...", "> frame, build, validate...", "> ship, measure, improve..."],
-    "recent": "Recent work",
-    "allProjects": "View projects",
+    "terminalMessages": [
+      "> build, verify, learn...",
+      "> frame, build, validate...",
+      "> ship, measure, improve..."
+    ],
+    "recent": "Selected projects",
+    "allProjects": "My GitHub profile",
     "aboutHand": "I like understanding how things work, then making them better.",
     "portraitAlt": "Xavier Pelchat standing by a rocky shoreline in Quebec",
     "portraitCaption": "reset. focus. ship.",
@@ -270,10 +481,10 @@
       "constraint": "CONSTRAINT",
       "outcome": "OUTCOME",
       "proof": "PROOF",
-      "private": "Private case study",
-      "open": "View on GitHub",
+      "private": "Private source code",
+      "open": "View public releases",
       "readCaseStudy": "Read case study",
-      "viewRepo": "View repository on GitHub",
+      "viewRepo": "View releases on GitHub",
       "systemOverview": "System overview",
       "engineeringDecisions": "Key engineering decisions",
       "skipToContent": "Skip to main content",

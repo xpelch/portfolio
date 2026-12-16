@@ -78,6 +78,7 @@ export interface CTA {
 export interface Experience {
   title: string;
   company: string;
+  workArrangement?: string;
   href: string;
   startDate: string;
   endDate: string;
@@ -115,7 +116,16 @@ export interface Project {
   stack?: string[];
   metricLabel?: string;
   metricValue?: string;
-  diagramKey?: 'logix' | 'blockhead' | 'sweep';
+  diagram: {
+    caption: string;
+    footerBand: string;
+    nodes: {
+      tag: string;
+      title: string;
+      sub: string;
+      bidirectional?: boolean;
+    }[];
+  };
   decisions?: ProjectDecision[];
 }
 
